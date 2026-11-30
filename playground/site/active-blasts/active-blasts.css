@@ -17,7 +17,10 @@
 .hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
 .kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.5rem;font-weight:600;line-height:1.2}
 .kicker .dot{background:var(--red)}
-.headline{margin:0;font-size:clamp(2.6rem,5.2vw,4rem);line-height:1.02;color:var(--purple);font-weight:700}
+.headline{margin:0;font-size:clamp(2.6rem,5.2vw,3.8rem);line-height:1.02;color:var(--purple);font-weight:700}
+/* "Choose. Press play." on the first line, "Get moving." on the second */
+.headline span{display:block;white-space:nowrap}
+@media (max-width:640px){.headline{font-size:min(2.6rem,10vw)}}
 .underline{width:300px;height:38px;margin-top:-6px}
 .lede{margin:0;font-size:1.25rem}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}

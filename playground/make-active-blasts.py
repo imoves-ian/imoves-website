@@ -66,7 +66,7 @@ hero = S.band('red25', f'''
 <div class="hero">
   <div class="hero-copy">
     <h1 class="kicker"><span class="dot c-red" aria-hidden="true"></span>Active Blasts</h1>
-    <p class="headline">Choose. Press play. Get moving.</p>
+    <p class="headline"><span>Choose. Press play.</span> <span>Get moving.</span></p>
     <img class="underline" src="{B}swipe1-red.svg" alt="" aria-hidden="true">
     <p class="lede">Short, ready-to-play movement videos for any moment of the school day, in any classroom.</p>
     <ul class="pills">{facts}</ul>
@@ -125,7 +125,7 @@ MOMENTS = [('qouxxul2uc', 'Two presenters dancing', 'Get Energised', 'red', -2, 
            ('q738egcj8t', 'Presenter seated beside a cartoon caterpillar', 'Be Calm', 'blue', -1, 'After lunch',
             'Settle a lively class and bring the focus back to learning.'),
            ('unmt7t4nsk', 'Two presenters moving in front of gold stars', 'Any of the three', 'pink', 2, 'When attention drops',
-            'Mid-lesson, before a test or on a wet-play day: two minutes, then back to work.')]
+            'Mid-lesson, before a test or on a wet-play day: a few minutes, then back to work.')]
 moments = ''.join(f'<article class="moment"><div class="mimg" style="--tilt:{tilt}deg">{pic(t, alt, w=1280, h=720)}'
                   f'<p class="tag c-{c}">{esc(tag)}</p></div><h3>{esc(h)}</h3><p>{esc(d)}</p></article>'
                   for t, alt, tag, c, tilt, h, d in MOMENTS)
