@@ -81,6 +81,10 @@ out.append('</tbody></table></div></details>')
 
 block = '<!--GEN:packages-->\n' + '\n'.join(out) + '\n<!--/GEN:packages-->'
 page = open(PAGE, encoding='utf-8').read()
+if '<!--GEN:packages-->' not in page:
+    # The one-page mock-up that held this block was removed in P0.14; nothing to rebuild.
+    print('no packages block on the playground front page; nothing to rebuild')
+    raise SystemExit(0)
 page, n = re.subn(r'<!--GEN:packages-->.*?<!--/GEN:packages-->', lambda m: block, page, flags=re.S)
 assert n == 1, 'GEN markers not found'
 open(PAGE, 'w', encoding='utf-8').write(page)

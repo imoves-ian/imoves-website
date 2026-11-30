@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Build the playground's front page (a list of what is here) and its "not built yet" 404 page.
+
+    python3 playground/make-index.py
+
+Writes playground/site/index.html and playground/site/404.html. Cloudflare Pages serves 404.html for
+any address that has no page, so a link to a page that has not been rebuilt yet says so (with a link
+to the same address on imoves.com) instead of showing the front page.
+"""
+import os
+import shared as S
+from shared import esc
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(HERE, 'site')
+
+# What is in the Playground. Add each rebuilt page here as it is built.
+PAGES = [
+    ('/components/', 'Shared components', 'P0.12', 'Header, footer, brush-edged sections, buttons, circles, video, FAQs, testimonials, member benefits and placeholders. Every rebuilt page uses these.'),
+]
+SUGGESTIONS = [
+    ('/homepage/', 'Suggested homepage promoting Active Advent', 'P0.10'),
+    ('/active-advent/', 'Suggested Active Advent page', 'P0.3 to P0.9'),
+    ('/active-advent-snowmen/', 'Active Advent banner with dancing snowmen', 'P0.11'),
+]
+
+CSS = '''<style>
+.contents{padding:24px 0 40px}.contents ul{list-style:none;padding:0;display:grid;gap:14px;max-width:820px}
+.contents li a{display:block;border:2px solid var(--lilac);border-radius:16px;padding:16px 20px;text-decoration:none}
+.contents li a:hover{border-color:var(--purple)}.contents li b{display:block;font-size:1.2rem}
+.contents li span{color:var(--ink)}.contents small{color:var(--ink);opacity:.7}
+</style>'''
+
+def item(href, title, ver, desc=''):
+    d = f'<span>{esc(desc)}</span> ' if desc else ''
+    return f'<li><a href="{href}"><b>{esc(title)}</b>{d}<small>{esc(ver)}</small></a></li>'
+
+body = ('<div class="wrap contents"><p class="eyebrow">imoves playground</p><h1>Pages in the Playground</h1>'
+        '<p>Private work in progress. Nothing here is on imoves.com or the development view.</p>'
+        '<h2>Website rebuild</h2><ul>' + ''.join(item(*p) for p in PAGES) + '</ul>'
+        '<h2>Earlier suggestions</h2><ul>' + ''.join(item(*p) for p in SUGGESTIONS) + '</ul></div>')
+open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(
+    S.page('imoves playground', 'Pages in the imoves playground.', body, extra_head=CSS))
+
+missing = ('<div class="wrap contents"><p class="eyebrow">imoves playground</p><h1>This page isn\'t in the Playground yet</h1>'
+           '<p>It hasn\'t been rebuilt here. You can see the current version on the live site:</p>'
+           '<p><a id="live" class="btn btn-secondary" href="https://imoves.com/">Open it on imoves.com</a></p>'
+           '<p><a href="/">See what is in the Playground</a></p></div>'
+           '<script>document.getElementById("live").href="https://imoves.com"+location.pathname;</script>')
+open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8').write(
+    S.page('Not in the Playground yet | imoves playground', 'This page has not been rebuilt in the Playground yet.', missing))
+print('wrote site/index.html and site/404.html')
