@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""imoves shared components for the rebuilt pages (Playground, P0.12).
+
+Import this from a page builder:
+
+    import shared as S
+    html = S.page(title=..., description=..., body=S.band('blue25', ...) + S.faq([...]))
+
+Built from "Build handover: shared components" (30 Nov 2026). Styles and behaviour live in
+site/shared/shared.css and site/shared/shared.js; the member-benefit wording lives in
+member-benefits.json (one place to change or switch it off). Text in [square brackets] is a
+placeholder: ph() shows it with a dashed outline, and check-placeholders.py lists them, because no
+page may move to staging while it has one.
+"""
+import html, json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SHARED = '/shared/'           # where site/shared is served
+esc = html.escape
+
+# --- links ------------------------------------------------------------------------------------
+LOGIN = 'https://platform.imoves.com/login'
+TRIAL = 'https://platform.imoves.com/sign-up'
+DEMO = 'https://api.leadconnectorhq.com/widget/bookings/imogen-bp'
+PRICING = '/pricing/'
+
+# Header navigation, per the shared-components handover section 3. Targets are today's pages until
+# the agreed navigation document says otherwise (see the review notes on /components/).
+TOPBAR = [('Knowledge Hub', '/teacher-knowledge-hub/'), ('Resource Hub', '/resource-hub/'), ('Help and support', '/help/')]
+OFFER = [('Active Blasts', '/active-blasts/'), ('Active Learning', '/active-learning/'), ('Dance', '/dance/'),
+         ('PE', '/primary-pe/'), ('Active School', '/active-school/')]
+NAV = [('What we offer', OFFER), ('Teacher training', '/cpd-for-primary-school-teachers/'),
+       ('Working across schools', '/mats/'), ('Pricing', PRICING), ('About us', '/about-us/')]
+LOGO = ('header-logo-white.png', 'imoves home')   # the monthly white header logo (November 2026)
+
+# --- 10. placeholders -------------------------------------------------------------------------
+PH = re.compile(r'\[[^\[\]<>]+\]')
+
+def ph(text):
+    """Escape text and show every [placeholder] in it visibly."""
+    return PH.sub(lambda m: f'<mark class="ph">{m.group(0)}</mark>', esc(text, quote=False))
+
+# --- 4. buttons ---------------------------------------------------------------------------------
+def btn_trial(label='Start your free 28-day trial', href=TRIAL):
+    return f'<a class="btn btn-primary" href="{esc(href)}">{esc(label)}</a>'
+
+def btn_demo(label='Book a demo', href=DEMO, on_dark=False):
+    return f'<a class="btn btn-secondary{" on-dark" if on_dark else ""}" href="{esc(href)}">{esc(label)}</a>'
+
+def btn_row(*buttons):
+    return '<div class="btn-row">' + ''.join(buttons) + '</div>'
+
+# --- 2. coloured section with brush edges --------------------------------------------------------
+BANDS = ('purple', 'lilac', 'peach', 'blue25', 'pink25', 'white')
+
+def band(colour, inner, cls='', id=None, label=None):
+    assert colour in BANDS, f'no brush edges for {colour}'
+    attrs = f' id="{id}"' if id else ''
+    attrs += f' aria-label="{esc(label)}"' if label else ''
+    return f'<section class="band band--{colour} {cls}"{attrs}><div class="wrap">{inner}</div></section>'
+
+# --- 5. circles, stickers, photos --------------------------------------------------------------
+CIRCLES = ('purple', 'red', 'pink', 'orange', 'blue', 'green')
+
+def num(n, colour='purple', large=False):
+    assert colour in CIRCLES
+    return f'<span class="brush-num c-{colour}{" lg" if large else ""}">{esc(str(n))}</span>'
+
+def sticker(big, small='', colour='pink', tilt=-2):
+    assert -2 <= tilt <= 2
+    s = f'<small>{esc(small)}</small>' if small else ''
+    return f'<span class="sticker c-{colour}" style="--tilt:{tilt}deg">{esc(big)}{s}</span>'
+
+def tilt_photo(src, alt, tilt=1.5, width=None, height=None):
+    assert -2 <= tilt <= 2
+    wh = f' width="{width}" height="{height}"' if width else ''
+    return f'<img class="tilt-photo" style="--tilt:{tilt}deg" src="{esc(src)}" alt="{esc(alt)}"{wh} loading="lazy">'
+
+# --- 6. video ------------------------------------------------------------------------------------
+def video(uid, title, thumb_jpg, thumb_webp=None, pink=False):
+    """The site's Cloudflare Stream player (video/cf-player.js) with the painted play button.
+    The aria-label names the video."""
+    src = f'<source srcset="{esc(thumb_webp)}" type="image/webp">' if thumb_webp else ''
+    return (f'<div class="cf-video cf-video--brush{" pink" if pink else ""}" data-uid="{esc(uid)}" data-title="{esc(title)}">'
+            f'<button type="button" class="cf-video-thumb" aria-label="Play video: {esc(title)}">'
+            f'<picture>{src}<img src="{esc(thumb_jpg)}" alt="" width="1280" height="720" loading="lazy"></picture>'
+            f'<span class="cf-video-play" aria-hidden="true"></span></button></div>')
+
+# --- 7. FAQ accordion ---------------------------------------------------------------------------
+_faq_n = [0]
+
+def faq(items, heading=None):
+    """items: list of (question, answer_html). The first starts open. Answers are HTML, so pass text
+    through ph() first."""
+    out = [f'<h2>{esc(heading)}</h2>'] if heading else []
+    out.append('<div class="faq">')
+    for i, (q, a) in enumerate(items):
+        _faq_n[0] += 1
+        n = _faq_n[0]
+        open_ = i == 0
+        out.append(f'<div class="faq-item"><h3><button type="button" class="faq-q" id="faq-q{n}" aria-expanded="{str(open_).lower()}" '
+                   f'aria-controls="faq-a{n}">{ph(q)}</button></h3>'
+                   f'<div class="faq-a" id="faq-a{n}" role="region" aria-labelledby="faq-q{n}"{"" if open_ else " hidden"}>{a}</div></div>')
+    out.append('</div>')
+    return ''.join(out)
+
+def cost_faq():
+    """The cost question every product page carries: points to /pricing, ends with the member benefit."""
+    a = (f'<p>Prices depend on your school type and are listed on our <a href="{PRICING}">pricing page</a>.</p>'
+         + (f'<p>{member_faq_sentence()}</p>' if MB['enabled'] else ''))
+    return ('How much does it cost?', a)
+
+# --- 8. testimonials ----------------------------------------------------------------------------
+def testimonials(video_card, quotes):
+    """video_card: (uid, title, thumb_jpg, thumb_webp, caption) or None.
+    quotes: list of (quote, name, role). Consent is held for all (Ian, 26 Nov 2026), so no
+    permission notes; quote wording still to come stays a [placeholder]."""
+    colours = ['var(--pink)', 'var(--orange)', 'var(--blue)', 'var(--green)']
+    v = ''
+    if video_card:
+        uid, title, jpg, webp, cap = video_card
+        v = f'<figure class="t-video">{video(uid, title, jpg, webp)}<figcaption>{ph(cap)}</figcaption></figure>'
+    q = ''.join(f'<figure class="t-quote" style="--q:{colours[i % 4]}"><blockquote><p>{ph(text)}</p></blockquote>'
+                f'<figcaption>{ph(name)}<span>{ph(role)}</span></figcaption></figure>'
+                for i, (text, name, role) in enumerate(quotes))
+    return f'<div class="testimonials">{v}<div class="t-quotes">{q}</div></div>'
+
+# --- 9. member benefits (Davies Sports) ---------------------------------------------------------
+MB = json.load(open(os.path.join(HERE, 'member-benefits.json'), encoding='utf-8'))
+
+def _mb_attrs():
+    return f' data-member-benefit data-expires="{esc(MB["expires"])}"' if MB.get('expires') else ' data-member-benefit'
+
+def member_faq_sentence():
+    link = f'<a href="{esc(MB["link"])}">{esc(MB["partner_name"])}</a>'
+    return ph(MB['faq_sentence']).replace('{partner_link}', link)
+
+def member_benefits():
+    """The light-blue section: after the testimonials and before the FAQs on the five product pages
+    and PE; on the homepage after the testimonials, before "More from imoves". Empty when disabled.
+    Never shows a discount code; never ties the discount to the free trial."""
+    if not MB['enabled']:
+        return ''
+    img = SHARED + 'img/'
+    savings = ''.join(f'<li>Spend {esc(s["spend"])}<strong>Save {esc(s["save"])}</strong></li>' for s in MB['savings'])
+    text = (f'<p class="eyebrow">{ph(MB["eyebrow"])}</p><h2>{ph(MB["headline"])}</h2><p>{ph(MB["copy"])}</p>'
+            f'<h3>{ph(MB["savings_heading"])}</h3><ul class="savings">{savings}</ul>'
+            f'<p class="closing">{ph(MB["closing_line"])}</p>'
+            f'<p><a href="{esc(MB["link"])}">{esc(MB["link_text"])} <span aria-hidden="true">→</span></a></p>'
+            f'<p class="terms">{ph(MB["eligibility"])} {ph(MB["terms"])} {ph(MB.get("expiry_note", ""))}</p>')
+    visual = (f'<div class="visual">{sticker(MB["discount"], "off", "pink", -2)}'
+              f'{tilt_photo(img + MB["image"], MB["image_alt"], 1.5, 800, 502)}'
+              f'<p class="partner"><img src="{img}{esc(MB["partner_logo"])}" alt="{esc(MB["partner_logo_alt"])}" width="640" height="276" loading="lazy">'
+              f'{ph(MB["offer_line"])}</p></div>')
+    return (f'<section class="band band--blue25 member-benefits"{_mb_attrs()} aria-label="{esc(MB["eyebrow"])}">'
+            f'<div class="wrap"><div class="mb-grid"><div>{text}</div>{visual}</div></div></section>')
+
+def member_pricing_line():
+    """Pricing page: the line on every package card."""
+    if not MB['enabled']:
+        return ''
+    return f'<p class="mb-line"{_mb_attrs()}>{ph(MB["offer_line"])}</p>'
+
+def member_pricing_strip():
+    """Pricing page: the strip under the cards."""
+    if not MB['enabled']:
+        return ''
+    return (f'<div class="mb-strip"{_mb_attrs()}><p><strong>{ph(MB["eyebrow"])}:</strong> {ph(MB["offer_line"])}. '
+            f'<a href="{esc(MB["link"])}">{esc(MB["link_text"])}</a></p></div>')
+
+def member_table_row(n_products):
+    """Pricing page: the row in the comparison table (included with every package)."""
+    if not MB['enabled']:
+        return ''
+    return (f'<tr{_mb_attrs()}><td>{ph(MB["offer_line"])}</td>'
+            + '<td class="y" aria-label="Included">✓</td>' * n_products + '</tr>')
+
+# --- 3. header and footer -----------------------------------------------------------------------
+CHEV = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z"/></svg>'
+BURGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+
+def header(logo=LOGO):
+    top = '<div class="topbar"><ul>' + ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for t, h in TOPBAR) + '</ul></div>'
+    items, mob = [], []
+    for label, target in NAV:
+        if isinstance(target, list):
+            sub = ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for t, h in target)
+            items.append(f'<li><button type="button" data-toggle="sub" aria-expanded="false" aria-controls="nav-offer">{esc(label)}{CHEV}</button>'
+                         f'<ul class="sub" id="nav-offer">{sub}</ul></li>')
+            mob.append(f'<li><span class="group-label">{esc(label)}</span><ul class="sub group">{sub}</ul></li>')
+        else:
+            items.append(f'<li><a href="{target}">{esc(label)}</a></li>')
+            mob.append(f'<li><a href="{target}">{esc(label)}</a></li>')
+    hub = ''.join(f'<li class="hub"><a href="{h}">{esc(t)}</a></li>' for t, h in TOPBAR)
+    src, alt = logo
+    return (top + '<header class="site-header"><div class="bar">'
+            f'<a class="logo" href="/"><img src="{SHARED}img/{esc(src)}" alt="{esc(alt)}" width="150" height="42"></a>'
+            f'<nav aria-label="Main"><ul class="menu">{"".join(items)}</ul></nav>'
+            f'<div class="actions"><a class="login" href="{LOGIN}">Log in</a>'
+            f'<a class="btn btn-white" href="{TRIAL}">Start free trial</a>'
+            f'<button type="button" class="menu-toggle" data-toggle="panel" aria-expanded="false" aria-controls="mobile-menu">{BURGER}<span>Menu</span></button></div></div>'
+            f'<nav class="mobile-panel" id="mobile-menu" aria-label="Main" hidden><ul>{"".join(mob)}{hub}</ul>'
+            f'<a class="btn btn-primary" href="{TRIAL}">Start your free 28-day trial</a></nav></header>')
+
+def footer():
+    """The current live footer (Ian: keep it for now), copied from the live homepage on main, with the
+    same links and wording; only the styling classes are new."""
+    path = os.path.join(HERE, 'live-footer.html')
+    return open(path, encoding='utf-8').read()
+
+# --- page shell ---------------------------------------------------------------------------------
+def page(title, description, body, canonical=None, extra_head='', logo=LOGO):
+    """A whole page. Title, description and canonical are passed through unchanged: keep today's
+    values (SEO Manager sign-off needed for any change). Playground pages stay noindex."""
+    can = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''
+    return ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="robots" content="noindex, nofollow">'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}">{can}'
+            '<link rel="icon" href="/favicon.png">'
+            f'<link rel="preload" href="{SHARED}fonts/BalooPrimary-Regular.ttf" as="font" type="font/ttf" crossorigin>'
+            f'<link rel="stylesheet" href="{SHARED}shared.css"><link rel="stylesheet" href="/video/cf-player.css">'
+            f'{extra_head}</head><body>'
+            '<a class="sr-only" href="#main">Skip to content</a>'
+            f'{header(logo)}<main id="main">{body}</main>{footer()}'
+            f'<script src="/video/cf-player.js" defer></script><script src="{SHARED}shared.js" defer></script>'
+            '</body></html>\n')
