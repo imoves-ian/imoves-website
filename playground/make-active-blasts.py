@@ -104,7 +104,7 @@ for i, (k, name, desc, c, items) in enumerate(TYPES):
   <div class="feat-wrap">{feats}</div>
   <div class="feat-info">
     <p class="small-eyebrow">{esc(name)} · sample clip</p>{titles}
-    <p class="chips"><span>3–5 minutes</span><span>No equipment</span><span>In the classroom</span></p>
+    <p class="chips"><span>3–6 minutes</span><span>No equipment</span><span>In the classroom</span></p>
     <p class="small-eyebrow">More {esc(name)} ideas</p>
     <div class="more">{more}</div>
     <p class="note">Sample clips are short extracts. The full Active Blasts, 250+ across all three types, come with the subscription.</p>
@@ -168,7 +168,7 @@ love = f'''<section class="ab-love wrap" aria-labelledby="love-h">
 # ---- 5. which subscription ------------------------------------------------------------------------
 CMP = [('Active Blasts', 'red', 'This page', 'Best for quick movement in any moment.',
         ['250+ short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription'], 'Start a free trial', S.TRIAL, ''),
-       ('Active Learning', 'purple', '', 'Best for movement across the curriculum and the day.',
+       ('Active Learning', 'purple', 'Includes every Active Blast', 'Best for movement across the curriculum and the day.',
         ['2,000+ active lessons across the curriculum', 'Every Active Blast', 'Bonus: PSHE and wellbeing'], 'Explore Active Learning', '/active-learning/', ''),
        ('Active School', 'pink', 'The complete approach', 'Best for movement across the whole school.',
         ['Everything in Active Learning', 'The imoves Primary PE curriculum, including dance', 'One subscription for the whole school'], 'Explore Active School', '/active-school/', ' featured')]
