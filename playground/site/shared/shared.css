@@ -177,10 +177,11 @@ a:hover{text-decoration-thickness:2px}
 .faq-a p:last-child{margin-bottom:0}
 
 /* 8. Testimonials -------------------------------------------------------------------- */
-.testimonials{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.testimonials{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:stretch}
 .t-video{margin:0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(35,31,32,.1)}
 .t-video figcaption{padding:12px 4px 0;font-weight:600}
-.t-quotes{display:grid;gap:16px}
+.t-quotes{display:grid;gap:16px;grid-auto-rows:1fr}
+.t-quote{display:flex;flex-direction:column;justify-content:center}
 .t-quote{margin:0;background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 8px 24px rgba(35,31,32,.1);border-top:6px solid var(--q,var(--pink))}
 .t-quote blockquote{margin:0 0 12px;font-size:1.1rem}
 .t-quote figcaption{font-weight:600;color:var(--purple)}

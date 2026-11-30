@@ -12,7 +12,7 @@ member-benefits.json (one place to change or switch it off). Text in [square bra
 placeholder: ph() shows it with a dashed outline, and check-placeholders.py lists them, because no
 page may move to staging while it has one.
 """
-import html, json, os, re
+import hashlib, html, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHARED = '/shared/'           # where site/shared is served
@@ -123,7 +123,8 @@ def testimonials(video_card, quotes):
     v = ''
     if video_card:
         uid, title, jpg, webp, cap = video_card
-        v = f'<figure class="t-video">{video(uid, title, jpg, webp)}<figcaption>{ph(cap)}</figcaption></figure>'
+        cap_ = f'<figcaption>{ph(cap)}</figcaption>' if cap else ''
+        v = f'<figure class="t-video">{video(uid, title, jpg, webp)}{cap_}</figure>'
     q = ''.join(f'<figure class="t-quote" style="--q:{colours[i % 4]}"><blockquote><p>{ph(text)}</p></blockquote>'
                 f'<figcaption>{ph(name)}<span>{ph(role)}</span></figcaption></figure>'
                 for i, (text, name, role) in enumerate(quotes))
@@ -213,6 +214,12 @@ def footer(joined=False):
     html_ = open(path, encoding='utf-8').read()
     return html_.replace('class="site-footer"', 'class="site-footer joined"', 1) if joined else html_
 
+def bust(url):
+    """Add a content stamp to a site file's address (/shared/shared.css?v=1a2b3c4d), so browsers and
+    Cloudflare fetch the new copy as soon as the file changes."""
+    path = os.path.join(HERE, 'site', url.lstrip('/'))
+    return f'{url}?v={hashlib.sha1(open(path, "rb").read()).hexdigest()[:8]}' if os.path.exists(path) else url
+
 # --- page shell ---------------------------------------------------------------------------------
 def page(title, description, body, canonical=None, extra_head='', logo=LOGO, footer_joined=False, extra_end=''):
     """A whole page. Title, description and canonical are passed through unchanged: keep today's
@@ -224,9 +231,9 @@ def page(title, description, body, canonical=None, extra_head='', logo=LOGO, foo
             f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}">{can}'
             '<link rel="icon" href="/favicon.png">'
             f'<link rel="preload" href="{SHARED}fonts/BalooPrimary-Regular.ttf" as="font" type="font/ttf" crossorigin>'
-            f'<link rel="stylesheet" href="{SHARED}shared.css"><link rel="stylesheet" href="/video/cf-player.css">'
+            f'<link rel="stylesheet" href="{bust(SHARED + "shared.css")}"><link rel="stylesheet" href="{bust("/video/cf-player.css")}">'
             f'{extra_head}</head><body>'
             '<a class="sr-only" href="#main">Skip to content</a>'
             f'{header(logo)}<main id="main">{body}</main>{footer(footer_joined)}{extra_end}'
-            f'<script src="/video/cf-player.js" defer></script><script src="{SHARED}shared.js" defer></script>'
+            f'<script src="{bust("/video/cf-player.js")}" defer></script><script src="{bust(SHARED + "shared.js")}" defer></script>'
             '</body></html>\n')

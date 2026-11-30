@@ -36,7 +36,7 @@ V = {  # key: (Stream uid, thumbnail id in video/thumbs)
     'pilates': ('a73bd36f2254902586783cf0d97ea41c', 'iperb8mmnk'),
     'calm': ('1bae35b104200621c1549efb82b88c6a', 'xd55xtbr7o'),
     'comfort': ('177f1ed8453695293c63376e9b74b0a3', 'pgd1i938wz'),
-    'sample': ('d38bf5938870584531b11519cd4693d5', 'xgv663nxvl'),
+    'promo': ('cc825e8053779783114b9a5b8397d88d', 'arzuzwdkie'),  # Active Blasts - Promo, the live page's video
     'love': ('1f76e81062d1df7f023f6f8a191392ef', '0uu3p3yf6f'),
 }
 def thumb(t): return f'/video/thumbs/{t}.jpg', f'/video/thumbs/{t}.webp'
@@ -54,7 +54,7 @@ TRIAL_BTN = S.btn_trial()
 DEMO_BTN = S.btn_demo()
 
 # ---- 1. hero ------------------------------------------------------------------------------------
-facts = ''.join(f'<li>{esc(f)}</li>' for f in ['2–10 minutes', 'Ages 4–11', 'Little or no equipment', '250+ Blasts'])
+facts = ''.join(f'<li>{esc(f)}</li>' for f in ['2–5 minutes', 'Ages 4–11', '250+ Blasts'])
 tiles = [('erf0zwq9kx', 'Presenter leading Jump, reach and wiggle', 'Get Energised', 'red', -2),
          ('qkj093r7lg', 'Two presenters leading Be an awesome friend', 'Get Focused', 'purple', 2),
          ('3siq9xkodj', 'Presenter leading a Pilates move', 'Be Calm', 'blue', 1.5),
@@ -75,8 +75,7 @@ hero = S.band('red25', f'''
   <div class="hero-visual">
     <img class="deco-fly" src="{B}fly-red.svg" alt="" aria-hidden="true">
     {tile_html}
-    <div class="hero-clip">{clip('sample', 'a sample Active Blast', 'red')}
-      <p class="clip-note">{ph('A short sample clip. [Which Blast — to confirm]')}</p></div>
+    <div class="hero-clip">{clip('promo', 'Active Blasts promo', 'purple', tag='')}</div>
   </div>
 </div>''', cls='ab-hero')
 
@@ -105,10 +104,10 @@ for i, (k, name, desc, c, items) in enumerate(TYPES):
   <div class="feat-wrap">{feats}</div>
   <div class="feat-info">
     <p class="small-eyebrow">{esc(name)} · sample clip</p>{titles}
-    <p class="chips"><span>{ph("[x] minutes")}</span><span>No equipment</span><span>In the classroom</span></p>
+    <p class="chips"><span>3–5 minutes</span><span>No equipment</span><span>In the classroom</span></p>
     <p class="small-eyebrow">More {esc(name)} ideas</p>
     <div class="more">{more}</div>
-    <p class="note">{ph("Sample clips are short extracts. The full Active Blasts, 250+ across all three types, come with the subscription. [Titles, lengths and categories to confirm]")}</p>
+    <p class="note">Sample clips are short extracts. The full Active Blasts, 250+ across all three types, come with the subscription.</p>
   </div>
 </div>''')
 types = f'''<section class="ab-types wrap" aria-labelledby="choose-h">
@@ -131,8 +130,8 @@ moments = ''.join(f'<article class="moment"><div class="mimg" style="--tilt:{til
                   f'<p class="tag c-{c}">{esc(tag)}</p></div><h3>{esc(h)}</h3><p>{esc(d)}</p></article>'
                   for t, alt, tag, c, tilt, h, d in MOMENTS)
 SUB = [('What', '250+ ready-to-play Active Blasts: Get Energised, Get Focused and Be Calm'), ('Ages', '4–11, Reception to Year 6'),
-       ('Length', 'Mostly 2–10 minutes'), ('Setting up', 'None. Little or no equipment, in a normal classroom'),
-       ('Who', 'Every teacher in your school logs in, chooses and presses play [access details to confirm]')]
+       ('Length', 'Mostly 2–5 minutes'), ('Setting up', 'None. Little or no equipment, in a normal classroom'),
+       ('Who', 'Every teacher in your school logs in, chooses and presses play')]
 sub = ''.join(f'<dt>{esc(k)}</dt><dd>{ph(v)}</dd>' for k, v in SUB)
 VARIETY = [('w8yxybhpiy', 'Dance and music'), ('z2rwkhuq6a', 'Fitness and movement'), ('3siq9xkodj', 'Yoga and Pilates'),
            ('pgd1i938wz', 'Calm and wellbeing'), ('yn0jiijefg', 'Themed challenges'), ('9337dervz2', 'Seasonal')]
@@ -147,7 +146,6 @@ moments_sec = S.band('red25', f'''
     <h3>Your Active Blasts subscription</h3>
     <p>A standalone school subscription. You don't need Primary PE or Active School.</p>
     <dl>{sub}</dl>
-    <p class="also"><strong>{ph("Also included [to verify]:")}</strong> challenges, breaktime games, line and transition activities, teacher guidance.</p>
   </div>
   <div class="variety"><p class="small-eyebrow">A mix of themes, from real Active Blasts</p><ul>{variety}</ul></div>
 </div>''', cls='ab-moments', label='Different moments. Different movement.')
@@ -156,14 +154,14 @@ moments_sec = S.band('red25', f'''
 uid, t = V['love']
 love = f'''<section class="ab-love wrap" aria-labelledby="love-h">
 <h2 id="love-h">Why teachers love Active Blasts</h2>
-{S.testimonials((uid, 'why do teachers love imoves?', *thumb(t), '[Video link to confirm]'), [
+{S.testimonials((uid, 'why do teachers love imoves?', *thumb(t), ''), [
     ('“This is an absolutely brilliant way to start the day!”', 'Denise McClean', 'Facebook review'),
     ('“The activities are accessible and enjoyable for all (even us teachers!)”', 'Cath Palmer', 'Trustpilot review'),
-    ('[Placeholder: quote on morning engagement, approved wording to supply]', 'Katie Tomlinson', 'Trustpilot review')])}
+])}
 <div class="help-row">
   <p class="help-h">Help when you want it</p>
   <ul>{"".join(f"<li>{esc(x)}</li>" for x in ["When to use each type", "Introducing a Blast confidently", "Adapting for your class", "Building a daily routine"])}</ul>
-  <p class="read-more">Read more: <a href="/unlock-the-power-of-brain-breaks/">Unlock the power of brain breaks</a> on the Knowledge Hub. {ph("[Online CPD and guidance to verify]")}</p>
+  <p class="read-more">Read more: <a href="/unlock-the-power-of-brain-breaks/">Unlock the power of brain breaks</a> on the Knowledge Hub.</p>
 </div>
 </section>'''
 
@@ -186,10 +184,10 @@ compare = S.band('red25', f'''<h2 id="cmp-h">Which subscription is right for you
 # ---- 7. FAQs --------------------------------------------------------------------------------------
 faqs = f'''<section class="ab-faq wrap" aria-labelledby="faq-h">{S.faq([
     ('What are brain breaks?', '<p>Short breaks from learning that let children move, reset or change pace. Active Blasts are ready-to-play brain breaks in three types: Get Energised, Get Focused and Be Calm.</p>'),
-    ('How long are Active Blasts?', f'<p>{ph("Most last 2–10 minutes. [Range to confirm]")}</p>'),
+    ('How long are Active Blasts?', '<p>Most last 2–5 minutes.</p>'),
     ('Do I need equipment or lots of space?', '<p>They are designed for normal classrooms and need little or no equipment. Any extra requirements are shown with the Blast.</p>'),
     ('What age groups are they for?', '<p>Ages 4–11, from Reception to Year 6.</p>'),
-    ('How do teachers use them?', f'<p>{ph("Teachers log in, choose a Blast and press play on the classroom screen. No planning or setting up. [Access details to confirm]")}</p>'),
+    ('How do teachers use them?', '<p>Teachers log in, choose a Blast and press play on the classroom screen. No planning or setting up.</p>'),
     ('Does the whole school get access?', '<p>Yes. One school subscription covers every teacher.</p>'),
     ('Do we need Primary PE or Active School to use Active Blasts?', '<p>No. Active Blasts is its own school subscription. Every Active Blast is also included in imoves Active Learning and Active School.</p>'),
     S.cost_faq(),
@@ -211,8 +209,8 @@ sticky = (f'<div class="sticky-trial" id="sticky-trial" hidden><span>Free for 28
           f'<a class="btn btn-primary" href="{S.TRIAL}">Start free trial</a></div>')
 
 body = hero + types + moments_sec + love + compare + S.member_benefits() + faqs + final
-head = (META + SCHEMA + '<link rel="stylesheet" href="/active-blasts/active-blasts.css">')
+head = (META + SCHEMA + f'<link rel="stylesheet" href="{S.bust("/active-blasts/active-blasts.css")}">')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, extra_head=head, footer_joined=True,
-                                              extra_end=sticky + '<script src="/active-blasts/active-blasts.js" defer></script>'))
+                                              extra_end=sticky + f'<script src="{S.bust("/active-blasts/active-blasts.js")}" defer></script>'))
 print('wrote', os.path.relpath(OUT, HERE))
