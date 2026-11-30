@@ -9,7 +9,7 @@
 
 /* 1. hero */
 /* the hero tucks up under the header's purple brush edge, as on the canvas */
-.ab-hero{margin-top:-46px;padding:110px 0 36px}
+.ab-hero{margin-top:-24px;padding:88px 0 36px}
 .ab-hero::before{content:none}
 .ab-hero .wrap{max-width:1280px}
 .deco-swirl{position:absolute;right:1%;top:40px;width:110px;z-index:1}
@@ -38,7 +38,7 @@
 .hero-clip .cf-video-thumb{border-radius:16px;box-shadow:0 0 0 7px #fff,0 18px 40px rgba(35,31,32,.25)}
 .clip-note{margin:12px 0 0;text-align:center;font-size:.85rem}
 @media (max-width:820px){
-  .ab-hero{margin-top:-28px;padding:64px 0 64px}
+  .ab-hero{margin-top:-16px;padding:52px 0 64px}
   .hero-visual{height:auto;flex-basis:100%}
   .hero-visual .tile,.hero-visual .deco-fly,.deco-swirl{display:none}
   .hero-clip{position:relative;left:auto;top:auto;width:100%;margin:8px 0 0;translate:none}
@@ -169,9 +169,11 @@
   .sticky-trial .btn{min-height:44px;font-size:1rem;padding:.3em 1.2em}
 }
 
-/* white space between the compare section and member benefits, so both torn edges show (as on the canvas) */
-.ab-compare + .member-benefits{margin-top:100px}
-@media (max-width:640px){.ab-compare + .member-benefits{margin-top:64px}}
+/* member benefits follows the compare section directly: its blue torn edge is painted over the pink, with no white strip between */
+.ab-compare{margin-bottom:0;padding-bottom:100px}
+.ab-compare::after{content:none}
+.ab-compare + .member-benefits{margin-top:0}
+@media (max-width:640px){.ab-compare{padding-bottom:64px}}
 .feat-title:focus{outline:none}
 
 /* 4. the two quotes: a big quotation mark, the quote, then the name at the foot of the card */
