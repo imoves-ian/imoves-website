@@ -102,7 +102,7 @@ a:hover{text-decoration-thickness:2px}
   .topbar{display:none}
   .site-header{margin-bottom:28px}
   .site-header::after{bottom:-28px;height:30px}
-  .site-header nav,.site-header .actions .btn{display:none}
+  .site-header .bar nav,.site-header .actions .btn{display:none}
   .site-header .logo img{width:120px}
   .site-header .actions{gap:12px}
   .menu-toggle{display:inline-flex}
@@ -113,7 +113,7 @@ a:hover{text-decoration-thickness:2px}
   .mobile-panel a{display:block;padding:12px 4px;color:var(--purple);font-weight:600;text-decoration:none}
   .mobile-panel .sub a{font-weight:500;padding:8px 16px}
   .mobile-panel .group-label{display:block;padding:12px 4px 2px;font-weight:700;color:var(--ink)}
-  .mobile-panel .group{margin:0 0 6px;padding:0}
+  .site-header .mobile-panel .sub{display:block;position:static;min-width:0;margin:0 0 6px;padding:0;box-shadow:none;border-radius:0;background:none}
   .mobile-panel .hub a{font-weight:500}
   .mobile-panel .btn{display:flex;width:100%;margin-top:16px}
 }
@@ -167,7 +167,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* 8. Testimonials -------------------------------------------------------------------- */
 .testimonials{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
-.t-video{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(35,31,32,.1)}
+.t-video{margin:0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(35,31,32,.1)}
 .t-video figcaption{padding:12px 4px 0;font-weight:600}
 .t-quotes{display:grid;gap:16px}
 .t-quote{margin:0;background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 8px 24px rgba(35,31,32,.1);border-top:6px solid var(--q,var(--pink))}
