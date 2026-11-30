@@ -54,7 +54,7 @@ TRIAL_BTN = S.btn_trial()
 DEMO_BTN = S.btn_demo()
 
 # ---- 1. hero ------------------------------------------------------------------------------------
-facts = ''.join(f'<li>{esc(f)}</li>' for f in ['2–5 minutes', 'Ages 4–11', '250+ Blasts'])
+facts = ''.join(f'<li>{esc(f)}</li>' for f in ['3–6 minutes', 'Ages 4–11', '250+ Blasts'])
 tiles = [('erf0zwq9kx', 'Presenter leading Jump, reach and wiggle', 'Get Energised', 'red', -2),
          ('qkj093r7lg', 'Two presenters leading Be an awesome friend', 'Get Focused', 'purple', 2),
          ('3siq9xkodj', 'Presenter leading a Pilates move', 'Be Calm', 'blue', 1.5),
@@ -130,7 +130,7 @@ moments = ''.join(f'<article class="moment"><div class="mimg" style="--tilt:{til
                   f'<p class="tag c-{c}">{esc(tag)}</p></div><h3>{esc(h)}</h3><p>{esc(d)}</p></article>'
                   for t, alt, tag, c, tilt, h, d in MOMENTS)
 SUB = [('What', '250+ ready-to-play Active Blasts: Get Energised, Get Focused and Be Calm'), ('Ages', '4–11, Reception to Year 6'),
-       ('Length', 'Mostly 2–5 minutes'), ('Setting up', 'None. Little or no equipment, in a normal classroom'),
+       ('Length', 'Mostly 3–6 minutes'), ('Setting up', 'None. Little or no equipment, in a normal classroom'),
        ('Who', 'Every teacher in your school logs in, chooses and presses play')]
 sub = ''.join(f'<dt>{esc(k)}</dt><dd>{ph(v)}</dd>' for k, v in SUB)
 VARIETY = [('w8yxybhpiy', 'Dance and music'), ('z2rwkhuq6a', 'Fitness and movement'), ('3siq9xkodj', 'Yoga and Pilates'),
@@ -184,7 +184,7 @@ compare = S.band('red25', f'''<h2 id="cmp-h">Which subscription is right for you
 # ---- 7. FAQs --------------------------------------------------------------------------------------
 faqs = f'''<section class="ab-faq wrap" aria-labelledby="faq-h">{S.faq([
     ('What are brain breaks?', '<p>Short breaks from learning that let children move, reset or change pace. Active Blasts are ready-to-play brain breaks in three types: Get Energised, Get Focused and Be Calm.</p>'),
-    ('How long are Active Blasts?', '<p>Most last 2–5 minutes.</p>'),
+    ('How long are Active Blasts?', '<p>Most last 3–6 minutes.</p>'),
     ('Do I need equipment or lots of space?', '<p>They are designed for normal classrooms and need little or no equipment. Any extra requirements are shown with the Blast.</p>'),
     ('What age groups are they for?', '<p>Ages 4–11, from Reception to Year 6.</p>'),
     ('How do teachers use them?', '<p>Teachers log in, choose a Blast and press play on the classroom screen. No planning or setting up.</p>'),
