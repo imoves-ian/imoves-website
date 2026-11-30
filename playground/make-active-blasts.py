@@ -4,12 +4,13 @@
     python3 playground/make-active-blasts.py
 
 From "Build handover: Active Blasts (v3)" (30 Nov 2026) and its design canvas (MainV3 desktop,
-MobileV3 phone). Copy is word for word from the boards. Title, meta description, social tags and
-structured data are copied unchanged from the live page on `main` (any change waits for the SEO
-Manager). Every photo on the canvas is a thumbnail of a video already on the site, so each sample
+MobileV3 phone). Copy is word for word from the boards, except the SEO Manager's P0.20 fixes (main
+heading and opening line carry "brain breaks and movement breaks"). Title, meta description and social
+tags are copied unchanged from the live page on `main`; the Organization data too. BreadcrumbList and
+FAQPage data are built here from this page's own FAQ, so they always match what visitors see. Every photo on the canvas is a thumbnail of a video already on the site, so each sample
 clip plays that video through the site's own Cloudflare Stream player.
 """
-import html, os, re, subprocess
+import html, json, os, re, subprocess
 import shared as S
 from shared import esc, ph
 
@@ -50,7 +51,9 @@ def clip(key, title, colour, tag='Sample clip'):
     return S.video(uid, title, *thumb(t), colour=colour, tag=tag)
 
 B = '/shared/brush/'
-TRIAL_BTN = S.btn_trial()
+AB_TRIAL = S.TRIAL + '?nid=135'   # the Active Blasts trial code, as on the live page (SEO Manager review M2)
+CANONICAL = 'https://imoves.com/active-blasts'   # live address, in the no-slash form Google indexes (M4)
+TRIAL_BTN = S.btn_trial(href=AB_TRIAL)
 DEMO_BTN = S.btn_demo()
 
 # ---- 1. hero ------------------------------------------------------------------------------------
@@ -65,10 +68,10 @@ hero = S.band('red25', f'''
 <img class="deco-swirl" src="{B}swirl-pink.svg" alt="" aria-hidden="true">
 <div class="hero">
   <div class="hero-copy">
-    <h1 class="kicker"><span class="dot c-red" aria-hidden="true"></span>Active Blasts</h1>
+    <h1 class="kicker"><span class="dot c-red" aria-hidden="true"></span>Active Blasts<span class="sr-only">: </span><span class="kicker-sub">Brain breaks and movement breaks for the classroom</span></h1>
     <p class="headline"><span>Choose. Press play.</span> <span>Get moving.</span></p>
     <img class="underline" src="{B}swipe1-red.svg" alt="" aria-hidden="true">
-    <p class="lede">Short, ready-to-play movement videos for any moment of the school day, in any classroom.</p>
+    <p class="lede">Short, ready-to-play movement break videos for any moment of the school day, in any classroom.</p>
     <ul class="pills">{facts}</ul>
     <div class="btn-row" id="hero-cta">{TRIAL_BTN}{DEMO_BTN}</div>
   </div>
@@ -167,7 +170,7 @@ love = f'''<section class="ab-love wrap" aria-labelledby="love-h">
 
 # ---- 5. which subscription ------------------------------------------------------------------------
 CMP = [('Active Blasts', 'red', 'This page', 'Best for quick movement in any moment.',
-        ['250+ short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription'], 'Start a free trial', S.TRIAL, ''),
+        ['250+ short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription'], 'Start a free trial', AB_TRIAL, ''),
        ('Active Learning', 'purple', 'Includes every Active Blast', 'Best for movement across the curriculum and the day.',
         ['2,000+ active lessons across the curriculum', 'Every Active Blast', 'Bonus: PSHE and wellbeing'], 'Explore Active Learning', '/active-learning/', ''),
        ('Active School', 'pink', 'The complete approach', 'Best for movement across the whole school.',
@@ -182,7 +185,7 @@ compare = S.band('red25', f'''<h2 id="cmp-h">Which subscription is right for you
 <div class="cmp">{cards}</div>''', cls='ab-compare', label='Which subscription is right for you?')
 
 # ---- 7. FAQs --------------------------------------------------------------------------------------
-faqs = f'''<section class="ab-faq wrap" aria-labelledby="faq-h">{S.faq([
+FAQS = [
     ('What are brain breaks?', '<p>Short breaks from learning that let children move, reset or change pace. Active Blasts are ready-to-play brain breaks in three types: Get Energised, Get Focused and Be Calm.</p>'),
     ('How long are Active Blasts?', '<p>Most last 3–6 minutes.</p>'),
     ('Do I need equipment or lots of space?', '<p>They are designed for normal classrooms and need little or no equipment. Any extra requirements are shown with the Blast.</p>'),
@@ -191,7 +194,17 @@ faqs = f'''<section class="ab-faq wrap" aria-labelledby="faq-h">{S.faq([
     ('Does the whole school get access?', '<p>Yes. One school subscription covers every teacher.</p>'),
     ('Do we need Primary PE or Active School to use Active Blasts?', '<p>No. Active Blasts is its own school subscription. Every Active Blast is also included in imoves Active Learning and Active School.</p>'),
     S.cost_faq(),
-], heading='Brain break FAQs').replace('<h2>', '<h2 id="faq-h">', 1)}</section>'''
+]
+faqs = f'''<section class="ab-faq wrap" aria-labelledby="faq-h">{S.faq(FAQS, heading='Brain break FAQs').replace('<h2>', '<h2 id="faq-h">', 1)}</section>'''
+
+# ---- structured data built from this page (SEO Manager review M3) --------------------------------------
+def plain(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip().replace(' ,', ',').replace(' .', '.')
+BREAD = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+    {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://imoves.com/'},
+    {'@type': 'ListItem', 'position': 2, 'name': 'Active Blasts', 'item': CANONICAL}]}
+FAQ_LD = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a).replace(' See prices', '')}} for q, a in FAQS]}
+SCHEMA += ''.join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in (BREAD, FAQ_LD))
 
 # ---- 8. final band, straight into the footer ------------------------------------------------------
 final = S.band('purple', f'''<div class="final">
@@ -206,11 +219,11 @@ final = S.band('purple', f'''<div class="final">
 </div>''', cls='ab-final into-footer', label='Get your class moving this week')
 
 sticky = (f'<div class="sticky-trial" id="sticky-trial" hidden><span>Free for 28 days</span>'
-          f'<a class="btn btn-primary" href="{S.TRIAL}">Start free trial</a></div>')
+          f'<a class="btn btn-primary" href="{AB_TRIAL}">Start free trial</a></div>')
 
 body = hero + types + moments_sec + love + compare + S.member_benefits() + faqs + final
 head = (META + SCHEMA + f'<link rel="stylesheet" href="{S.bust("/active-blasts/active-blasts.css")}">')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, extra_head=head, footer_joined=True,
+open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, canonical=CANONICAL, extra_head=head, footer_joined=True,
                                               extra_end=sticky + f'<script src="{S.bust("/active-blasts/active-blasts.js")}" defer></script>'))
 print('wrote', os.path.relpath(OUT, HERE))
