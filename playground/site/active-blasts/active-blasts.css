@@ -1,0 +1,169 @@
+/* Active Blasts pilot page (Playground). Shared parts are in /shared/shared.css; this is the page layout only. */
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;flex:none}
+.c-red{--c:var(--red)} .c-purple{--c:var(--purple)} .c-blue{--c:var(--blue)} .c-pink{--c:var(--pink)}
+.dot.c-red{background:var(--red)} .dot.c-purple{background:var(--purple)} .dot.c-blue{background:var(--blue)} .dot.c-pink{background:var(--pink)}
+.tag{position:absolute;margin:0;font-weight:700;font-size:.95rem;border-radius:999px;padding:2px 12px;background:var(--c);color:#fff;z-index:2}
+.tag.c-pink{color:var(--ink)}
+.small-eyebrow{margin:0;font-size:.95rem;font-weight:700;color:var(--purple)}
+.eyebrow.red{color:var(--red);font-size:1.2rem;font-weight:700}
+
+/* 1. hero */
+/* the hero tucks up under the header's purple brush edge, as on the canvas */
+.ab-hero{margin-top:-46px;padding:110px 0 88px}
+.ab-hero::before{content:none}
+.ab-hero .wrap{max-width:1280px}
+.deco-swirl{position:absolute;right:1%;top:40px;width:110px;z-index:1}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.5rem;font-weight:600;line-height:1.2}
+.kicker .dot{background:var(--red)}
+.headline{margin:0;font-size:clamp(2.6rem,5.2vw,4rem);line-height:1.02;color:var(--purple);font-weight:700}
+.underline{width:300px;height:38px;margin-top:-6px}
+.lede{margin:0;font-size:1.25rem}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pills li{background:#fff;border-radius:999px;padding:4px 14px;font-size:1.05rem;font-weight:700;color:var(--purple)}
+.hero-visual{flex:1 1 600px;position:relative;height:540px}
+.hero-visual .deco-fly{position:absolute;left:6%;top:14%;width:88%;z-index:0}
+.tile{position:absolute;width:34%;margin:0;transform:rotate(var(--tilt));z-index:1}
+.tile img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 0 0 5px #fff}
+.tile .tag{left:-8px;bottom:-14px}
+.tile.t0{left:0;top:0}.tile.t1{left:66%;top:14px}.tile.t2{left:3%;top:72%}.tile.t3{left:64%;top:74%}
+.tile.t1 .tag,.tile.t3 .tag{left:auto;right:-8px}
+.tile.t2 .tag,.tile.t3 .tag{bottom:auto;top:-14px}
+.hero-clip{position:absolute;left:24%;top:50%;width:52%;margin-top:-130px;transform:rotate(-1.5deg);z-index:3}
+.hero-clip .cf-video-thumb{border-radius:16px;box-shadow:0 0 0 7px #fff,0 18px 40px rgba(35,31,32,.25)}
+.clip-note{margin:12px 0 0;text-align:center;font-size:.85rem}
+@media (max-width:820px){
+  .ab-hero{margin-top:-28px;padding:64px 0 64px}
+  .hero-visual{height:auto;flex-basis:100%}
+  .hero-visual .tile,.hero-visual .deco-fly,.deco-swirl{display:none}
+  .hero-clip{position:relative;left:auto;top:auto;width:100%;margin:8px 0 0}
+  .underline{width:220px;height:28px}
+}
+
+/* 2. three types */
+.ab-types{padding-top:56px;padding-bottom:72px;display:flex;flex-direction:column;gap:24px}
+.ab-types h2{margin:0}
+.ab-types .eyebrow{margin:0}
+.type-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.type-tab{font-family:inherit;text-align:left;cursor:pointer;border:4px solid var(--c);background:#fff;border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;min-height:112px;transition:transform .15s,box-shadow .15s}
+.type-tab[aria-selected="true"]{transform:translateY(-4px);box-shadow:0 10px 24px rgba(35,31,32,.15)}
+.type-tab.c-red[aria-selected="true"]{background:var(--red25)}
+.type-tab.c-purple[aria-selected="true"]{background:var(--lilac)}
+.type-tab.c-blue[aria-selected="true"]{background:var(--blue25)}
+.ticon{grid-row:1 / span 2;position:relative;width:70px;height:66px}
+.ticon img{position:absolute;inset:0;width:70px;height:66px}
+.ticon svg{position:absolute;left:18px;top:16px;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.tname{font-size:1.75rem;font-weight:700;line-height:1.1;color:var(--purple)}
+.tdesc{font-size:1rem;color:var(--ink)}
+.type-panel{border-radius:26px;padding:32px;display:flex;flex-wrap:wrap;gap:36px;align-items:center}
+.type-panel.c-red{background:var(--red25)}.type-panel.c-purple{background:var(--lilac)}.type-panel.c-blue{background:var(--blue25)}
+.type-panel[hidden]{display:none}
+.feat-wrap{flex:1 1 560px}
+.feat .cf-video-thumb{border-radius:18px;box-shadow:0 0 0 6px #fff;transform:rotate(-1deg)}
+.feat-info{flex:1 1 360px;display:flex;flex-direction:column;gap:12px}
+.feat-title{margin:0;font-size:2rem}
+.chips{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border-radius:999px;padding:2px 12px;font-size:.95rem;font-weight:700}
+.more{display:flex;gap:14px}
+.more-btn{flex:1;font-family:inherit;cursor:pointer;border:0;background:transparent;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left;max-width:50%}
+.more-btn[hidden]{display:none}
+.more-btn img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 0 0 3px #fff}
+.more-btn span{font-size:.95rem;font-weight:700;color:var(--purple);line-height:1.2}
+.note{margin:4px 0 0;font-size:.88rem}
+@media (max-width:820px){
+  .type-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .type-tab{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;padding:10px 6px;border-width:3px;border-radius:16px}
+  .ticon{grid-row:auto;width:48px;height:45px}.ticon img{width:48px;height:45px}.ticon svg{left:12px;top:10px;width:24px;height:24px}
+  .tname{font-size:1rem}.tdesc{display:none}
+  .type-panel{padding:18px;gap:18px}
+  .feat-title{font-size:1.5rem}
+}
+
+/* 3. moments and subscription */
+.ab-moments .wrap,.ab-compare .wrap{display:flex;flex-direction:column;gap:20px}
+.ab-moments h2,.ab-moments .eyebrow,.ab-compare h2{margin:0}
+.intro{margin:0;font-size:1.15rem}
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:8px}
+.moment h3{margin:20px 0 4px;font-size:1.5rem}
+.moment p{margin:0}
+.mimg{position:relative}
+.mimg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:0 0 0 5px #fff;transform:rotate(var(--tilt))}
+.mimg .tag{left:-8px;bottom:-12px}
+.sub-box{display:flex;flex-wrap:wrap;gap:36px;align-items:center;background:#fff;border-radius:24px;padding:28px 32px;margin-top:12px}
+.sub-text{flex:1 1 400px;display:flex;flex-direction:column;gap:10px}
+.sub-text h3{margin:0;font-size:1.9rem}
+.sub-text p{margin:0}
+.sub-text dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.sub-text dt{font-weight:700;color:var(--purple)}
+.sub-text dd{margin:0}
+.also{font-size:.9rem}
+.also strong{color:var(--purple)}
+.variety{flex:1 1 520px;display:flex;flex-direction:column;gap:8px}
+.variety ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.variety li{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:700;color:var(--purple);line-height:1.2}
+.variety img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+@media (max-width:980px){.moments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .moments{grid-template-columns:1fr;gap:24px}
+  .sub-box{padding:20px}
+  .variety ul{display:flex;flex-wrap:wrap;gap:8px}
+  .variety li{background:var(--red25);border-radius:999px;padding:4px 12px}
+  .variety li picture{display:none}
+}
+
+/* 4. why teachers love */
+.ab-love{padding-top:48px;padding-bottom:48px;display:flex;flex-direction:column;gap:28px}
+.ab-love h2{margin:0}
+.help-row{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;border-top:3px solid var(--red25);padding-top:24px}
+.help-h{margin:0;font-size:1.25rem;font-weight:700;color:var(--purple)}
+.help-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.help-row li{display:flex;align-items:center;gap:8px}
+.help-row li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red)}
+.read-more{margin:0;flex-basis:100%;font-size:.95rem}
+.read-more a{font-weight:700}
+
+/* 5. compare */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.cmp-card{border:2px solid var(--lilac);background:#fff;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.cmp-card:first-child{border-color:var(--red25)}
+.cmp-card.featured{border:4px solid var(--purple);transform:translateY(-6px)}
+.ctag{align-self:flex-start;background:var(--red25);color:var(--ink);font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.featured .ctag{background:var(--purple);color:#fff}
+.cname{margin:0;display:flex;align-items:center;gap:8px}.cname strong{font-size:1.5rem;color:var(--purple)}
+.cname .dot{width:14px;height:14px}
+.best{margin:0;font-weight:700}
+.cmp-card ul{margin:0;padding-left:20px;font-size:.95rem}
+.cmp-card a{margin-top:auto;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:820px){.cmp{grid-template-columns:1fr}.cmp-card.featured{transform:none}}
+
+/* 6/7. member benefits and FAQ spacing */
+.ab-faq{padding-top:48px;padding-bottom:64px}
+.ab-faq .faq{max-width:none}
+.ab-faq .faq{border-top:3px solid var(--red)}
+.ab-faq .faq-item{border-bottom-color:#EF9A94}
+
+/* 8. final */
+.ab-final{padding:40px 0 64px}
+.final{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.final-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:14px}
+.final-copy h2{margin:0}.final-copy p{margin:0}
+.final-copy .big{font-size:1.25rem}
+.final-visual{flex:1 1 400px;position:relative;margin:20px 0}
+.final-visual .deco-fly{position:absolute;left:-8%;top:-16%;width:116%;z-index:0}
+.tilt-img{position:relative;z-index:1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;transform:rotate(1.5deg)}
+@media (max-width:640px){.final-visual .deco-fly{display:none}}
+
+/* phone: sticky trial bar */
+.sticky-trial{display:none}
+@media (max-width:640px){
+  .sticky-trial{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 18px rgba(35,31,32,.15);font-weight:700;color:var(--purple)}
+  .sticky-trial[hidden]{display:none}
+  .sticky-trial .btn{min-height:44px;font-size:1rem;padding:.3em 1.2em}
+}
+
+/* white space between the compare section and member benefits, so both torn edges show (as on the canvas) */
+.ab-compare + .member-benefits{margin-top:100px}
+@media (max-width:640px){.ab-compare + .member-benefits{margin-top:64px}}
+.feat-title:focus{outline:none}

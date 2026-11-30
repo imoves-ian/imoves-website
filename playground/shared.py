@@ -51,7 +51,7 @@ def btn_row(*buttons):
     return '<div class="btn-row">' + ''.join(buttons) + '</div>'
 
 # --- 2. coloured section with brush edges --------------------------------------------------------
-BANDS = ('purple', 'lilac', 'peach', 'blue25', 'pink25', 'white')
+BANDS = ('purple', 'lilac', 'peach', 'blue25', 'pink25', 'red25', 'white')
 
 def band(colour, inner, cls='', id=None, label=None):
     assert colour in BANDS, f'no brush edges for {colour}'
@@ -77,14 +77,18 @@ def tilt_photo(src, alt, tilt=1.5, width=None, height=None):
     return f'<img class="tilt-photo" style="--tilt:{tilt}deg" src="{esc(src)}" alt="{esc(alt)}"{wh} loading="lazy">'
 
 # --- 6. video ------------------------------------------------------------------------------------
-def video(uid, title, thumb_jpg, thumb_webp=None, pink=False):
+def video(uid, title, thumb_jpg, thumb_webp=None, pink=False, colour='purple', tag=''):
     """The site's Cloudflare Stream player (video/cf-player.js) with the painted play button.
-    The aria-label names the video."""
+    The aria-label names the video. colour: the painted circle (dark triangle on pink and orange)."""
+    if pink:
+        colour = 'pink'
+    assert colour in CIRCLES
     src = f'<source srcset="{esc(thumb_webp)}" type="image/webp">' if thumb_webp else ''
-    return (f'<div class="cf-video cf-video--brush{" pink" if pink else ""}" data-uid="{esc(uid)}" data-title="{esc(title)}">'
+    t = f'<span class="clip-tag">{esc(tag)}</span>' if tag else ''
+    return (f'<div class="cf-video cf-video--brush c-{colour}" data-uid="{esc(uid)}" data-title="{esc(title)}">'
             f'<button type="button" class="cf-video-thumb" aria-label="Play video: {esc(title)}">'
             f'<picture>{src}<img src="{esc(thumb_jpg)}" alt="" width="1280" height="720" loading="lazy"></picture>'
-            f'<span class="cf-video-play" aria-hidden="true"></span></button></div>')
+            f'{t}<span class="cf-video-play" aria-hidden="true"></span></button></div>')
 
 # --- 7. FAQ accordion ---------------------------------------------------------------------------
 _faq_n = [0]
@@ -106,7 +110,7 @@ def faq(items, heading=None):
 
 def cost_faq():
     """The cost question every product page carries: points to /pricing, ends with the member benefit."""
-    a = (f'<p>Prices depend on your school type and are listed on our <a href="{PRICING}">pricing page</a>.</p>'
+    a = (f'<p>Prices depend on your school type and are listed on our pricing page. <a href="{PRICING}">See prices</a></p>'
          + (f'<p>{member_faq_sentence()}</p>' if MB['enabled'] else ''))
     return ('How much does it cost?', a)
 
@@ -202,14 +206,15 @@ def header(logo=LOGO):
             f'<nav class="mobile-panel" id="mobile-menu" aria-label="Main" hidden><ul>{"".join(mob)}{hub}</ul>'
             f'<a class="btn btn-primary" href="{TRIAL}">Start your free 28-day trial</a></nav></header>')
 
-def footer():
+def footer(joined=False):
     """The current live footer (Ian: keep it for now), copied from the live homepage on main, with the
     same links and wording; only the styling classes are new."""
     path = os.path.join(HERE, 'live-footer.html')
-    return open(path, encoding='utf-8').read()
+    html_ = open(path, encoding='utf-8').read()
+    return html_.replace('class="site-footer"', 'class="site-footer joined"', 1) if joined else html_
 
 # --- page shell ---------------------------------------------------------------------------------
-def page(title, description, body, canonical=None, extra_head='', logo=LOGO):
+def page(title, description, body, canonical=None, extra_head='', logo=LOGO, footer_joined=False, extra_end=''):
     """A whole page. Title, description and canonical are passed through unchanged: keep today's
     values (SEO Manager sign-off needed for any change). Playground pages stay noindex."""
     can = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''
@@ -222,6 +227,6 @@ def page(title, description, body, canonical=None, extra_head='', logo=LOGO):
             f'<link rel="stylesheet" href="{SHARED}shared.css"><link rel="stylesheet" href="/video/cf-player.css">'
             f'{extra_head}</head><body>'
             '<a class="sr-only" href="#main">Skip to content</a>'
-            f'{header(logo)}<main id="main">{body}</main>{footer()}'
+            f'{header(logo)}<main id="main">{body}</main>{footer(footer_joined)}{extra_end}'
             f'<script src="/video/cf-player.js" defer></script><script src="{SHARED}shared.js" defer></script>'
             '</body></html>\n')
