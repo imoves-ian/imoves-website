@@ -70,15 +70,14 @@ hero = S.band('blue25', f'''
 <div class="hero">
   <div class="hero-copy">
     <h1 class="kicker"><span class="dot c-blue" aria-hidden="true"></span>Dance<span class="sr-only">: </span><span class="kicker-sub">Primary dance lessons and scheme of work, EYFS to Year 6</span></h1>
-    <p class="headline">You don't need to be a dancer to deliver high-quality primary dance</p>
+    <p class="headline">You don't need to be a dancer to deliver <span class="nowrap">high-quality</span> primary dance</p>
     <span class="underline" aria-hidden="true"></span>
-    <p class="lede">Teaching dance can feel daunting. imoves makes it easier with ready-to-teach lessons, bespoke music, video demonstrations and practical support.</p>
+    <p class="lede">Ready-to-teach lessons, bespoke music and video demonstrations make dance easy to teach.</p>
     <div class="btn-row" id="hero-cta">{TRIAL_BTN}{S.btn_demo()}</div>
   </div>
   <div class="afpe">{AFPE}<p><strong>afPE Approved PE Curriculum</strong><span>Our Primary PE curriculum, including dance</span></p></div>
   <div class="hero-visual">
-    <div class="hero-clip"><img class="hero-circle" src="{B}circle-pink.svg" alt="" aria-hidden="true">{clip('promo', 'imoves Dance introduction', 'pink')}
-      <p class="clip-note">Watch a short introduction {ph('[featured dance video — to be selected]')}</p></div>
+    <div class="hero-clip"><img class="hero-circle" src="{B}circle-pink.svg" alt="" aria-hidden="true">{clip('promo', 'imoves Dance introduction', 'pink')}</div>
     <div class="hero-styles"><p class="pill">200+ lessons · 60+ styles and topics</p>
       <div class="hs-grid"><figure class="hs hs1">{img('double-jump-turn', 'An imoves presenter demonstrating the double jump turn')}</figure>
       <figure class="hs hs2">{img('the-sword', 'An imoves presenter demonstrating the sword move')}</figure></div></div>
