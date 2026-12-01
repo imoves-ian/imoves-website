@@ -69,7 +69,7 @@ hero = S.band('blue25', f'''
 <img class="hero-splash" src="{D}splash-blue.svg" alt="" aria-hidden="true">
 <div class="hero">
   <div class="hero-copy">
-    <h1 class="kicker"><span class="dot c-blue" aria-hidden="true"></span>Dance</h1>
+    <h1 class="kicker"><span class="dot c-blue" aria-hidden="true"></span>Dance<span class="sr-only">: </span><span class="kicker-sub">Primary dance lessons and scheme of work, EYFS to Year 6</span></h1>
     <p class="headline">You don't need to be a dancer to deliver high-quality primary dance</p>
     <span class="underline" aria-hidden="true"></span>
     <p class="lede">Teaching dance can feel daunting. imoves makes it easier with ready-to-teach lessons, bespoke music, video demonstrations and practical support.</p>
@@ -79,7 +79,7 @@ hero = S.band('blue25', f'''
   <div class="hero-visual">
     <div class="hero-clip"><img class="hero-circle" src="{B}circle-pink.svg" alt="" aria-hidden="true">{clip('promo', 'imoves Dance introduction', 'pink')}
       <p class="clip-note">Watch a short introduction {ph('[featured dance video — to be selected]')}</p></div>
-    <div class="hero-styles"><p class="pill">60+ styles and topics</p>
+    <div class="hero-styles"><p class="pill">200+ lessons · 60+ styles and topics</p>
       <div class="hs-grid"><figure class="hs hs1">{img('double-jump-turn', 'An imoves presenter demonstrating the double jump turn')}</figure>
       <figure class="hs hs2">{img('the-sword', 'An imoves presenter demonstrating the sword move')}</figure></div></div>
   </div>
@@ -273,7 +273,7 @@ cost = (f'<p>Prices depend on your school type and are listed on our pricing pag
         + (f' {S.member_faq_sentence()}' if S.MB['enabled'] else '') + '</p>')
 FAQS = [
     ("I've never taught dance. Will this work for me?", '<p>Yes. The inspiration videos model the movements and each lesson comes with a plan and music, so you guide the learning and the children do the dancing.</p>'),
-    ('Which year groups does it cover?', '<p>EYFS to Year 6, with progression planned across EYFS, KS1, Lower KS2 and Upper KS2.</p>'),
+    ('Which year groups does it cover?', '<p>EYFS to Year 6. Over 200 primary dance lessons, with progression planned across EYFS, KS1, Lower KS2 and Upper KS2.</p>'),
     ('Is it per teacher or per school?', '<p>Per school. Every teacher gets every lesson.</p>'),
     ('What space and equipment do we need?', '<p>A screen for the videos and a hall or cleared classroom. Any extra resources are listed in the lesson.</p>'),
     ('Is dance included in Primary PE?', '<p>Yes. Dance is part of imoves Primary PE and Active School. If you only want dance, you can subscribe to Dance on its own.</p>'),

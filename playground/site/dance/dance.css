@@ -31,6 +31,7 @@
 .hero-visual{grid-area:vis;display:flex;flex-direction:column;gap:30px;padding:10px 0}
 .kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.5rem;font-weight:600;line-height:1.2}
 .kicker .dot{width:16px;height:16px}
+.kicker{flex-wrap:wrap;row-gap:2px} .kicker-sub{flex-basis:100%;font-size:1.05rem;font-weight:600;color:var(--ink)}   /* P0.25: search phrase in the main heading */
 .headline{margin:0;font-size:clamp(2.3rem,3.7vw,3.25rem);line-height:1.05;color:var(--purple);font-weight:700}
 .lede{margin:0;font-size:1.3rem;line-height:1.45}
 #hero-cta{margin-top:12px}
@@ -162,6 +163,7 @@
 .pr.c-pink::before{background-image:url(/shared/brush/circle-pink.svg)}.pr.c-green::before{background-image:url(/shared/brush/circle-green.svg)}
 .pr-word{position:relative;font-weight:700;font-size:.8rem;color:#fff}
 .pr.c-orange .pr-word,.pr.c-pink .pr-word{color:var(--ink)}
+.pr.c-red .pr-word,.pr.c-blue .pr-word,.pr.c-green .pr-word{color:#000}   /* P0.25: white on red, blue and green failed contrast */
 .pd-wrap{position:absolute;inset:0;pointer-events:none}
 .pd{position:absolute;overflow:visible}
 .pr-travel{transform:translate(4px,0) rotate(-4deg)}
