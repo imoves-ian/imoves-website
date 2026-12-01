@@ -6,6 +6,7 @@
 - Writes a Cloudflare `_redirects` file from the meta-refresh stub pages, so legacy URLs answer
   with a real 301 instead of a 0-second refresh (the stubs stay too, as a fallback).
 - Fails if any file is over Cloudflare Pages' 25 MiB limit or the file count is over 20,000.
+- Fails if any published page's header differs from partials/header.html (v0.36; see tools/header.py).
 Usage: python3 tools/build-dist.py [dist]
 """
 import os, re, shutil, sys, glob
@@ -13,7 +14,9 @@ from urllib.parse import urljoin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else 'dist')
-EXCLUDE = re.compile(r'^(version-[a-z]|tools|brand|\.github|dist|node_modules|\.git)(/|$)|^(README\.md|CLAUDE\.md|\.nojekyll)$')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import header as site_header
+EXCLUDE = site_header.EXCLUDE  # tools, brand, partials, the frozen versions and other non-site files
 
 if os.path.exists(DIST): shutil.rmtree(DIST)
 count = 0; too_big = []
@@ -27,6 +30,17 @@ for dirpath, dirs, files in os.walk(ROOT):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(src, dst); count += 1
         if os.path.getsize(src) > 25 * 1024 * 1024: too_big.append((r, os.path.getsize(src)))
+
+# One header for every page (v0.36): each published page must carry partials/header.html exactly
+# (its own {{ROOT}} filled in, whitespace aside). Stop before anything is published if one differs.
+header_pages = site_header.published_pages(DIST)
+header_wrong = [f'{rel}: {r}' for rel in header_pages if (r := site_header.check(DIST, rel))]
+if header_wrong:
+    print(f'HEADER CHECK FAILED on {len(header_wrong)} of {len(header_pages)} pages. Edit partials/header.html, '
+          'never a page, then run python3 tools/apply-header.py:')
+    for w in header_wrong: print('  ' + w)
+    sys.exit(1)
+print(f'header check: {len(header_pages)} pages, all match partials/header.html')
 
 # _redirects from the meta-refresh stubs
 rules = []

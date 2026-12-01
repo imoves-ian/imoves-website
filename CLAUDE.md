@@ -1,6 +1,6 @@
-# imoves.com website - briefing for Claude v0.2
+# imoves.com website - briefing for Claude v0.3
 
-v0.1 by David Laycock, 11 November 2026. v0.2 updated by Claude for Ian Pickles, 12 November 2026: new hosting, development view lock, logo rule and brand rules.
+v0.1 by David Laycock, 11 November 2026. v0.2 updated by Claude for Ian Pickles, 12 November 2026: new hosting, development view lock, logo rule and brand rules. v0.3 updated by Claude for Ian Pickles, 1 December 2026 (website v0.36): one site-wide header from `partials/header.html`, the monthly logo policy and process, the build's header check, and the conventions rule.
 
 ## What this is
 
@@ -17,9 +17,9 @@ The site is plain static HTML in a GitHub repository. GitHub Actions builds it a
 | Item | Detail |
 | --- | --- |
 | Repository | [github.com/imoves-ian/imoves-website](https://github.com/imoves-ian/imoves-website), owned by Ian (public, so never commit secrets). The old address github.com/dmlaycock/imoves-website forwards to it |
-| Site structure | One folder per page, each with an `index.html`. No framework, no CMS. Header, menu and footer are repeated inside every page file |
+| Site structure | One folder per page, each with an `index.html`. No framework, no CMS. Every page file is complete on its own: the header (logo and menu) is a copy of `partials/header.html` written in by `tools/apply-header.py`, between the comments `<!-- site header: partials/header.html -->` and `<!-- /site header -->`. The footer is still repeated inside every page file |
 | Publishing | `.github/workflows/deploy-cloudflare.yml` runs `python3 tools/build-dist.py dist` and uploads `dist` with wrangler to the Cloudflare Pages project **`imoves-site`** (a direct-upload project, not Git-linked). It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` |
-| What the build does | Leaves out `tools`, `brand`, the frozen `version-*` folders and other non-site files; switches absolute links to https://imoves.com; regenerates `sitemap.xml` from the published pages; writes the Cloudflare `_redirects` file from the redirect stub pages; fails if any file exceeds 25 MiB |
+| What the build does | Fails, before anything is published, if any page's header differs from `partials/header.html`, and names the pages; leaves out `tools`, `brand`, `partials`, the frozen `version-*` folders and other non-site files; switches absolute links to https://imoves.com; regenerates `sitemap.xml` from the published pages; writes the Cloudflare `_redirects` file from the redirect stub pages; fails if any file exceeds 25 MiB |
 | Live branch | `production` publishes to [imoves.com](https://imoves.com) and www.imoves.com (custom domains of `imoves-site`) |
 | Development branch | `main` publishes to [main.imoves-site.pages.dev](https://main.imoves-site.pages.dev) |
 | Manual run | Actions tab, "Deploy to Cloudflare Pages", "Run workflow" rebuilds and redeploys the `production` branch exactly as it stands. Nothing in git changes |
@@ -74,14 +74,27 @@ These rules hold for every request, however small.
 - Write in UK English.
 - Follow the imoves brand rules (Claude Project doc `imoves brand rules for Claude`; brand files in `brand/`). Use only the approved colours, Baloo Primary and the supplied logo and brush files. Never redraw a logo or brush shape. If Ian asks for something off-brand, flag it and get his confirmation first.
 - The imoves logo is the full "imoves" wordmark: the purple version on white, the white version on purple and other brand colours. The "im" mark is the favicon and social media logo. The old blue-and-pink "imoves" wordmark is retired, and using it anywhere is an error.
-- The top-left header logo changes every month to a themed version Ian supplies. The header is purple, so it always takes the **white** version. It lives at `images/300x0/0x0-0x0/logos/<month>-white-logo.png` (300 x 84 px, shown at 150px wide) and is referenced in every page file, so swapping it is a site-wide scripted change. **Exception:** `/active-advent` carries the Active Advent campaign logo in that position instead (brand exception confirmed by Ian, 12 November 2026, v0.32). The monthly swap leaves that page alone; its logo files are `images/300x0/0x0-0x0/logos/active-advent-logo.png` and `.webp`, and the original pack is in `brand/logos/campaigns`.
+- **Monthly logo policy.** imoves changes its logo every month to a themed version of the imoves wordmark (seasons, celebrations, events). It is the same brand, not a new one, and the monthly change is a deliberate site-wide branding update, never a page-by-page design decision. The current month's approved logo appears in the header of every page, the same on desktop, tablet and phone, and always links to the homepage. The header is purple, so it takes the month's **white** version. It is never stretched, cropped or distorted, and must stay clear against the header. There is no automatic, date-based switching: each month's logo goes live only when Ian approves that version. Follow the "Monthly header logo" task below.
+- Campaign logos (for example Active Advent) never replace the imoves logo in the header. They go in the page content or banner: `/active-advent` shows the Active Advent logo above its banner heading (files `images/300x0/0x0-0x0/logos/active-advent-logo.png` and `.webp`; original pack in `brand/logos/campaigns`).
 - imoves sells five school packages: Active Blasts, Active Learning, Dance, PE and Active School. Do not add buy buttons or prices for anything else. Gymnastics and Mental Wellbeing are content inside packages, not products.
 - Add no new third-party scripts, trackers or embeds without Ian's approval.
+
+**One header**
+
+- The website has one authoritative header and menu: `partials/header.html`. The logo, the menu items, their wording and order, Login and Get FREE Access are the same on every published page, including blog articles, thank-you pages, older landing pages and `404.html`.
+- The header, logo and menu are site-wide. They come from `partials/header.html` and never vary by page, even if asked. Campaign branding goes in the page banner. If a request would change the header on one page only, explain why the site keeps one header and offer the banner alternative instead.
+- Every header or menu change, including the monthly logo, is an edit to `partials/header.html` followed by `python3 tools/apply-header.py`, which writes it into every page. Never edit the header inside a page file: the build compares every page with the partial and fails if one differs (`tools/header.py` holds the check). Never weaken or bypass that check to get a change through.
+- A seasonal or campaign menu item is added to `partials/header.html` (so every page gets it) or not added at all. If it should disappear on a date, it carries its own self-removal script inside the partial.
+- A new page copied from an existing one already has the header. Run `python3 tools/apply-header.py --check` before committing.
+
+**Conventions**
+
+- Before building a requested change, give an honest view if it breaks normal website conventions, these rules or what visitors expect (for example navigation, branding, page structure or accessibility), and suggest the conventional alternative. Ian decides; build what he confirms.
 
 **Technical**
 
 - Do not hand-edit generated content. The comparison table on the homepage and `/pricing` comes from `tools/versiond-compare.py`. The sitemap comes from the build.
-- A menu, header or footer change touches every page file. Make it with a script and check a sample of pages.
+- A header or menu change goes through `partials/header.html` (see One header). A footer change touches every page file: make it with a script and check a sample of pages.
 - Keep every file under 25 MiB. Give any image over 150 KB a WebP version, following the existing `<picture>` pattern.
 - When a page goes, forward its address rather than leaving a dead link. Read `tools/build-dist.py` and `tools/redirects.json` and follow the existing pattern.
 - Log every stop-gap in `tools/issues-log.md` with the date, how it is handled now, and the proper fix.
@@ -105,7 +118,7 @@ These rules hold for every request, however small.
 | --- | --- |
 | `brand/fonts` | Baloo Primary Regular, Medium, SemiBold, Bold and ExtraBold (.ttf, SIL Open Font License 1.1). Approved weights: Regular to Bold. ExtraBold is not used unless Ian says so |
 | `brand/logos` | The logo pack as supplied: main logo (purple, white, black; RGB and CMYK), strapline logos, "im" social media logo, favicon, animation artwork |
-| `brand/logos/monthly` | Monthly header logos at full size, as supplied by Ian |
+| `brand/logos/monthly` | Monthly logos at full size, as supplied by Ian: `<yyyy-mm> <Month> - white logo.png` (used for the header) and `- colour logo.png` (for white backgrounds; kept for reference) |
 | `brand/brush-graphics` | The 20 brush shapes: PNG and EPS in Purple, Red, Pink, Orange and Blue, plus single-colour SVG masters (no fill set, so any brand colour can be applied with CSS) |
 
 ## Common tasks and known stop-gaps
@@ -114,7 +127,8 @@ These rules hold for every request, however small.
 | --- | --- |
 | Change wording or an image on a page | Edit that page's `index.html`. Keep the page title, description and social tags in step if the subject changes |
 | Change a price or a feature in the comparison table | Edit the data block in `tools/versiond-compare.py` and run it. It rewrites the homepage and `/pricing` together. Remind Ian that the same price must also change in Quickbase |
-| Monthly header logo | Save Ian's white logo in `brand/logos/monthly`, make a 300 x 84 PNG at `images/300x0/0x0-0x0/logos/<month>-white-logo.png`, and update the `src` and `alt` in every page file with a script |
+| Monthly header logo | Ian supplies the month's approved logo; he does not need to say which pages. (1) Check it: the **white** version (a colour version goes on white backgrounds, not the header), PNG with a transparent background, trimmed with little empty margin, not interlaced (the resize script needs that; ask Ian for a re-export otherwise), and legible on the purple header. Report its size and proportions, and ask Ian if anything is wrong rather than cropping or stretching it. (2) Save it as `brand/logos/monthly/<yyyy-mm> <Month> - white logo.png`. (3) Make the header copy 84px tall, width in proportion: `python3 tools/make-header-logo.py "<master>" images/300x0/0x0-0x0/logos/<mm>-<month>-white-logo.png <width> 84` (width = master width x 84 / master height, rounded). A new file name each month means browsers never show last month's logo from cache. (4) In `partials/header.html` change only the logo `src` and the `width` attribute; keep `height="84"`, `style="height: 42px; width: auto;"` and `alt="imoves – home"`, so the header height never changes. (5) Run `python3 tools/apply-header.py`, then build to a scratch folder to confirm the header check passes. (6) Check desktop, tablet and phone, then the normal workflow: new version, development view, Ian's approval. Leave old months' files in place |
+| Change the header or menu | Edit `partials/header.html` (desktop menu and phone menu both live there), run `python3 tools/apply-header.py`, check a sample of pages at desktop and phone width, then the normal workflow |
 | Add a video | Upload it to Cloudflare Stream, add it to `tools/video-stream-map.json`, add a thumbnail to `video/thumbs`, and copy the player markup from an existing page |
 | Add a page | Copy the closest existing page folder. Update the title, description, canonical and social tags. Add menu links only if Ian asks |
 | Remove a page | Forward its address (see Rules). The build drops forwarded pages from the sitemap |
