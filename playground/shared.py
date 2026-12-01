@@ -160,6 +160,29 @@ def member_benefits():
     return (f'<section class="band band--blue25 member-benefits"{_mb_attrs()} aria-label="{esc(MB["eyebrow"])}">'
             f'<div class="wrap"><div class="mb-grid"><div>{text}</div>{visual}</div></div></section>')
 
+def member_benefits_v4():
+    """The member-benefits section laid out as the V4 product-page boards (Dance, PE): text on the
+    left; the photo card with the painted discount circle and the partner card on the right. On phones:
+    offer card, photo, then the text. Wording from member-benefits.json."""
+    if not MB['enabled']:
+        return ''
+    shimg = '/shared/img/'
+    cols = ['orange', 'pink', 'purple']
+    savings = ''.join(f'<li class="c-{cols[i % 3]}"><span>Spend {esc(s["spend"])}</span><strong><span class="sv">Save </span>{esc(s["save"])}</strong></li>'
+                      for i, s in enumerate(MB['savings']))
+    offer = re.sub(r'^\s*' + re.escape(MB['discount']) + r'\s+off\s+', '', MB['offer_line'])
+    disc = (f'<span class="mb-disc" aria-hidden="true">{esc(MB["discount"])}<small>off</small></span>')
+    card = (f'<div class="mb-offer">{disc}<p><span>{ph(offer)}</span><img src="{shimg}{esc(MB["partner_logo"])}" '
+            f'alt="{esc(MB["partner_logo_alt"])}" width="640" height="276" loading="lazy"></p></div>')
+    return (f'<section class="band band--blue25 member-benefits mb-v4"{_mb_attrs()} aria-labelledby="benefit-h"><div class="wrap"><div class="mb-grid">'
+            f'<div class="mb-text"><p class="eyebrow">{ph(MB["eyebrow"])}</p><h2 id="benefit-h">{ph(MB["headline"])}</h2>'
+            f'<p class="mb-copy">{ph(MB["copy"])}</p><h3>{ph(MB["savings_heading"])}</h3><ul class="savings">{savings}</ul>'
+            f'<p class="closing">{ph(MB["closing_line"])}</p>'
+            f'<p class="mb-foot"><a href="{esc(MB["link"])}">{esc(MB["link_text"])}</a> '
+            f'<span class="terms">{ph(MB["eligibility"])} {ph(MB["terms"])} {ph(MB.get("expiry_note", ""))}</span></p></div>'
+            f'<div class="mb-visual"><div class="mb-photo"><img src="{shimg}{esc(MB["image"])}" alt="{esc(MB["image_alt"])}" width="800" height="502" loading="lazy"></div>'
+            f'{card}</div></div></div></section>')
+
 def member_pricing_line():
     """Pricing page: the line on every package card."""
     if not MB['enabled']:

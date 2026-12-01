@@ -16,6 +16,7 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
+    ('/primary-pe/', 'Primary PE', 'P0.27', 'Laid out as the Primary PE v5 boards, with Imogen\'s recommendations (1 Dec). Placeholders are highlighted.'),
     ('/dance/', 'Dance', 'P0.26', 'Laid out as the Dance V4 boards. Placeholders are highlighted.'),
     ('/active-learning/', 'Active Learning', 'P0.22', 'From the Active Learning v2 design. Placeholders are highlighted.'),
     ('/active-blasts/', 'Active Blasts (pilot page)', 'P0.15', 'The first rebuilt page, from the Active Blasts v3 design. Placeholders are highlighted.'),
