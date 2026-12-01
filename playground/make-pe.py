@@ -126,11 +126,12 @@ chips = lambda xs, c: ''.join(f'<li><span class="dot c-{c}" aria-hidden="true"><
 skills = f'''<section class="p-skills wrap" aria-labelledby="lit-h">
 <p class="eyebrow">Developing the whole child</p>
 <h2 id="lit-h">Physical, personal and social skills, woven together</h2>
-<p class="intro">Children develop movement competence alongside the confidence, enjoyment, and personal and social skills that help them use it. Together, these build physical literacy: the foundation for an active life.</p>
+<p class="intro">Children develop movement competence alongside the confidence, enjoyment, and personal and social skills that help them use it. Together, these build physical literacy: the competence, confidence and motivation to be active for life.</p>
+<p class="intro four">Lessons develop children physically, cognitively, socially and emotionally. Every lesson plan sets outcomes across four areas: physical literacy, cognitive thinking, wellness and engagement. {ph('[Confirm the four areas are on every current lesson plan]')}</p>
 <p class="stat"><strong>1 in 4</strong><span>More than 1 in 4 children do less than 30 active minutes a day. <span class="src">{ph('Sport England Active Lives 2024–25 [definition to check]')}</span></span></p>
 <div class="weave">
   <div class="weave-main">
-    <div class="chips phys"><p>Physical skills</p><ul>{chips(PHYS, 'orange')}</ul></div>
+    <div class="chips phys"><p>Fundamental movement skills</p><ul>{chips(PHYS, 'orange')}</ul></div>
     {STRANDS}
     <div class="chips soc"><p>Personal and social skills</p><ul>{chips(SOC, 'purple')}</ul></div>
   </div>
@@ -148,6 +149,7 @@ skills = f'''<section class="p-skills wrap" aria-labelledby="lit-h">
     <p><a href="{FILES}i-practice-y6.pdf">Download the KS2 physical literacy i-unit sample</a></p>
   </div>
 </div>
+<div class="health"><span class="dot c-green" aria-hidden="true"></span><p><strong>Health and wellbeing, built in.</strong> Children learn how being active helps their body and mind: from linking effort to a healthy body in the iexercise unit, to stretching, breathing and core strength in Pilates and yoga. {ph('[Wording to confirm]')}</p></div>
 </section>'''
 
 # ---- 5. a curriculum that builds -------------------------------------------------------------------------
@@ -186,6 +188,8 @@ path = S.band('peach', f'''
 <div class="tier">
   <h3><span class="tag c-purple">Apply</span>Across the wider PE curriculum</h3>
   <div class="apply">{"".join(f'<article><span class="ap-media" style="--tilt:{t}deg"><img class="ap-fly" src="{fly}" alt="" aria-hidden="true">{apply_img(k, alt)}</span><h4>{esc(n)}</h4></article>' for n, k, alt, t, fly in APPLY)}</div>
+  <div class="apply-notes"><p><span class="dot c-red" aria-hidden="true"></span><span><strong>Competing and cooperating.</strong> In games and sport, children compete as well as work together: playing fair, handling winning and losing, and supporting their team.</span></p>
+  <p><span class="soon">Coming soon</span><span><strong>Swimming and water safety</strong></span></p></div>
 </div>
 <div class="tier tier-row">
   <h3><span class="tag c-green">Develop</span>Year on year</h3>
@@ -308,7 +312,7 @@ snap_zoom = (f'<figure class="zoom" id="xz-snap" hidden><figcaption><strong>Asse
 lead = S.band('peach', f'''
 <p class="eyebrow">Leading PE across your school</p>
 <h2 id="lead-h">One progressive curriculum. Clear support for every teacher.</h2>
-<p class="intro">Start with imoves' recommended Primary PE curriculum, so PE doesn't depend on one enthusiastic PE lead.</p>
+<p class="intro">Start with imoves' recommended Primary PE curriculum, so PE doesn't depend on one enthusiastic PE lead. The government encourages every school to provide at least two hours of PE a week; imoves helps every teacher make that time count.</p>
 <ol class="lead">
   <li>{num(1, 'orange')}<h3>Plan the curriculum</h3><p>A recommended progressive curriculum from EYFS to Year 6, with curriculum maps and progression documents, and the online Curriculum Planner to organise it.</p>
     <div class="x-ph lead-ph">{ph('[Screenshot of the current Curriculum Planner, if live today]')}</div></li>
@@ -348,6 +352,7 @@ cost = (f'<p>Prices depend on your school type and are listed on our pricing pag
 FAQS = [
     ('What are i-units?', f'<p>{ph("The i-units are the foundation of imoves PE. Each one develops physical, personal and social skills together, through purposeful activities children enjoy. [Wording to confirm]")}</p>'),
     ('Is imoves a Primary PE scheme of work?', '<p>Yes. It provides progressive planning from EYFS to Year 6, with the i-units as the foundation and units across dance, gymnastics, athletics, OAA, sports and more.</p>'),
+    ('How does imoves PE include every child?', f'<p>{ph("Lessons can be adapted so every child can take part, be challenged and make progress, including pupils with SEND. [Confirm the adaptation and SEND guidance in lessons]")}</p>'),
     ('Can non-specialist teachers use it?', '<p>Yes. Each lesson comes with a plan, child-facing demonstrations and teaching guidance, so no PE specialism is needed.</p>'),
     ("What's included in the subscription?", f'<p>{ph("Everything in the “Included in Primary PE” list at the top of this page, for your whole school. [Confirm the full list]")}</p>'),
     ('Does the whole school get access?', f'<p>{ph("Yes. The subscription covers the whole school. [Confirm wording on teacher and admin accounts]")}</p>'),
