@@ -15,7 +15,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
 | Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 3 |
 | Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 9 |
-| Homepage | / | v6 | make-homepage.py | Built (P0.56) | 8 |
+| Homepage | / | v6 | make-homepage.py | Built (P0.57) | 7 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
 | Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |

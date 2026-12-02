@@ -4,6 +4,8 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026, Ian (P0.57, Homepage):** the Sheffield Hallam evidence stays on the homepage ("Why primary schools trust imoves"), so the rule is now: Sheffield Hallam evidence on the homepage, Active School, Active Learning and the Research page only.
+- **2 Dec 2026, Ian (P0.57, Homepage):** nothing replaces the Active Advent section after 18 December; Ian will have it removed then. No automatic switch. The "After 18 December this slot shows…" note and its placeholder are removed.
 - **2 Dec 2026 (P0.56, Homepage):** the Playground's list of pages moves to `/playground-index/` so the new homepage can take `/` (the option in open point 1).
 - **2 Dec 2026 (P0.56, Homepage):** the campaign slot shows the live homepage's real 15-door Active Advent calendar (HTML, `advent_doors.py`) instead of a picture of it; the canvas picture was not in the handover bundle, and the doors open as on the live site.
 - **2 Dec 2026 (P0.56, Homepage):** the shared header, footer (the live footer, as on every rebuilt page) and phone trial bar are used, not the board's own footer and two-button phone bar; the board's footer links are noted for when the footer is redesigned.
@@ -28,7 +30,5 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## For Ian to settle
 
-1. **Sheffield Hallam on the homepage (P0.56).** The 30 Nov rule says the Sheffield Hallam evidence appears only on Active School, Active Learning and the Research page, but the approved homepage v6 design carries it in "Why primary schools trust imoves" (the +8 active minutes card). It is built as designed: keep it on the homepage (and update the rule), or replace that card?
-2. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.
-3. **Active School (P0.55): no hero video yet.** The hero shows its still and the "[Hero video: an Active School day — to select]" placeholder and plays nothing, the same rule as stand-in pictures on Active Learning. A PSHE and wellbeing page doesn't exist yet, so "Explore PSHE and wellbeing" (and "Explore Beyond lessons" in the Play and clubs moment) are not links until it does.
-4. **Homepage campaign slot after 18 December (P0.56).** The slot shows Active Advent and does not change by itself. What replaces it on 19 December (the next campaign or the free teacher community, and its link), and should it switch automatically?
+1. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.
+2. **Active School (P0.55): no hero video yet.** The hero shows its still and the "[Hero video: an Active School day — to select]" placeholder and plays nothing, the same rule as stand-in pictures on Active Learning. A PSHE and wellbeing page doesn't exist yet, so "Explore PSHE and wellbeing" (and "Explore Beyond lessons" in the Play and clubs moment) are not links until it does.

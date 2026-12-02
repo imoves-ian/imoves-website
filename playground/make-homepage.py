@@ -155,7 +155,6 @@ campaign = S.band('lilac', f'''
   <div class="hm-camp-visual">{deco(brush('Swipe 3', 'purple'), 'hm-camp-splash')}
     <ol class="aa-doors" aria-label="The Active Advent calendar: 15 snowy doors, some open to show festive videos">{doors}</ol></div>
 </div>
-<p class="hm-after">After 18 December this slot shows the next campaign, or the free teacher community, in the same layout. {ph('[Free community offer to confirm]')}</p>
 {A.DEFS}''', cls='hm-camp', label='Active Advent')
 
 # ---- 3. what we offer ------------------------------------------------------------------------------------------

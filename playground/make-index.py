@@ -17,7 +17,7 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
-    ('/', 'Homepage', 'P0.56', 'From the Homepage v6 design (desktop and phone boards). Placeholders are highlighted.'),
+    ('/', 'Homepage', 'P0.57', 'From the Homepage v6 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/active-school/', 'Active School', 'P0.55', 'From the Active School V2 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/pricing/', 'Pricing', 'P0.53', 'From the Pricing v3 design, with Ian\'s answers of 2 Dec. Choose Infant, Junior or Primary to switch every price. Placeholders are highlighted.'),
     ('/privacy-policy/', 'Privacy Policy (draft)', 'P0.52', 'New policy written for imoves on Cloudflare and Supabase. Clean draft for Ian\'s approval; open decisions are in the Project doc.'),
