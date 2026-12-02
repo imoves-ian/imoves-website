@@ -20,6 +20,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Teacher training | /cpd-for-primary-school-teachers/ | Desktop V3, Mobile V2 (2 Dec) | make-training.py | Built (P0.59) | 8 |
 | About us | /about-us/ | Desktop V3, Mobile V3 (2 Dec) | make-about.py | Built (P0.60) | 13 |
 | Davies Sports partnership | /partnership-davies-sports/ | v1 canvas + 2027 offer (2 Dec) | make-davies.py | Built (P0.62); Christine Wheatcroft (Davies Sports) to approve before staging | 1 |
+| Contact us | /contact-us/ | Contact v1 (15 Nov) brought up to date (2 Dec) | make-contact.py | Built (P0.63) | 0 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
 | Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 5 |
@@ -33,7 +34,7 @@ Run `python3 playground/check.py` for the current placeholder list.
 
 ## Need a design refresh before building
 
-Contact (canvas from 15 Nov predates later decisions). About Us, Working Across Schools and Teacher Training were refreshed on 2 Dec and are built (P0.60, P0.58, P0.59).
+None. Contact was brought up to date and built at P0.63. About Us, Working Across Schools and Teacher Training were refreshed on 2 Dec and are built (P0.60, P0.58, P0.59).
 
 ## Not designed yet
 
