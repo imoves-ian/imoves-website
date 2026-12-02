@@ -265,7 +265,7 @@ for i, (purpose, when, col, outcome, how, prod, href, p, alt) in enumerate(MOMEN
 </div>''')
 moments = S.band('pink25', f'''
 <div class="hm-m-head">
-  <div class="hm-m-title"><p class="eyebrow">Why movement matters</p><h2 id="day-h">Different moments. Different movement.</h2>{deco(brush('Line', 'pink'), 'hm-line')}</div>
+  <div class="hm-m-title"><p class="eyebrow">Why movement matters</p><h2 id="day-h">Different moments.<br>Different movement.</h2>{deco(brush('Line', 'pink'), 'hm-line')}</div>
   <div class="hm-stat">{circle('purple', '1 in 4')}<p><strong>More than 1 in 4 children do less than 30 active minutes a day.</strong> Schools are asked to provide 30 every day. <span class="src">Sport England Active Lives 2024–25; government guidance</span></p></div>
 </div>
 <div class="hm-mtabs" role="tablist" aria-label="Moments in the school day">{"".join(mtabs)}</div>
@@ -339,7 +339,7 @@ final = S.final_band('Try imoves free for 28 days', 'Every resource, for every t
                      visual=deco(brush('Swipe 3', 'pink'), 'fb-deco') + pic('cpd-laughing.png', 'Teachers laughing together at an imoves training day', 'fb-img')
                      + deco(BR + 'circle-pink.svg', 'hm-fb-circle'))
 
-body = hero + campaign + offer + compare + moments + teach + trust + S.member_benefits() + more + final
+body = hero + campaign + offer + moments + compare + teach + trust + S.member_benefits() + more + final
 head_extra = META + SCHEMA + f'<link rel="stylesheet" href="{S.bust("/home/home.css")}">'
 open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, canonical=CANONICAL, extra_head=head_extra, footer_joined=True,
                                               extra_end=S.trial_bar('imoves', S.TRIAL)

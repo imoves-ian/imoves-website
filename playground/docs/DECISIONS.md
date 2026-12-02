@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026, Ian (P0.64, Homepage):** the "Different moments. Different movement." section sits above the "Which is right for your school?" comparison, and its heading is set on two lines (a line break after "Different moments.").
 - **2 Dec 2026, Ian (P0.63, Contact us):** phone hours are Monday to Friday, 9am to 5pm; support@imoves.com is the one address for every kind of enquiry (no separate sales address). The page keeps /contact-us/ and the live title, description and social tags; one booking calendar (Imogen's, as on every rebuilt page); no form and no trial or demo sections; the board's "Follow us" row is left out because the footer below has the same links. The live footer still says "Call (24/7)": for Ian, when the footer is redesigned.
 - **2 Dec 2026, Ian (P0.61):** one set of text sizes on every rebuilt page, held once in `shared.css` (`--fs-hero`, `--fs-h2`, `--fs-kicker`, `--fs-lede`, `--fs-intro`). Pages don't set their own sizes for these; a new page uses the tokens. Dance keeps its smaller hero line (P0.26).
 - **2 Dec 2026, Ian (P0.60, About us):** Imogen is the founder. Her title is "Founder" (no placeholder) on About us; the homepage's "co-founder" alt text becomes "founder". Ian's own title stays a placeholder, as "co-founder" no longer fits.
