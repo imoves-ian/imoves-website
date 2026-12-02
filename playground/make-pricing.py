@@ -74,9 +74,9 @@ def type_picker(name, cls, legend=None, small=False):
 hero = S.band('lilac', f'''<div class="pr-hero-grid">
   <div class="pr-hero-copy">
     <h1 class="kicker"><span class="dot" aria-hidden="true"></span>imoves prices and subscriptions</h1>
-    <p class="headline">Find the right subscription for your school.</p>
+    <p class="headline">Find your subscription</p>
     <span class="underline" aria-hidden="true"></span>
-    <p class="lede">Five whole-school subscriptions. Choose your school type to see prices.</p>
+    <p class="lede">Choose your school type to see prices.</p>
   </div>
   <div class="pr-hero-pick" id="hero-pick">
     {type_picker('type-hero', 'type-tiles', legend='Your school type')}
