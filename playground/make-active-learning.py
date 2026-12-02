@@ -317,7 +317,7 @@ final = S.band('purple', f'''<div class="final">
 sticky = (f'<div class="sticky-trial" id="sticky-trial" hidden><span><strong>imoves Active Learning</strong> Free for 28 days</span>'
           f'<a class="btn btn-primary" href="{AL_TRIAL}">Start free trial</a></div>')
 
-body = hero + curriculum + day + research + ready + compare + S.member_benefits_v4() + faqs + final
+body = hero + curriculum + day + research + ready + compare + S.member_benefits() + faqs + final
 head = META + SCHEMA + f'<link rel="stylesheet" href="{S.bust("/active-learning/active-learning.css")}">'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, canonical=CANONICAL, extra_head=head, footer_joined=True,

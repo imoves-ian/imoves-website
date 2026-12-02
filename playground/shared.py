@@ -178,29 +178,11 @@ def member_faq_sentence():
     return ph(MB['faq_sentence']).replace('{partner_link}', link)
 
 def member_benefits():
-    """The light-blue section: after the testimonials and before the FAQs on the five product pages
-    and PE; on the homepage after the testimonials, before "More from imoves". Empty when disabled.
-    Never shows a discount code; never ties the discount to the free trial."""
-    if not MB['enabled']:
-        return ''
-    img = SHARED + 'img/'
-    savings = ''.join(f'<li>Spend {esc(s["spend"])}<strong>Save {esc(s["save"])}</strong></li>' for s in MB['savings'])
-    text = (f'<p class="eyebrow">{ph(MB["eyebrow"])}</p><h2>{ph(MB["headline"])}</h2><p>{ph(MB["copy"])}</p>'
-            f'<h3>{ph(MB["savings_heading"])}</h3><ul class="savings">{savings}</ul>'
-            f'<p class="closing">{ph(MB["closing_line"])}</p>'
-            f'<p><a href="{esc(MB["link"])}">{esc(MB["link_text"])} <span aria-hidden="true">→</span></a></p>'
-            f'<p class="terms">{ph(MB["eligibility"])} {ph(MB["terms"])} {ph(MB.get("expiry_note", ""))}</p>')
-    visual = (f'<div class="visual">{sticker(MB["discount"], "off", "pink", -2)}'
-              f'{tilt_photo(img + MB["image"], MB["image_alt"], 1.5, 800, 502)}'
-              f'<p class="partner"><img src="{img}{esc(MB["partner_logo"])}" alt="{esc(MB["partner_logo_alt"])}" width="640" height="276" loading="lazy">'
-              f'{ph(MB["offer_line"])}</p></div>')
-    return (f'<section class="band band--blue25 member-benefits"{_mb_attrs()} aria-label="{esc(MB["eyebrow"])}">'
-            f'<div class="wrap"><div class="mb-grid"><div>{text}</div>{visual}</div></div></section>')
-
-def member_benefits_v4():
-    """The member-benefits section laid out as the V4 product-page boards (Dance, PE): text on the
+    """The member-benefits section (one layout for every page since P0.44), as the V4 product-page boards: text on the
     left; the photo card with the painted discount circle and the partner card on the right. On phones:
-    offer card, photo, then the text. Wording from member-benefits.json."""
+    offer card, photo, then the text. Wording from member-benefits.json. Placed after the testimonials and
+    before the FAQs on the product pages; on the homepage after the testimonials, before "More from imoves".
+    Never shows a discount code; never ties the discount to the free trial."""
     if not MB['enabled']:
         return ''
     shimg = '/shared/img/'
@@ -297,3 +279,6 @@ def page(title, description, body, canonical=None, extra_head='', logo=LOGO, foo
             f'{header(logo)}<main id="main">{body}</main>{footer(footer_joined)}{extra_end}'
             f'<script src="{bust("/video/cf-player.js")}" defer></script><script src="{bust(SHARED + "shared.js")}" defer></script>'
             '</body></html>\n')
+
+
+member_benefits_v4 = member_benefits   # the name used by pages built before P0.44

@@ -20,6 +20,8 @@
   --wrap:1180px; --gutter:24px;
 }
 @media (max-width:640px){:root{--gutter:16px}}
+/* colour helper: .c-<colour> sets --c, used by shared components (member-benefit savings bars) and pages */
+.c-red{--c:var(--red)} .c-purple{--c:var(--purple)} .c-blue{--c:var(--blue)} .c-orange{--c:var(--orange)} .c-pink{--c:var(--pink)} .c-green{--c:var(--green)}
 
 *,*::before,*::after{box-sizing:border-box}
 body{overflow-x:clip;margin:0;font-family:var(--font);font-weight:400;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
