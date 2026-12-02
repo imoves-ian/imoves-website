@@ -189,14 +189,16 @@ def testimonials(video_card, quotes):
     return f'<div class="testimonials">{v}<div class="t-quotes">{q}</div></div>'
 
 # --- 11. final call-to-action band and phone trial bar (P0.55, first used on Active School) -------------
-def final_band(heading, line, buttons, visual='', label=None):
+def final_band(heading, line, buttons, visual='', label=None, note=''):
     """The purple band at the foot of a product page that runs straight into the footer: heading, one
-    line, the buttons (the first carries id="final-cta", which the phone trial bar watches) and an
-    optional picture on the right (pass the HTML). Styles: .final-band in shared.css. Active School uses
-    it; the older pages still build their own and move to this one when they are next changed."""
+    line, the buttons (the first carries id="final-cta", which the phone trial bar watches), an optional
+    note under the buttons (HTML; the homepage's "Not ready yet?" line) and an optional picture on the
+    right (pass the HTML). Styles: .final-band in shared.css. Active School and the homepage use it; the
+    older pages still build their own and move to this one when they are next changed."""
     vis = f'<div class="fb-visual">{visual}</div>' if visual else ''
+    nt = f'<p class="fb-note">{note}</p>' if note else ''
     return band('purple', f'<div class="fb-grid"><div class="fb-copy"><h2>{esc(heading)}</h2><p class="fb-line">{ph(line)}</p>'
-                f'<div class="btn-row" id="final-cta">{"".join(buttons)}</div></div>{vis}</div>',
+                f'<div class="btn-row" id="final-cta">{"".join(buttons)}</div>{nt}</div>{vis}</div>',
                 cls='final-band into-footer', label=label or heading)
 
 def trial_bar(name, href):

@@ -13,8 +13,8 @@ goes on every page. So the Playground publishes every page of the site, not only
    header rules in shared.css, so there is still one source) and the menu script. Nothing else in
    those pages changes. They are marked noindex, like every Playground page.
 2. The rebuilt pages in playground/site are copied over the top, so where a page has been rebuilt
-   (Active Blasts, Dance and so on) the new page wins. The Playground's own front page (the list of
-   what is here) stays at /, so the current homepage is not shown until the new homepage is built.
+   (Active Blasts, Dance and so on) the new page wins. Since P0.56 that includes the new homepage at /;
+   the list of what is in the Playground is at /playground-index/.
 
 Nothing in the repository is changed; everything is written to <out-folder>. The live site's own
 build (tools/build-dist.py) is not used or changed.

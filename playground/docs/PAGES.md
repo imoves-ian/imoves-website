@@ -15,6 +15,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
 | Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 3 |
 | Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 9 |
+| Homepage | / | v6 | make-homepage.py | Built (P0.56) | 8 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
 | Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |
@@ -25,7 +26,6 @@ Run `python3 playground/check.py` for the current placeholder list.
 
 | Page | Address | Design | Notes |
 |---|---|---|---|
-| Homepage | / | v6 canvas | the Playground front-page list moves elsewhere when this is built |
 | Davies Sports partnership | /partnership-davies-sports/ | v1 canvas | uses `member-benefits.json` |
 
 ## Need a design refresh before building
@@ -42,4 +42,4 @@ Every other page of the current site (blogs, guides, Knowledge Hub articles, lan
 
 ## Experiments (not part of the new site)
 
-/active-advent/, /active-advent-snowmen/ and /homepage/ are November suggestions for the live Active Advent and homepage, kept for reference. They have their own (old) header. Remove them before staging.
+/active-advent/, /active-advent-snowmen/ and /homepage/ are November suggestions for the live Active Advent and homepage, kept for reference. They have their own (old) header. Remove them before staging. The list of Playground pages is at /playground-index/ (Playground only; remove before staging).

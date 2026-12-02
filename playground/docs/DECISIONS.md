@@ -4,6 +4,10 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026 (P0.56, Homepage):** the Playground's list of pages moves to `/playground-index/` so the new homepage can take `/` (the option in open point 1).
+- **2 Dec 2026 (P0.56, Homepage):** the campaign slot shows the live homepage's real 15-door Active Advent calendar (HTML, `advent_doors.py`) instead of a picture of it; the canvas picture was not in the handover bundle, and the doors open as on the live site.
+- **2 Dec 2026 (P0.56, Homepage):** the shared header, footer (the live footer, as on every rebuilt page) and phone trial bar are used, not the board's own footer and two-button phone bar; the board's footer links are noted for when the footer is redesigned.
+- **2 Dec 2026 (P0.56, Homepage):** "With PSHE and wellbeing" (Be calm moment) is not a link, as there is no PSHE and wellbeing page yet (the same rule as Active School). "Join our free teacher community" is not a link until its offer and page are confirmed (it carries the [Offer to confirm] placeholder).
 - **2 Dec 2026 (P0.55, Active School):** "Online CPD and guidance included" is shown without its "[to verify]" placeholder, because Ian confirmed on 2 Dec (P0.53, Pricing) that online CPD is included in all five subscriptions.
 - **2 Dec 2026 (P0.55):** the final call-to-action band and the phone trial bar are shared components (`final_band()` and `trial_bar()` in `shared.py`, styles in `shared.css`, behaviour in `shared.js`). Active School uses them; the other pages keep their own until they are next changed, so no approved page moves.
 - **2 Dec 2026 (P0.55, Active School):** the cost FAQ uses the shared wording (`cost_faq()`: "Prices depend on your school type…", with the member-benefit sentence), as every product page does, in place of the canvas wording "It depends on the size of your school."
@@ -24,6 +28,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## For Ian to settle
 
-1. **The Playground's front page.** It lists what is in the Playground. When the new homepage is built it takes `/`; the list could move to `/playground-index/`.
+1. **Sheffield Hallam on the homepage (P0.56).** The 30 Nov rule says the Sheffield Hallam evidence appears only on Active School, Active Learning and the Research page, but the approved homepage v6 design carries it in "Why primary schools trust imoves" (the +8 active minutes card). It is built as designed: keep it on the homepage (and update the rule), or replace that card?
 2. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.
 3. **Active School (P0.55): no hero video yet.** The hero shows its still and the "[Hero video: an Active School day — to select]" placeholder and plays nothing, the same rule as stand-in pictures on Active Learning. A PSHE and wellbeing page doesn't exist yet, so "Explore PSHE and wellbeing" (and "Explore Beyond lessons" in the Play and clubs moment) are not links until it does.
+4. **Homepage campaign slot after 18 December (P0.56).** The slot shows Active Advent and does not change by itself. What replaces it on 19 December (the next campaign or the free teacher community, and its link), and should it switch automatically?

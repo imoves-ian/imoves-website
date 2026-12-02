@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the playground's front page (a list of what is here) and its "not built yet" 404 page.
+"""Build the list of what is in the Playground (/playground-index/) and the "not built yet" 404 page.
 
     python3 playground/make-index.py
 
-Writes playground/site/index.html and playground/site/404.html. Cloudflare Pages serves 404.html for
+Writes playground/site/playground-index/index.html and playground/site/404.html. The list was the
+Playground's front page until the new homepage took / (make-homepage.py). Cloudflare Pages serves 404.html for
 any address that has no page, so a link to a page that has not been rebuilt yet says so (with a link
 to the same address on imoves.com) instead of showing the front page.
 """
@@ -16,6 +17,7 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
+    ('/', 'Homepage', 'P0.56', 'From the Homepage v6 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/active-school/', 'Active School', 'P0.55', 'From the Active School V2 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/pricing/', 'Pricing', 'P0.53', 'From the Pricing v3 design, with Ian\'s answers of 2 Dec. Choose Infant, Junior or Primary to switch every price. Placeholders are highlighted.'),
     ('/privacy-policy/', 'Privacy Policy (draft)', 'P0.52', 'New policy written for imoves on Cloudflare and Supabase. Clean draft for Ian\'s approval; open decisions are in the Project doc.'),
@@ -48,14 +50,15 @@ body = ('<div class="wrap contents"><p class="eyebrow">imoves playground</p><h1>
         '<p>Private work in progress. Nothing here is on imoves.com or the development view.</p>'
         '<h2>Website rebuild</h2><ul>' + ''.join(item(*p) for p in PAGES) + '</ul>'
         '<h2>Earlier suggestions</h2><ul>' + ''.join(item(*p) for p in SUGGESTIONS) + '</ul></div>')
-open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(
+os.makedirs(os.path.join(SITE, 'playground-index'), exist_ok=True)
+open(os.path.join(SITE, 'playground-index', 'index.html'), 'w', encoding='utf-8').write(
     S.page('imoves playground', 'Pages in the imoves playground.', body, extra_head=CSS))
 
 missing = ('<div class="wrap contents"><p class="eyebrow">imoves playground</p><h1>This page isn\'t in the Playground yet</h1>'
            '<p>It hasn\'t been rebuilt here. You can see the current version on the live site:</p>'
            '<p><a id="live" class="btn btn-secondary" href="https://imoves.com/">Open it on imoves.com</a></p>'
-           '<p><a href="/">See what is in the Playground</a></p></div>'
+           '<p><a href="/playground-index/">See what is in the Playground</a></p></div>'
            '<script>document.getElementById("live").href="https://imoves.com"+location.pathname;</script>')
 open(os.path.join(SITE, '404.html'), 'w', encoding='utf-8').write(
     S.page('Not in the Playground yet | imoves playground', 'This page has not been rebuilt in the Playground yet.', missing))
-print('wrote site/index.html and site/404.html')
+print('wrote site/playground-index/index.html and site/404.html')

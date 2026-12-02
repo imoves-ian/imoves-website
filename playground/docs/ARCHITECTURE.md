@@ -48,6 +48,6 @@ How the new imoves.com is built in the Playground, for any Claude session or dev
 
 ## Known gaps (planned work)
 
-- The final call-to-action band and the phone trial bar are shared components since P0.55 (`final_band()`, `trial_bar()`), used by Active School. Active Blasts, Active Learning, Dance and PE still build their own and move over when next changed (check with `tools/visual-check.sh`). Heroes and tab sets differ too much between pages to share yet.
+- The final call-to-action band and the phone trial bar are shared components since P0.55 (`final_band()`, `trial_bar()`), used by Active School and the homepage. Active Blasts, Active Learning, Dance and PE still build their own and move over when next changed (check with `tools/visual-check.sh`). Heroes and tab sets differ too much between pages to share yet.
 - The older pages use the old footer and the old page styles, and are not yet rebuilt.
 - Staging needs: `tools/build-dist.py` on `main` to learn the Playground layout (it would currently publish the `playground/` sources and check the old header), `ROBOTS` switched, the placeholders cleared, and a security review (the repository is public; the Playground password gate is a stop-gap).

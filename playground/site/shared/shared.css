@@ -347,6 +347,7 @@ a:hover{text-decoration-thickness:2px}
 .final-band .fb-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
 .final-band .fb-copy h2{margin:0;font-size:clamp(1.8rem,3.2vw,2.75rem);line-height:1.1}
 .final-band .fb-line{margin:0;font-size:1.25rem}
+.final-band .fb-note{margin:4px 0 0;font-size:1.05rem}
 .final-band .fb-visual{flex:1 1 400px;position:relative;margin:20px 0}
 .final-band .fb-visual .fb-deco{position:absolute;left:-8%;top:-16%;width:116%;z-index:0}
 .final-band .fb-visual .fb-img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;transform:rotate(1.5deg)}
