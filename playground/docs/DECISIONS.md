@@ -4,6 +4,10 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026, Ian (P0.60, About us):** Imogen is the founder. Her title is "Founder" (no placeholder) on About us; the homepage's "co-founder" alt text becomes "founder". Ian's own title stays a placeholder, as "co-founder" no longer fits.
+- **2 Dec 2026, Ian (P0.60, About us):** no Sheffield Hallam evidence on About us; the rule stays Homepage, Active School, Active Learning, Working across schools and the Research page.
+- **2 Dec 2026, Ian (P0.60):** T Jackson's quote uses the homepage wording everywhere ("Fantastic planning resources, adaptable to any setting. Flexible curriculum paths.", T Jackson, Head Teacher, Captain Shaws Primary School); Working across schools changes to match.
+- **2 Dec 2026 (P0.60, About us):** the page keeps the /about-us/ address, title, description and social tags from the live page; the main heading becomes "About imoves" (SEO Manager to confirm). "Why primary schools trust imoves" uses the homepage's afPE wording and seven award badges. The final band is the shared `final_band()` (Contact us, Book a call with Imogen, links to Teacher training and Working across schools) and the phone bar is the shared trial bar, unchanged. On phones the four stages stack.
 - **2 Dec 2026, Ian (P0.59, Teacher training):** no Sheffield Hallam evidence on the Teacher Training page; the rule stays Homepage, Active School, Active Learning, Working across schools and the Research page.
 - **2 Dec 2026, Ian (P0.59, Teacher training):** the support steps end in the site-wide teacher workflow: "Learn together", "Learn at your own pace", then "Prepare, teach, review".
 - **2 Dec 2026 (P0.59, Teacher training):** the three training labels are used on this page: "In-school workshop: enquire", "Included in your subscription", "Online course, purchased separately"; the online course is "the Primary Dance CPD course" (as on the Dance page), linked to primarydancecpd.imoves.com. Free webinar tags are left out until the webinars are confirmed.
@@ -37,6 +41,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## For Ian to settle
 
+0. **About us (P0.60), 13 placeholders:** the team group photo; Imogen's and Ian's founder stories (drafts to rewrite); Ian's title; the archive image of an early Dance lesson; Ryan Smith's photo and bio; Rachel's, Chloe's, Matt's and Amy's surnames; the current team, roles, photos and permission for personal details.
 0. **Teacher training (P0.59), 8 placeholders:** where the enquiry form goes, Gymnastics availability, whether every workshop is open to non-subscribers, Imogen's title, qualifications and video, the current trainers, and a quote from a whole-school workshop. Photo consents for the workshop photos are still to confirm too.
 0. **Working across schools (P0.58), two placeholders:** where the enquiry form goes (who receives it, and the thank-you page; today the button does nothing), and a verified example of working with a group of schools (or remove that tile). Ian is looking at both.
 1. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.

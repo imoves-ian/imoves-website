@@ -327,7 +327,7 @@ more = f'''<section class="hm-more wrap" aria-label="More from imoves">
 <a class="hm-more-card" href="/mats/">{pic('cpd-workshop.png', 'School staff practising movements together at an imoves workshop')}
   <span><span class="hm-more-k">Working across schools</span><span class="hm-more-h">Supporting a trust or group of schools?</span>
   <span class="hm-more-p">Shared purpose, momentum and consistent practice. <strong>Find out how →</strong></span></span></a>
-<a class="hm-more-card hm-peach" href="/about-us/">{thumb('w55rcc61to', 'Imogen, co-founder of imoves, introducing a dance CPD video')}
+<a class="hm-more-card hm-peach" href="/about-us/">{thumb('w55rcc61to', 'Imogen, founder of imoves, introducing a dance CPD video')}
   <span><span class="hm-more-k">About us</span><span class="hm-more-h">The teachers and specialists behind imoves</span>
   <span class="hm-more-p">Our story, our people and our expertise. <strong>Meet the team →</strong></span></span></a>
 </section>'''

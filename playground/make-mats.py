@@ -115,8 +115,8 @@ proof = f'''<section class="mt-proof wrap" aria-labelledby="proof-h">
     <span class="tq-mark" aria-hidden="true">“</span>
     <figure class="tq-main"><blockquote><p>Our school has been using imoves for 8 years now and we love it. It is very accessible for people who aren’t confident in teaching dance.</p></blockquote>
       <figcaption><strong>Pete Kerwood</strong>, PE Lead, Applegarth Academy</figcaption></figure>
-    <figure class="tq-small"><blockquote><p>“Fantastic PE planning resource; adaptable to any setting. Excellent communication and support from the imoves team.”</p></blockquote>
-      <figcaption><strong>T. Jackson</strong>, Head Teacher, Captain Shaw’s Primary School</figcaption></figure>
+    <figure class="tq-small"><blockquote><p>“Fantastic planning resources, adaptable to any setting. Flexible curriculum paths.”</p></blockquote>
+      <figcaption><strong>T Jackson</strong>, Head Teacher, Captain Shaws Primary School</figcaption></figure>
   </div>
   <ul class="tiles">
     <li class="tile tile-afpe">{S.afpe_badge()}<p><strong>{esc(S.F["afpe"]["title"])}</strong>{esc(S.F["afpe"]["caption"])}</p></li>

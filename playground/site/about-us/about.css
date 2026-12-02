@@ -1,0 +1,140 @@
+/* About Us page (Playground, P0.60): only what is unique to this page. Shared parts are in /shared/shared.css. */
+.au-hero h1,.au-story h2,.au-team h2,.au-journey h2,.au-trust h2{margin:0}
+
+/* 1. hero */
+.au-hero{margin-top:-24px;padding:64px 0 88px}
+.au-hero::before{content:none}
+.au-hero .wrap{max-width:1280px}
+.au-hero-grid{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.au-hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--purple)}
+.kicker .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--pink)}
+.headline{margin:0;font-size:clamp(2.4rem,4.6vw,3.75rem);line-height:1.02;color:var(--purple);font-weight:700}
+.au-underline{width:300px;max-width:80%;height:10px}
+.lede{margin:0;font-size:1.25rem;line-height:1.45}
+.au-hero-visual{flex:1 1 560px;position:relative;padding:20px 0 70px}
+.au-hero-fly{position:absolute;left:-6%;top:-4%;width:112%;z-index:0}
+.au-hero-main{position:relative;z-index:1;margin:0;transform:rotate(-1.5deg)}
+.au-hero-main img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;box-shadow:0 0 0 7px #fff,0 18px 40px rgba(35,31,32,.2)}
+.au-hero-main figcaption{position:absolute;right:14px;top:12px;font-size:.85rem}
+.au-faces{position:absolute;z-index:2;left:0;right:0;bottom:0;list-style:none;margin:0;padding:0;display:flex;justify-content:center}
+.au-faces li{margin-left:-14px}
+.au-faces li:first-child{margin-left:0}
+.face{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #fff,0 8px 18px rgba(35,31,32,.18)}
+
+/* 2. story */
+.au-story{padding-top:24px;padding-bottom:56px;display:flex;flex-direction:column;gap:6px}
+.au-story h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.04;margin-bottom:20px}
+.founders{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:stretch}
+.founder{border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.founder p{margin:0}
+.founder blockquote{margin:0}
+.founder blockquote p{font-weight:700;color:var(--purple);line-height:1.2}
+.founder-imogen{background:var(--pink25);display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:start}
+.founder-imogen blockquote p{font-size:1.75rem}
+.founder-imogen .founder-who{flex-direction:column;text-align:center}
+.founder-imogen .founder-img{width:200px;height:200px}
+.founder-text{display:flex;flex-direction:column;gap:12px}
+.founder-ian{background:var(--pale)}
+.founder-ian blockquote p{font-size:1.3rem}
+.founder-who{display:flex;align-items:center;gap:16px}
+.founder-img{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #fff}
+.founder-name{font-weight:700}
+.founder-name strong{display:block;font-size:1.3rem;line-height:1.15;color:var(--purple)}
+.founder-k{font-weight:700;color:var(--purple)}
+.founder-note{font-size:.85rem;border-top:2px solid #fff;padding-top:8px;margin-top:auto!important}
+
+/* 3. journey */
+.au-journey{background:var(--pale);padding:56px 0 0}
+.au-journey h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:28px}
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stage{display:flex;flex-direction:column;gap:8px}
+.stage p,.stage h3{margin:0}
+.stage-media{position:relative;transform:rotate(var(--tilt));margin-bottom:6px}
+.stage-img{display:block;width:100%;height:auto;aspect-ratio:4/3.2;object-fit:cover;border-radius:20px;box-shadow:0 0 0 6px #fff,0 12px 26px rgba(35,31,32,.16)}
+.stage-ph{position:absolute;left:10px;right:10px;top:10px;font-size:.8rem;margin:0}
+.stage-k{font-size:.9rem;font-weight:700;color:var(--purple)}
+.stage h3{font-size:1.5rem;line-height:1.1}
+.purpose{margin-top:36px;background:var(--purple);color:#fff;border-radius:28px 28px 0 0;padding:24px 32px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.purpose p{margin:0;font-size:1.25rem;font-weight:600}
+.purpose .purpose-big{font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:700;line-height:1.1}
+
+/* 4. team */
+.au-team{padding-top:64px;padding-bottom:48px;display:flex;flex-direction:column;gap:24px}
+.team-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.team-head h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.04}
+.team-head > p{margin:0;font-size:1.15rem}
+.core{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.member{background:var(--bg);border-radius:26px;padding:20px 22px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
+.member p{margin:0;font-size:.95rem;line-height:1.4}
+.member h3{margin:0;font-size:1.3rem}
+.member .role{font-weight:700;font-size:1rem}
+.member .fun{font-style:italic;font-size:.9rem}
+.member .todo{margin-top:4px;font-size:.85rem}
+.member-img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px #fff}
+.team-more{display:grid;grid-template-columns:1fr 1.6fr;gap:20px}
+.panel{border:2px solid var(--pale);border-radius:24px;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.panel-trainers{border-color:var(--peach)}
+.panel h3{margin:0;font-size:1.1rem}
+.panel p{margin:0;font-size:.95rem;font-weight:700}
+.minis{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.minis-row{flex-direction:row;flex-wrap:wrap;gap:14px 22px}
+.minis li{display:flex;align-items:center;gap:10px;line-height:1.2}
+.minis strong{display:block;color:var(--purple);font-size:.95rem}
+.minis span{font-size:.85rem}
+.mini-img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.mini-ph{flex:none;width:48px;height:48px;border-radius:50%;border:2px dashed var(--purple50);display:flex;align-items:center;justify-content:center;font-size:.6rem}
+.team-foot{margin:0;font-size:.95rem}
+.team-foot a{font-weight:700;margin-left:8px}
+
+/* 5. trust */
+.au-trust{padding-top:8px;padding-bottom:72px}
+.au-trust h2{font-size:clamp(1.8rem,3.2vw,2.3rem);margin-bottom:20px}
+.trust-grid{display:grid;grid-template-columns:1fr 1.7fr 1.1fr;gap:18px;align-items:stretch}
+.tr{border-radius:22px;padding:22px;margin:0;display:flex;flex-direction:column;gap:12px}
+.tr p{margin:0}
+.tr-afpe{background:var(--purple);color:#fff}
+.tr-afpe .afpe-logo{width:auto;height:72px;align-self:flex-start}
+.tr-afpe strong{display:block;font-size:1.2rem;line-height:1.2;margin-bottom:4px}
+.tr-awards{background:var(--peach)}
+.tr-awards h3{margin:0;font-size:1.2rem}
+.tr-awards ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.tr-awards li{background:#fff;border-radius:14px;padding:8px}
+.tr-awards img{height:64px;width:auto}
+.tr-quote{background:var(--pink25)}
+.q-mark{font-size:70px;line-height:.5;font-weight:700;color:var(--purple);margin-top:18px}
+.tr-quote blockquote{margin:0}
+.tr-quote blockquote p{font-size:1.3rem;line-height:1.25;font-weight:600}
+.tr-quote figcaption{font-size:.9rem}
+.tr-quote figcaption strong{color:var(--purple)}
+
+.stage .brush-num{position:relative;z-index:1;margin:-34px 0 0 10px}
+.minis strong{margin-bottom:4px}
+
+/* tablet */
+@media (max-width:1000px){
+  .founders,.team-more,.trust-grid{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .core{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* phone: desktop wording, stacked */
+@media (max-width:640px){
+  .au-hero{padding:32px 0 56px}
+  .au-hero-grid{gap:28px}
+  .lede{font-size:1.05rem}
+  .au-hero-visual{padding:6px 0 44px}
+  .face{width:60px;height:60px;box-shadow:0 0 0 4px #fff}
+  .au-faces li{margin-left:-10px}
+  .founder{padding:18px;border-radius:22px}
+  .founder-imogen{grid-template-columns:1fr;gap:12px}
+  .founder-imogen .founder-who{flex-direction:row;text-align:left}
+  .founder-imogen .founder-img,.founder-img{width:88px;height:88px}
+  .founder-imogen blockquote p{font-size:1.3rem}
+  .stages{grid-template-columns:1fr;gap:28px}
+  .purpose{padding:18px 20px;border-radius:20px 20px 0 0}
+  .team-head{grid-template-columns:1fr;gap:8px}
+  .core{grid-template-columns:1fr;gap:10px}
+  .member{grid-template-columns:72px 1fr;padding:12px 14px;border-radius:18px}
+  .member-img{width:72px;height:72px}
+  .tr-awards img{height:46px}
+}
