@@ -1,4 +1,4 @@
-// Active Learning page (Playground): subject tabs and the phone sticky trial bar.
+// Active Learning page (Playground): subject tabs, lesson plan previews and the phone sticky trial bar.
 (function () {
   // Subject tabs (arrow keys move between them, as for any tab list)
   var tabs = [].slice.call(document.querySelectorAll('.subj-tab'));
@@ -17,6 +17,28 @@
       if (!d) return;
       var n = tabs[(i + d + tabs.length) % tabs.length];
       select(n); n.focus(); e.preventDefault();
+    });
+  });
+
+
+  // Lesson plan previews open at a readable size, in place under the lesson
+  function controls(id) { return [].slice.call(document.querySelectorAll('[aria-controls="' + id + '"]')); }
+  function setZoom(fig, open) {
+    fig.hidden = !open;
+    controls(fig.id).forEach(function (b) { b.setAttribute('aria-expanded', String(open)); });
+  }
+  [].slice.call(document.querySelectorAll('.zoom-btn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var fig = document.getElementById(b.getAttribute('aria-controls'));
+      var open = fig.hidden;
+      setZoom(fig, open);
+      if (open) fig.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+  [].slice.call(document.querySelectorAll('.zoom-close')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var fig = b.closest('.zoom'); setZoom(fig, false);
+      var opener = controls(fig.id)[0]; if (opener) opener.focus();
     });
   });
 

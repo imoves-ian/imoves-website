@@ -18,7 +18,7 @@ SITE = os.path.join(HERE, 'site')
 PAGES = [
     ('/primary-pe/', 'Primary PE', 'P0.28', 'Laid out as the Primary PE v5 boards, with Imogen\'s recommendations (1 Dec). Placeholders are highlighted.'),
     ('/dance/', 'Dance', 'P0.26', 'Laid out as the Dance V4 boards. Placeholders are highlighted.'),
-    ('/active-learning/', 'Active Learning', 'P0.22', 'From the Active Learning v2 design. Placeholders are highlighted.'),
+    ('/active-learning/', 'Active Learning', 'P0.31', 'From the Active Learning v2 design and Ian\'s changes (2 Dec). Placeholders are highlighted.'),
     ('/active-blasts/', 'Active Blasts (pilot page)', 'P0.15', 'The first rebuilt page, from the Active Blasts v3 design. Placeholders are highlighted.'),
     ('/components/', 'Shared components', 'P0.12', 'Header, footer, brush-edged sections, buttons, circles, video, FAQs, testimonials, member benefits and placeholders. Every rebuilt page uses these.'),
 ]
