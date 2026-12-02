@@ -150,6 +150,9 @@
 .src p{margin:0}
 .src-k{font-size:.8rem;font-weight:700;color:var(--purple)}
 .src-l{font-size:.9rem}
+.r-src > .note{margin-top:16px}
+.src-list{margin:0;padding-left:1.1em;font-size:.95rem}.src-list li{margin:.2em 0}   /* P0.40: limitations list */
+.src .src-l a{font-weight:700;color:var(--purple)}
 @media (max-width:760px){.src{grid-template-columns:1fr}.r-src{padding-top:40px;padding-bottom:56px}}
 
 /* 9. related reading */

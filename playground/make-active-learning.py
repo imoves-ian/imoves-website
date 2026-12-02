@@ -244,11 +244,11 @@ day = S.band('lilac', f'''
 
 # ---- 4. research -----------------------------------------------------------------------------------
 research = f'''<section class="al-res wrap" aria-labelledby="res-h">
-<div class="res-stat"><p class="res-big">+8</p><p>active minutes a day for the least active children</p></div>
+<div class="res-stat"><p class="res-big">+8</p><p>more minutes of moderate-to-vigorous activity for the least active children</p></div>
 <div class="res-text">
   <p class="eyebrow">Independent research · Sheffield Hallam University, 2018</p>
   <h2 id="res-h">The least active children gained the most</h2>
-  <p>In a study of imoves active lessons, the least active children gained almost 8 more active minutes across the school day, and were as active as the most active children in lessons.</p>
+  <p>In a study of imoves active lessons, the least active third of pupils gained almost 8 more minutes of moderate-to-vigorous activity on the measured school day, and in lessons became as active as the most active third.</p>
   <ul class="ticks"><li>Teachers rated imoves classes higher for listening, completing work on time and working neatly.</li>
   <li>Teachers said it increased their confidence to bring activity into lessons.</li></ul>
   <p><a class="arrow-link" href="/active-learning-research/">Read the research</a></p>

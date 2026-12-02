@@ -20,8 +20,11 @@ SLUG = 'active-learning-research'
 OUT = os.path.join(HERE, 'site', SLUG, 'index.html')
 CANONICAL = f'https://imoves.com/{SLUG}'          # draft address: to agree with the SEO Manager
 TITLE = 'Active learning research: Sheffield Hallam evaluation | imoves'   # draft
-DESC = ("What happened when Year 4 children moved more in lessons: Sheffield Hallam University's 2018 evaluation "
-        "of imoves active lessons and movement breaks, with the key findings and sources.")   # draft
+DESC = ("Sheffield Hallam University's 2018 evaluation of imoves active lessons and movement breaks with Year 4 "
+        "pupils: what was measured, the findings and sources.")   # SEO Manager, 2 Dec 2026 (155 characters)
+REPORT_PDF = '/files/research/sheffield-hallam-evaluation-of-imoves-2018.pdf'      # full permission (Ian, 2 Dec 2026)
+ARTICLE_PDF = '/files/research/physical-education-matters-spring-2019-active-lessons.pdf'
+PUBLISHED = '2026-12-02'   # set to the go-live date when the page moves to main
 B = '/shared/brush/'
 LIVE = 'https://imoves.com'                       # Knowledge Hub articles are on the main site
 PURPLE, BLUE, RED, LILAC, GRID, INK = '#702F8A', '#0085CA', '#E03C31', '#DBCBE2', '#E6E1E8', '#231F20'
@@ -159,7 +162,7 @@ lesson = f'''<section class="r-lesson wrap" aria-labelledby="found-h">
   <figure id="fig-total"><figcaption>Total physical activity in the measured lesson</figcaption>{c1}<p>Light, moderate and vigorous activity combined. imoves classes rose from 21.47 to 31.79 minutes; comparison classes went from 20.15 to 18.77.</p></figure>
   <figure id="fig-mvpa"><figcaption>Moderate-to-vigorous activity (MVPA) in the measured lesson</figcaption>{c2}<p>Activity hard enough to raise breathing. At follow-up, imoves classes averaged 4.86 minutes, 2.92 minutes more than comparison classes (1.94).</p></figure>
 </div>
-<p class="note">Means with 95% confidence intervals, redrawn from Table 2 of the Sheffield Hallam report (2018), as published in Physical Education Matters, Spring 2019. Intervals calculated from the reported standard deviations {ph('[to confirm with the authors]')}.</p>
+<p class="note">Means with 95% confidence intervals, redrawn from Table 2 of the Sheffield Hallam report (2018), as published in Physical Education Matters, Spring 2019. The report shows the same 95% confidence intervals in its Figures 2 and 3; the intervals here are calculated from the reported standard deviations.</p>
 {table}
 </section>'''
 
@@ -216,18 +219,26 @@ means = f'''<section class="r-means" aria-labelledby="means-h"><div class="wrap"
 sources = f'''<section class="r-src wrap" id="sources" aria-labelledby="src-h">
 <h2 id="src-h">About the research and sources</h2>
 <div class="src">
-  <div><p class="src-k">Original report</p><p>Jones, G., Quirk, H. and Myers, A. (2018). <em>Evaluation of imoves</em> {ph('[exact title to confirm]')}. Centre for Sport and Exercise Science, Sheffield Hallam University. Report submitted to imoves.</p>
-    <p class="src-l">{ph('[Download the full report — permission to confirm]')}</p></div>
+  <div><p class="src-k">Original report</p><p>Jones, G., Quirk, H. and Myers, A. (2018). <em>Evaluation of imoves</em>. Centre for Sport and Exercise Science, Sheffield Hallam University. Report submitted to imoves.</p>
+    <p class="src-l"><a href="{REPORT_PDF}">Download the full report (PDF, 35 pages, 0.9 MB)</a></p></div>
   <div><p class="src-k">Published summary</p><p>Jones, G. and Pickles, I. (2019). The impact of physically active lessons in the classroom. <em>Physical Education Matters</em>, Spring 2019, pp. 28–30. Association for Physical Education.</p>
-    <p class="src-l">{ph('[Link to article — permission to confirm]')}</p></div>
+    <p class="src-l"><a href="{ARTICLE_PDF}">Read the article (PDF, 3 pages, 3.4 MB)</a></p></div>
+  <div><p class="src-k">Funding and independence</p><p>The evaluation was jointly funded by imoves and Sheffield Hallam University. The Sheffield Hallam team designed and carried out the research, analysed the data and wrote the report independently. imoves' only part was to provide the imoves programme, including training for the two intervention teachers. The study had ethical approval from the Sheffield Hallam University Sport Ethics Committee (September 2017).</p>
+    <p>The 2019 summary was prepared by <em>Physical Education Matters</em> with input from Dr Gareth Jones and Ian Pickles, Chief Executive of imoves, and is credited to them.</p></div>
+  <div><p class="src-k">Limitations</p><ul class="src-list">
+    <li>Year 4 pupils (aged 8 to 9) in two Sheffield schools only, so results may differ for other ages.</li>
+    <li>Four classes: in each school one class was randomly chosen to use imoves, so the teacher findings come from two teachers.</li>
+    <li>Activity across the school day was measured on one day at each point, and follow-up came about ten weeks after the start.</li>
+    <li>Behaviour was rated by each class's own teacher. Learning and attainment were not measured.</li></ul></div>
 </div>
+<p class="note">How to cite this page: imoves (2026). <em>Active learning research: what happened when children moved more in lessons</em>. https://imoves.com/active-learning-research</p>
 </section>'''
 
 # ---- 9. related reading ------------------------------------------------------------------------------------------------
 READS = [('Active classroom', 'lilac', 'What are the benefits of an active classroom?', 'Why movement during lessons matters, and what it can change.', 'jipdg46d4d', '/what-are-the-benefits-of-an-active-classroom', -1.5),
          ('Getting started', 'peach', 'How can I create a more active classroom?', 'Practical first steps for bringing movement into everyday lessons.', 'vjk9u7i8b2', '/how-can-i-create-a-more-active-classroom', 1.2),
          ('Brain breaks', 'red25', 'Unlock the power of brain breaks', 'Short movement breaks: when to use them and how to start.', 'jgsl8x17nd', '/unlock-the-power-of-brain-breaks', -1),
-         ('Whole school', 'pink25', 'Creating an active school', 'Making movement part of the whole school day, beyond PE.', 'qouxxul2uc', '/creating-a-truly-active-school', 1.5)]
+         ('Whole school', 'pink25', 'Creating an active school', 'Making movement part of the whole school day, beyond PE.', 'qouxxul2uc', '/teacher-knowledge-hub/creating-an-active-school', 1.5)]
 CHEV = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L12 9 L6 15" stroke="#702F8A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 reads = ''.join(f'<li><a href="{LIVE}{u}"><picture><source srcset="/video/thumbs/{t}.webp" type="image/webp"><img src="/video/thumbs/{t}.jpg" alt="" width="1280" height="720" loading="lazy" style="--tilt:{tl}deg"></picture>'
                 f'<span class="rt" style="--bg:var(--{bg})">{esc(tag)}</span><span class="rh">{esc(h)}</span><span class="rd">{esc(d)}</span></a></li>'
@@ -244,14 +255,18 @@ related = f'''<section class="r-read" aria-labelledby="read-h"><div class="wrap"
 BREAD = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
     {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://imoves.com/'},
     {'@type': 'ListItem', 'position': 2, 'name': 'Knowledge hub', 'item': 'https://imoves.com/teacher-knowledge-hub'},
-    {'@type': 'ListItem', 'position': 3, 'name': 'Active learning research', 'item': CANONICAL}]}
+    {'@type': 'ListItem', 'position': 3, 'name': 'Research and evidence', 'item': CANONICAL}]}
 ARTICLE = {'@context': 'https://schema.org', '@type': 'Article',
            'headline': 'Active learning research: what happened when children moved more in lessons',
            'description': DESC, 'mainEntityOfPage': CANONICAL,
+           'author': {'@type': 'Organization', 'name': 'imoves', 'url': 'https://imoves.com/'},
            'publisher': {'@type': 'Organization', 'name': 'imoves', 'url': 'https://imoves.com/'},
+           'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
+           'image': 'https://imoves.com/video/thumbs/vjk9u7i8b2.jpg',
+           'isBasedOn': 'https://imoves.com' + REPORT_PDF,
            'about': 'Physically active lessons and classroom movement breaks in primary schools',
            'citation': [
-               'Jones, G., Quirk, H. and Myers, A. (2018). Evaluation of imoves. Centre for Sport and Exercise Science, Sheffield Hallam University.',
+               'Jones, G., Quirk, H. and Myers, A. (2018). Evaluation of imoves. Centre for Sport and Exercise Science, Sheffield Hallam University. Report submitted to imoves.',
                'Jones, G. and Pickles, I. (2019). The impact of physically active lessons in the classroom. Physical Education Matters, Spring 2019, pp. 28–30.']}
 SCHEMA = ''.join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in (BREAD, ARTICLE))
 
