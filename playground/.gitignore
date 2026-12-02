@@ -2,3 +2,5 @@
 # of the site's styles, fonts and scripts, which live in a folder called dist.
 !site/default/dist/
 __pycache__/
+out/
+site/shared/header.css
