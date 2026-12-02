@@ -201,10 +201,16 @@ def final_band(heading, line, buttons, visual='', label=None, note=''):
                 f'<div class="btn-row" id="final-cta">{"".join(buttons)}</div>{nt}</div>{vis}</div>',
                 cls='final-band into-footer', label=label or heading)
 
-def trial_bar(name, href):
+def trial_bar(name, href, button=None):
     """Phone only: a slim trial bar at the foot of the screen once the element with id="hero-cta" has
     scrolled away; hidden while a video plays and from the final band (id="final-cta") down. Behaviour
-    in shared.js, styles in shared.css (.trial-bar)."""
+    in shared.js, styles in shared.css (.trial-bar).
+    button: a page whose main action is not the trial (Working Across Schools, P0.58) passes its own
+    label; the bar then shows that one full-width button and no trial line. Without it, the bar is the
+    trial bar exactly as before."""
+    if button:
+        return (f'<div class="trial-bar trial-bar--action" id="trial-bar" hidden>'
+                f'<a class="btn btn-primary" href="{esc(href)}">{esc(button)}</a></div>')
     return (f'<div class="trial-bar" id="trial-bar" hidden><span><strong>{esc(name)}</strong> Free for 28 days</span>'
             f'<a class="btn btn-primary" href="{esc(href)}">Start free trial</a></div>')
 

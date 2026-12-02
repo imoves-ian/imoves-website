@@ -365,4 +365,5 @@ a:hover{text-decoration-thickness:2px}
   .trial-bar strong{display:block;font-size:1rem}
   .trial-bar[hidden]{display:none}
   .trial-bar .btn{min-height:44px;font-size:1rem;padding:.3em 1.2em}
+  .trial-bar--action .btn{flex:1}
 }

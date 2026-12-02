@@ -4,7 +4,7 @@
 import subprocess, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = ['make-components.py', 'make-active-blasts.py', 'make-active-learning.py', 'make-dance.py',
-           'make-pe.py', 'make-research.py', 'make-pricing.py', 'make-active-school.py', 'make-legal.py', 'make-index.py', 'make-homepage.py']
+           'make-pe.py', 'make-research.py', 'make-pricing.py', 'make-active-school.py', 'make-mats.py', 'make-legal.py', 'make-index.py', 'make-homepage.py']
 for s in SCRIPTS:
     r = subprocess.run([sys.executable, os.path.join(HERE, s)], cwd=HERE)
     if r.returncode:
