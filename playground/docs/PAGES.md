@@ -17,6 +17,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 9 |
 | Homepage | / | v6 | make-homepage.py | Built (P0.57) | 7 |
 | Working across schools | /mats/ | Desktop V3, Mobile V2 (2 Dec) | make-mats.py | Built (P0.58) | 2 |
+| Teacher training | /cpd-for-primary-school-teachers/ | Desktop V3, Mobile V2 (2 Dec) | make-training.py | Built (P0.59) | 8 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
 | Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |
@@ -31,7 +32,7 @@ Run `python3 playground/check.py` for the current placeholder list.
 
 ## Need a design refresh before building
 
-Teacher Training, About Us and Contact (canvases from 15 Nov predate later decisions). Working Across Schools was refreshed on 2 Dec and is built (P0.58).
+About Us and Contact (canvases from 15 Nov predate later decisions). Working Across Schools and Teacher Training were refreshed on 2 Dec and are built (P0.58, P0.59).
 
 ## Not designed yet
 

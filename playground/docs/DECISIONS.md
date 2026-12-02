@@ -4,6 +4,9 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026, Ian (P0.59, Teacher training):** no Sheffield Hallam evidence on the Teacher Training page; the rule stays Homepage, Active School, Active Learning, Working across schools and the Research page.
+- **2 Dec 2026, Ian (P0.59, Teacher training):** the support steps end in the site-wide teacher workflow: "Learn together", "Learn at your own pace", then "Prepare, teach, review".
+- **2 Dec 2026 (P0.59, Teacher training):** the three training labels are used on this page: "In-school workshop: enquire", "Included in your subscription", "Online course, purchased separately"; the online course is "the Primary Dance CPD course" (as on the Dance page), linked to primarydancecpd.imoves.com. Free webinar tags are left out until the webinars are confirmed.
 - **2 Dec 2026, Ian (P0.58, Working across schools):** the Sheffield Hallam evidence also appears on Working Across Schools, so the rule is now: the homepage, Active School, Active Learning, Working Across Schools and the Research page only. It uses the built pages' wording (+8 active minutes a day, "The least active children gained the most").
 - **2 Dec 2026, Ian (P0.58, Working across schools):** the platform will provide usage reports for each school and across a group, so the page says so without a placeholder ("They show engagement, not measured activity levels").
 - **2 Dec 2026 (P0.58, Working across schools):** the page keeps the /mats/ address, title, description and social tags from the live page; its main heading becomes "Working across schools" (SEO Manager to confirm). The page's main action is "Discuss working across schools" (to the enquiry section) and "Book a call" (Imogen's booking page); the phone bar is the shared `trial_bar()` with its new `button` option, which shows one full-width button in place of the trial. Without the option the trial bar is unchanged. The old "everything imoves 2025" PDF link is not carried over.
@@ -34,6 +37,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## For Ian to settle
 
+0. **Teacher training (P0.59), 8 placeholders:** where the enquiry form goes, Gymnastics availability, whether every workshop is open to non-subscribers, Imogen's title, qualifications and video, the current trainers, and a quote from a whole-school workshop. Photo consents for the workshop photos are still to confirm too.
 0. **Working across schools (P0.58), two placeholders:** where the enquiry form goes (who receives it, and the thank-you page; today the button does nothing), and a verified example of working with a group of schools (or remove that tile). Ian is looking at both.
 1. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.
 2. **Active School (P0.55): no hero video yet.** The hero shows its still and the "[Hero video: an Active School day — to select]" placeholder and plays nothing, the same rule as stand-in pictures on Active Learning. A PSHE and wellbeing page doesn't exist yet, so "Explore PSHE and wellbeing" (and "Explore Beyond lessons" in the Play and clubs moment) are not links until it does.
