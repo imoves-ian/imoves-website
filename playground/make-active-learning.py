@@ -280,7 +280,7 @@ CMP = [('Active Blasts', 'red', 'Best for quick movement in any moment.',
        ('Active Learning', 'purple', 'Best for movement across the curriculum and the day.',
         ['Active lessons across the curriculum', 'Every Active Blast', 'Special bonus: PSHE and wellbeing'], 'Start a free trial', AL_TRIAL, ' featured'),
        ('Active School', 'pink', 'Best for the complete whole-school approach.',
-        ['Everything in Active Learning', 'The imoves Primary PE curriculum, including dance'], 'Explore Active School', '/active-school/', '')]
+        ['Everything in Active Learning', 'Primary PE that builds physical literacy', 'Dance made easy for every teacher'], 'Explore Active School', '/active-school/', '')]
 cards = ''.join(f'<div class="cmp-card{f}"><p class="cname"><span class="dot c-{c}" aria-hidden="true"></span><strong>{esc(n)}</strong></p>'
                 f'<p class="best">{esc(best)}</p><ul>{"".join(f"<li>{esc(i)}</li>" for i in items)}</ul>'
                 f'<a href="{href}">{esc(link)}</a></div>' for n, c, best, items, link, href, f in CMP)
