@@ -31,7 +31,7 @@ DESC = html.unescape(re.search(r'<meta content="([^"]*)" name="description"', he
 META = ''.join(m for m in re.findall(r'<meta [^>]*>', head) if re.search(r'property="(og:|article:|fb:)|name="twitter:', m))
 ORG = ''.join(s for s in re.findall(r'<script type="application/ld\+json">.*?</script>', live, flags=re.S) if '"Organization"' in s)
 CANONICAL = 'https://imoves.com/primary-pe'
-PE_TRIAL = S.TRIAL + '?nid=133'      # the PE trial code, as on the live page
+PE_TRIAL = S.trial_url('pe')      # the PE trial code, as on the live page
 TRIAL_BTN = S.btn_trial(href=PE_TRIAL)
 B = '/shared/brush/'
 DD = '/dance/deco/'                  # board brush marks already saved for the Dance page
@@ -66,7 +66,7 @@ def num(n, colour, cls=''):
     return f'<span class="pnum c-{colour}{(" " + cls) if cls else ""}" aria-hidden="true">{esc(str(n))}</span>'
 
 # ---- 1. hero -------------------------------------------------------------------------------------------
-AFPE = '<img class="afpe-logo" src="/dance/img/afpe-white.png" alt="afPE Approved Curriculum Resource 2026 to 2028" width="142" height="100">'
+AFPE = S.afpe_badge()
 hero = S.band('peach', f'''
 <img class="hero-swirl" src="{B}swirl-pink.svg" alt="" aria-hidden="true">
 <div class="hero">
@@ -76,7 +76,7 @@ hero = S.band('peach', f'''
     <span class="underline purple" aria-hidden="true"></span>
     <p class="lede">Planned, sequenced lessons with child-facing demonstrations and support for every teacher, building physical literacy, confidence and a love of movement.</p>
     <div class="btn-row" id="hero-cta">{TRIAL_BTN}{S.btn_demo()}</div>
-    <div class="afpe">{AFPE}<p><strong>afPE Approved PE Curriculum</strong><span>Our Primary PE curriculum, including dance</span></p></div>
+    <div class="afpe">{AFPE}{S.afpe_line()}</div>
   </div>
   <div class="hero-visual"><img class="deco-fly" src="{DD}fly-orange.svg" alt="" aria-hidden="true">
     <div class="hero-clip">{clip('pemain', 'the imoves PE film (1 minute 43 seconds)', 'purple')}

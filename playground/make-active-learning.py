@@ -32,7 +32,7 @@ META = ''.join(m for m in re.findall(r'<meta [^>]*>', head) if re.search(r'prope
 ORG = ''.join(s for s in re.findall(r'<script type="application/ld\+json">.*?</script>', live, flags=re.S)
               if '"Organization"' in s)
 CANONICAL = 'https://imoves.com/active-learning'   # live address, no-slash form, as on the pilot
-AL_TRIAL = S.TRIAL + '?nid=136'                    # the Active Learning trial code, as on the live page
+AL_TRIAL = S.trial_url('learning')                    # the Active Learning trial code, as on the live page
 TRIAL_BTN = S.btn_trial(href=AL_TRIAL)
 B = '/shared/brush/'
 
@@ -234,7 +234,7 @@ day = S.band('lilac', f'''
 <h2 id="day-h">More movement throughout the day</h2>
 <p class="intro">Different moments. Different movement. Use them in the routines you already have, with no extra planning.</p></div>
 <div class="day-card">
-  <div class="dc-head"><h3>Every Active Blast</h3><span class="dc-count">250+</span></div>
+  <div class="dc-head"><h3>Every Active Blast</h3><span class="dc-count">{S.COUNT['blasts']}</span></div>
   <p class="dc-intro">Short, follow-along brain breaks and movement breaks for whatever your class needs right now. Simply choose a Blast, press play and get moving.</p>
   <ul class="blasts">{blasts}</ul>
   <ul class="dc-facts">{"".join(f'<li><span class="dot c-purple" aria-hidden="true"></span>{f}</li>' for f in FACTS)}</ul>
@@ -275,19 +275,11 @@ ready = f'''<section class="al-ready" aria-labelledby="sup-h"><div class="wrap">
 </div></section>'''
 
 # ---- 6. which subscription -----------------------------------------------------------------------------
-CMP = [('Active Blasts', 'red', 'Best for quick movement in any moment.',
-        ['Short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription'], 'Explore Active Blasts', '/active-blasts/', ''),
-       ('Active Learning', 'purple', 'Best for movement across the curriculum and the day.',
-        ['Active lessons across the curriculum', 'Every Active Blast', 'Special bonus: PSHE and wellbeing'], 'Start a free trial', AL_TRIAL, ' featured'),
-       ('Active School', 'pink', 'Best for the complete whole-school approach.',
-        ['Everything in Active Learning', 'Primary PE that builds physical literacy', 'Dance made easy for every teacher'], 'Explore Active School', '/active-school/', '')]
-cards = ''.join(f'<div class="cmp-card{f}"><p class="cname"><span class="dot c-{c}" aria-hidden="true"></span><strong>{esc(n)}</strong></p>'
-                f'<p class="best">{esc(best)}</p><ul>{"".join(f"<li>{esc(i)}</li>" for i in items)}</ul>'
-                f'<a href="{href}">{esc(link)}</a></div>' for n, c, best, items, link, href, f in CMP)
+cards = S.subscription_cards('learning', featured='learning', variant='lift')
 compare = f'''<section class="al-cmp wrap" aria-labelledby="cmp-h">
 <h2 id="cmp-h">Which subscription is right for you?</h2>
 <p class="intro">Already have a PE scheme? Active Learning works alongside it.</p>
-<div class="cmp">{cards}</div>
+{cards}
 </section>'''
 
 # ---- 8. FAQs ---------------------------------------------------------------------------------------

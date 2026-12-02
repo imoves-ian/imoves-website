@@ -33,6 +33,43 @@ NAV = [('What we offer', OFFER), ('Teacher training', '/cpd-for-primary-school-t
        ('Working across schools', '/mats/'), ('Pricing', PRICING), ('About us', '/about-us/')]
 LOGO = ('header-logo-white.png', 'imoves home')   # the monthly white header logo (November 2026)
 
+# --- product facts (content/facts.json): change a fact once, rebuild every page ----------------
+F = json.load(open(os.path.join(HERE, 'content', 'facts.json'), encoding='utf-8'))
+COUNT = F['counts']
+
+def trial_url(package):
+    """The platform sign-up link that starts the trial of one package (the live pages' nid codes)."""
+    return f'{TRIAL}?nid={F["packages"][package]["trial_nid"]}'
+
+def afpe_badge(src=None):
+    """The afPE badge image (white version, for purple and coloured backgrounds)."""
+    a = F['afpe']
+    return (f'<img class="afpe-logo" src="{esc(src or a["badge_white"])}" alt="{esc(a["badge_alt"])}" '
+            f'width="142" height="100">')
+
+def afpe_line():
+    a = F['afpe']
+    return f'<p><strong>{esc(a["title"])}</strong><span>{esc(a["caption"])}</span></p>'
+
+def subscription_cards(current, featured, variant='lift', tags=None, override=None, order=('blasts', 'learning', 'school')):
+    """The "Which subscription is right for you?" cards (shared by every product page).
+    current: the package whose page this is (its card links to that package's free trial).
+    featured: the package whose card is highlighted. variant: 'lift' (featured card raised on pale
+    purple, as Active Learning) or 'tagged' (thick borders with a tag above each name, as Active
+    Blasts); tags: {package: tag text}, for 'tagged'. override: {package: {'best':..., 'bullets':[...]}}
+    for page-specific wording; every override is listed in docs/DECISIONS.md for Ian to settle."""
+    tags, override = tags or {}, override or {}
+    out = []
+    for k in order:
+        p, card = F['packages'][k], dict(F['subscription_cards'][k], **override.get(k, {}))
+        link, href = (('Start a free trial', trial_url(k)) if k == current else (f'Explore {p["name"]}', p['page']))
+        tag = f'<span class="ctag">{esc(tags[k])}</span>' if k in tags else ''
+        out.append(f'<div class="cmp-card{" featured" if k == featured else ""}">{tag}'
+                   f'<p class="cname"><span class="dot c-{p["colour"]}" aria-hidden="true"></span><strong>{esc(p["name"])}</strong></p>'
+                   f'<p class="best">{esc(card["best"])}</p><ul>{"".join(f"<li>{esc(i)}</li>" for i in card["bullets"])}</ul>'
+                   f'<a href="{href}">{esc(link)}</a></div>')
+    return f'<div class="cmp cmp--{variant}">{"".join(out)}</div>'
+
 # --- 10. placeholders -------------------------------------------------------------------------
 PH = re.compile(r'\[[^\[\]<>]+\]')
 

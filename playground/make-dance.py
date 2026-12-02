@@ -30,7 +30,7 @@ DESC = html.unescape(re.search(r'<meta content="([^"]*)" name="description"', he
 META = ''.join(m for m in re.findall(r'<meta [^>]*>', head) if re.search(r'property="(og:|article:|fb:)|name="twitter:', m))
 ORG = ''.join(s for s in re.findall(r'<script type="application/ld\+json">.*?</script>', live, flags=re.S) if '"Organization"' in s)
 CANONICAL = 'https://imoves.com/dance'
-DANCE_TRIAL = S.TRIAL + '?nid=132'      # the Dance trial code, as on the live page
+DANCE_TRIAL = S.trial_url('dance')      # the Dance trial code, as on the live page
 TRIAL_BTN = S.btn_trial(href=DANCE_TRIAL)
 B = '/shared/brush/'
 IMG = '/dance/img/'
@@ -64,7 +64,7 @@ def beats(cls=''):
 
 # ---- 1. hero --------------------------------------------------------------------------------------------
 D = '/dance/deco/'
-AFPE = f'<img class="afpe-logo" src="{IMG}afpe-white.png" alt="afPE Approved Curriculum Resource 2026 to 2028" width="142" height="100">'
+AFPE = S.afpe_badge()
 hero = S.band('blue25', f'''
 <img class="hero-splash" src="{D}splash-blue.svg" alt="" aria-hidden="true">
 <div class="hero">
@@ -75,10 +75,10 @@ hero = S.band('blue25', f'''
     <p class="lede">Ready-to-teach lessons, bespoke music and video demonstrations make dance easy to teach.</p>
     <div class="btn-row" id="hero-cta">{TRIAL_BTN}{S.btn_demo()}</div>
   </div>
-  <div class="afpe">{AFPE}<p><strong>afPE Approved PE Curriculum</strong><span>Our Primary PE curriculum, including dance</span></p></div>
+  <div class="afpe">{AFPE}{S.afpe_line()}</div>
   <div class="hero-visual">
     <div class="hero-clip"><img class="hero-circle" src="{B}circle-pink.svg" alt="" aria-hidden="true">{clip('promo', 'imoves Dance introduction', 'pink')}</div>
-    <div class="hero-styles"><p class="pill">200+ lessons · 60+ styles and topics</p>
+    <div class="hero-styles"><p class="pill">{S.COUNT['dance_lessons']} lessons · {S.COUNT['dance_styles']} styles and topics</p>
       <div class="hs-grid"><figure class="hs hs1">{img('double-jump-turn', 'An imoves presenter demonstrating the double jump turn')}</figure>
       <figure class="hs hs2">{img('the-sword', 'An imoves presenter demonstrating the sword move')}</figure></div></div>
   </div>
@@ -204,7 +204,7 @@ themes = ''.join(
 styles_sec = f'''<section class="d-styles wrap" aria-labelledby="styles-h">
 <h2 id="styles-h">Dance styles and themes children love</h2>
 <span class="underline purple" aria-hidden="true"></span>
-<p class="intro">60+ styles and topics: recognisable styles, plus imaginative themes that link to the rest of the curriculum.</p>
+<p class="intro">{S.COUNT['dance_styles']} styles and topics: recognisable styles, plus imaginative themes that link to the rest of the curriculum.</p>
 <p class="small-eyebrow">Styles</p>
 <div class="styles">{styles}</div>
 <p class="small-eyebrow">Creative themes across the curriculum</p>

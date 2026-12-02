@@ -51,13 +51,13 @@ def clip(key, title, colour, tag='Sample clip'):
     return S.video(uid, title, *thumb(t), colour=colour, tag=tag)
 
 B = '/shared/brush/'
-AB_TRIAL = S.TRIAL + '?nid=135'   # the Active Blasts trial code, as on the live page (SEO Manager review M2)
+AB_TRIAL = S.trial_url('blasts')   # the Active Blasts trial code, as on the live page (SEO Manager review M2)
 CANONICAL = 'https://imoves.com/active-blasts'   # live address, in the no-slash form Google indexes (M4)
 TRIAL_BTN = S.btn_trial(href=AB_TRIAL)
 DEMO_BTN = S.btn_demo()
 
 # ---- 1. hero ------------------------------------------------------------------------------------
-facts = ''.join(f'<li>{esc(f)}</li>' for f in ['3–6 minutes', 'Ages 4–11', '250+ Blasts'])
+facts = ''.join(f'<li>{esc(f)}</li>' for f in ['3–6 minutes', 'Ages 4–11', f'{S.COUNT["blasts"]} Blasts'])
 tiles = [('erf0zwq9kx', 'Presenter leading Jump, reach and wiggle', 'Get Energised', 'red', -2),
          ('qkj093r7lg', 'Two presenters leading Be an awesome friend', 'Get Focused', 'purple', 2),
          ('3siq9xkodj', 'Presenter leading a Pilates move', 'Be Calm', 'blue', 1.5),
@@ -110,7 +110,7 @@ for i, (k, name, desc, c, items) in enumerate(TYPES):
     <p class="chips"><span>3–6 minutes</span><span>No equipment</span><span>In the classroom</span></p>
     <p class="small-eyebrow">More {esc(name)} ideas</p>
     <div class="more">{more}</div>
-    <p class="note">Sample clips are short extracts. The full Active Blasts, 250+ across all three types, come with the subscription.</p>
+    <p class="note">Sample clips are short extracts. The full Active Blasts, {S.COUNT['blasts']} across all three types, come with the subscription.</p>
   </div>
 </div>''')
 types = f'''<section class="ab-types wrap" aria-labelledby="choose-h">
@@ -132,7 +132,7 @@ MOMENTS = [('qouxxul2uc', 'Two presenters dancing', 'Get Energised', 'red', -2, 
 moments = ''.join(f'<article class="moment"><div class="mimg" style="--tilt:{tilt}deg">{pic(t, alt, w=1280, h=720)}'
                   f'<p class="tag c-{c}">{esc(tag)}</p></div><h3>{esc(h)}</h3><p>{esc(d)}</p></article>'
                   for t, alt, tag, c, tilt, h, d in MOMENTS)
-SUB = [('What', '250+ ready-to-play Active Blasts: Get Energised, Get Focused and Be Calm'), ('Ages', '4–11, Reception to Year 6'),
+SUB = [('What', f'{S.COUNT["blasts"]} ready-to-play Active Blasts: Get Energised, Get Focused and Be Calm'), ('Ages', '4–11, Reception to Year 6'),
        ('Length', 'Mostly 3–6 minutes'), ('Setting up', 'None. Little or no equipment, in a normal classroom'),
        ('Who', 'Every teacher in your school logs in, chooses and presses play')]
 sub = ''.join(f'<dt>{esc(k)}</dt><dd>{ph(v)}</dd>' for k, v in SUB)
@@ -169,20 +169,16 @@ love = f'''<section class="ab-love wrap" aria-labelledby="love-h">
 </section>'''
 
 # ---- 5. which subscription ------------------------------------------------------------------------
-CMP = [('Active Blasts', 'red', 'This page', 'Best for quick movement in any moment.',
-        ['250+ short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription'], 'Start a free trial', AB_TRIAL, ''),
-       ('Active Learning', 'purple', 'Includes every Active Blast', 'Best for movement across the curriculum and the day.',
-        ['2,000+ active lessons across the curriculum', 'Every Active Blast', 'Bonus: PSHE and wellbeing'], 'Explore Active Learning', '/active-learning/', ''),
-       ('Active School', 'pink', 'The complete approach', 'Best for movement across the whole school.',
-        ['Everything in Active Learning', 'Primary PE that builds physical literacy', 'Dance made easy for every teacher'], 'Explore Active School', '/active-school/', ' featured')]
-cards = ''.join(f'<div class="cmp-card{f}">' + (f'<span class="ctag">{esc(tag)}</span>' if tag else '')
-                + f'<p class="cname"><span class="dot c-{c}" aria-hidden="true"></span><strong>{esc(n)}</strong></p>'
-                f'<p class="best">{esc(best)}</p><ul>{"".join(f"<li>{esc(i)}</li>" for i in items)}</ul>'
-                f'<a href="{href}">{esc(link)}</a></div>'
-                for n, c, tag, best, items, link, href, f in CMP)
+# The cards come from the shared component; wording that differs from the default in
+# content/facts.json is listed in docs/DECISIONS.md for Ian to settle.
+cards = S.subscription_cards('blasts', featured='school', variant='tagged',
+    tags={'blasts': 'This page', 'learning': 'Includes every Active Blast', 'school': 'The complete approach'},
+    override={'blasts': {'bullets': [f'{S.COUNT["blasts"]} short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription']},
+              'learning': {'bullets': [f'{S.COUNT["active_lessons"]} active lessons across the curriculum', 'Every Active Blast', 'Bonus: PSHE and wellbeing']},
+              'school': {'best': 'Best for movement across the whole school.'}})
 compare = S.band('red25', f'''<h2 id="cmp-h">Which subscription is right for you?</h2>
 <p class="intro">Start with Active Blasts, or bring movement into every part of the school day.</p>
-<div class="cmp">{cards}</div>''', cls='ab-compare', label='Which subscription is right for you?')
+{cards}''', cls='ab-compare', label='Which subscription is right for you?')
 
 # ---- 7. FAQs --------------------------------------------------------------------------------------
 FAQS = [
