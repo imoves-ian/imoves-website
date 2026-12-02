@@ -223,18 +223,22 @@ def member_benefits():
             f'<div class="mb-visual"><div class="mb-photo"><img src="{shimg}{esc(MB["image"])}" alt="{esc(MB["image_alt"])}" width="800" height="502" loading="lazy"></div>'
             f'{card}</div></div></div></section>')
 
-def member_pricing_line():
-    """Pricing page: the line on every package card."""
+def member_pricing_line(full=False):
+    """Pricing page (v3): the "Plus 20% off ..." line on a package card. full: the longer offer line
+    (the Active School card); otherwise the short one (the other four cards)."""
     if not MB['enabled']:
         return ''
-    return f'<p class="mb-line"{_mb_attrs()}>{ph(MB["offer_line"])}</p>'
+    return f'<p class="mb-line"{_mb_attrs()}><span class="mb-dot" aria-hidden="true"></span>Plus {ph(MB["offer_line" if full else "offer_short"])}</p>'
 
 def member_pricing_strip():
-    """Pricing page: the strip under the cards."""
+    """Pricing page (v3): the Davies Sports strip under the package cards."""
     if not MB['enabled']:
         return ''
-    return (f'<div class="mb-strip"{_mb_attrs()}><p><strong>{ph(MB["eyebrow"])}:</strong> {ph(MB["offer_line"])}. '
-            f'<a href="{esc(MB["link"])}">{esc(MB["link_text"])}</a></p></div>')
+    s = MB['pricing_strip']
+    return (f'<div class="mb-strip"{_mb_attrs()}><img src="/shared/img/{esc(MB["partner_logo"])}" alt="{esc(MB["partner_logo_alt"])}" width="640" height="276" loading="lazy">'
+            f'<p><strong>Every subscription includes {ph(MB["offer_line"])}</strong>'
+            f'<span>{ph(s["copy"])} <a href="{esc(MB["link"])}">{esc(s["link_text"])}</a></span>'
+            f'<small>{ph(s["small_print"])} {ph(MB.get("expiry_note", ""))}</small></p></div>')
 
 def member_table_row(n_products):
     """Pricing page: the row in the comparison table (included with every package)."""

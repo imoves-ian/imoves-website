@@ -10,6 +10,12 @@
   "image_alt": "Colourful PE equipment from Davies Sports, including beanbags, balls, hoops, scarves and catching sets",
   "discount": "20%",
   "offer_line": "20% off PE and sports equipment with Davies Sports",
+  "offer_short": "20% off Davies Sports equipment",
+  "pricing_strip": {
+    "copy": "A member benefit for schools with a paid subscription, to help your school budget go further.",
+    "link_text": "Discover your member benefit",
+    "small_print": "Eligible purchases only. Terms, conditions and product exclusions apply. Not included in the free trial."
+  },
   "copy": "As an imoves member, you can enjoy additional savings with our equipment partner, Davies Sports. From refreshing your PE cupboard to purchasing new equipment, we're helping your school budget go further.",
   "savings_heading": "What 20% could mean for your school",
   "savings": [

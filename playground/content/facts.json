@@ -17,7 +17,7 @@
     "blasts":   {"name": "Active Blasts",   "page": "/active-blasts/",   "colour": "red",    "trial_nid": 135},
     "learning": {"name": "Active Learning", "page": "/active-learning/", "colour": "purple", "trial_nid": 136},
     "dance":    {"name": "Dance",           "page": "/dance/",           "colour": "blue",   "trial_nid": 132},
-    "pe":       {"name": "PE",              "page": "/primary-pe/",      "colour": "green",  "trial_nid": 133},
+    "pe":       {"name": "PE",              "page": "/primary-pe/",      "colour": "orange", "trial_nid": 133},
     "school":   {"name": "Active School",   "page": "/active-school/",   "colour": "pink",   "trial_nid": 138}
   },
   "subscription_cards": {
@@ -28,5 +28,21 @@
                  "bullets": ["{active_lessons} active lessons across the curriculum", "Every Active Blast", "Special bonus: PSHE and wellbeing"]},
     "school":   {"best": "Best for the complete whole-school approach.",
                  "bullets": ["Everything in Active Learning", "Primary PE that builds physical literacy", "Dance made easy for every teacher"]}
+  },
+  "pricing": {
+    "_about": "Prices for /pricing/ (Pricing v3, approved by Ian 30 Nov 2026): per school, per year, excluding VAT, in the order Infant, Junior, Primary. The live site still shows the old prices from tools/versiond-compare.py, and Quickbase holds what schools are charged: all three must match before staging. checkout: today's platform subscribe page for each product (one page for every school type); the route for each school type and the checkout prices are still to confirm (Ian, 2 Dec 2026: later).",
+    "school_types": [
+      {"key": "infant",  "name": "Infant",  "phase": "EYFS and KS1"},
+      {"key": "junior",  "name": "Junior",  "phase": "KS2"},
+      {"key": "primary", "name": "Primary", "phase": "EYFS to Year 6"}
+    ],
+    "default_type": "primary",
+    "products": [
+      {"key": "school",   "name": "Active School",   "prices": [597, 697, 997], "checkout": "https://platform.imoves.com/subscribe/9"},
+      {"key": "pe",       "name": "Primary PE",      "prices": [357, 397, 597], "checkout": "https://platform.imoves.com/subscribe/4"},
+      {"key": "dance",    "name": "Dance",           "prices": [247, 277, 397], "checkout": "https://platform.imoves.com/subscribe/3"},
+      {"key": "learning", "name": "Active Learning", "prices": [347, 377, 497], "checkout": "https://platform.imoves.com/subscribe/8"},
+      {"key": "blasts",   "name": "Active Blasts",   "prices": [147, 177, 247], "checkout": "https://platform.imoves.com/subscribe/1"}
+    ]
   }
 }

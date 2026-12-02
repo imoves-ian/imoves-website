@@ -31,7 +31,7 @@ How the new imoves.com is built in the Playground, for any Claude session or dev
 | Product facts | `content/facts.json` | counts, afPE badge and wording, packages (name, page, colour, trial code), default subscription-card wording |
 | Member benefits (Davies Sports) | `member-benefits.json` | one switch (`enabled`), wording, expiry |
 | Monthly logo | `../partials/header.html` | set once for the live site; `shared.py` reads it from there |
-| Prices | `../tools/versiond-compare.py` | the live data; prices only on /pricing; must match Quickbase |
+| Prices | `content/facts.json` (`pricing`) | Playground prices and checkout links, only on /pricing; the live site's are in `../tools/versiond-compare.py`; both must match Quickbase |
 | Page scripts | `make-<page>.py` | one per rebuilt page; page-only sections and wording |
 | Page styles | `site/<page>/<page>.css` | only what is unique to that page |
 | Rebuild everything | `make-all.py` | then `check.py` |

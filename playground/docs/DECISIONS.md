@@ -4,6 +4,9 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026, Ian (P0.53, Pricing):** online CPD is included in all five subscriptions; lesson plans and objectives are not in Active Blasts; progression and assessment are not in Active Learning; Dance keeps its progression tick.
+- **2 Dec 2026, Ian (P0.53, Pricing):** annual subscriptions only on the pricing page; renewal wording follows the Terms. The pricing page links to the Terms and Conditions. The payment pages (including how to ask for an invoice) are Ian's, separately; checkout routes for each school type come later.
+- **2 Dec 2026 (P0.53):** Playground prices live in `content/facts.json` (`pricing`), not `tools/versiond-compare.py`, which still feeds the live site and is not edited on this branch. Before staging, facts.json, the live script and Quickbase must hold the same prices.
 - **2 Dec 2026, Ian (P0.50):** the subscription cards are worded the same on every page, with the counts: "250+ short follow-along movement videos" and "2,000+ active lessons across the curriculum". The rest of the wording is Active Learning's (2 Dec): "Special bonus: PSHE and wellbeing"; Active School "Best for the complete whole-school approach."
 - **2 Dec 2026, Ian:** the few colours outside the brand table may stay, but kept to a minimum: 50% tints of purple, orange and red for lines and borders, and the darker orange for small text. No new colours without Ian; `check.py` fails on any colour that isn't a token. Black text on red, blue and green (Active Blasts tags, Dance principle words) is now the brand's dark text colour, and the footer's dividing line uses the 50% purple tint.
 - **2 Dec 2026, Ian:** resource counts confirmed (250+ Active Blasts, 2,000+ active lessons, 60+ dance styles and topics, 200+ dance lessons). Ian changes them in the Playground if they change.
@@ -19,3 +22,4 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 ## For Ian to settle
 
 1. **The Playground's front page.** It lists what is in the Playground. When the new homepage is built it takes `/`; the list could move to `/playground-index/`.
+2. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.
