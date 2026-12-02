@@ -13,6 +13,8 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Dance | /dance/ | V4 | make-dance.py | Built | 11 |
 | Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 28 |
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
+| Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: draft for Ian's review; facts to confirm and changes to approve | 53 |
+| Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: draft for Ian's review; proposed changes marked | 9 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |
 
 Run `python3 playground/check.py` for the current placeholder list.

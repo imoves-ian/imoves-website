@@ -302,4 +302,26 @@ def page(title, description, body, canonical=None, extra_head='', logo=LOGO, foo
             '</body></html>\n')
 
 
+
+# --- legal documents (Privacy Policy, Terms and Conditions) ---------------------------------------
+def legal_doc(title, meta, sections, intro='', summary='', draft=''):
+    """A plain legal information page: title, revision line, optional Playground draft notice,
+    a contents list linking to numbered sections, and the sections themselves.
+    sections: list of (id, heading, body_html); numbers are added here, so the contents and the
+    headings always agree. Styles: .legal in shared.css."""
+    toc = ''.join(f'<li><a href="#{sid}"><span class="n">{i}.</span><span>{esc(h)}</span></a></li>'
+                  for i, (sid, h, _) in enumerate(sections, 1))
+    secs = ''.join(f'<section id="{sid}" aria-labelledby="{sid}-h"><h2 id="{sid}-h"><span class="n">{i}.</span>'
+                   f'<span>{esc(h)}</span></h2>{body}<p class="legal-top"><a href="#contents">Back to contents</a></p></section>'
+                   for i, (sid, h, body) in enumerate(sections, 1))
+    d = f'<div class="legal-draft" role="note">{draft}</div>' if draft else ''
+    return ('<div class="wrap legal"><div class="legal-head">'
+            f'<h1>{esc(title)}</h1><p class="legal-meta">{meta}</p></div>{d}'
+            '<div class="legal-layout"><nav class="legal-toc" aria-label="Contents" id="contents">'
+            f'<details open><summary>Contents{CHEV}</summary><ol>{toc}</ol></details></nav>'
+            f'<div class="legal-body">{intro}{summary}{secs}</div></div></div>'
+            # contents start closed on phones, where the list would push the text a long way down
+            '<script>(function(){var d=document.querySelector(".legal-toc details");'
+            'if(d&&window.matchMedia("(max-width:900px)").matches)d.open=false;})();</script>')
+
 member_benefits_v4 = member_benefits   # the name used by pages built before P0.44

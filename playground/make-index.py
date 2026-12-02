@@ -16,6 +16,8 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
+    ('/privacy-policy/', 'Privacy Policy (draft)', 'P0.51', 'Updated for Cloudflare and Supabase and current UK law. Draft for Ian\'s review: highlighted items need confirming or approving.'),
+    ('/terms-and-conditions/', 'Terms and Conditions (draft)', 'P0.51', 'The September 2026 terms, with data protection, access and supplier wording updated and proposed changes marked for approval.'),
     ('/active-learning-research/', 'Research evidence (Sheffield Hallam)', 'P0.39', 'A new Knowledge Hub page from the research evidence v1 design. Address, title and description are drafts for the SEO Manager. Placeholders are highlighted.'),
     ('/primary-pe/', 'Primary PE', 'P0.28', 'Laid out as the Primary PE v5 boards, with Imogen\'s recommendations (1 Dec). Placeholders are highlighted.'),
     ('/dance/', 'Dance', 'P0.26', 'Laid out as the Dance V4 boards. Placeholders are highlighted.'),
