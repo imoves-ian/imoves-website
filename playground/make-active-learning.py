@@ -251,7 +251,7 @@ research = f'''<section class="al-res wrap" aria-labelledby="res-h">
   <p>In a study of imoves active lessons, the least active children gained almost 8 more active minutes across the school day, and were as active as the most active children in lessons.</p>
   <ul class="ticks"><li>Teachers rated imoves classes higher for listening, completing work on time and working neatly.</li>
   <li>Teachers said it increased their confidence to bring activity into lessons.</li></ul>
-  <p><a class="arrow-link" href="#">Read the research</a> {ph('[link to Knowledge Hub page]')}</p>
+  <p><a class="arrow-link" href="/active-learning-research/">Read the research</a></p>
 </div>
 </section>'''
 

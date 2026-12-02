@@ -16,6 +16,7 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
+    ('/active-learning-research/', 'Research evidence (Sheffield Hallam)', 'P0.39', 'A new Knowledge Hub page from the research evidence v1 design. Address, title and description are drafts for the SEO Manager. Placeholders are highlighted.'),
     ('/primary-pe/', 'Primary PE', 'P0.28', 'Laid out as the Primary PE v5 boards, with Imogen\'s recommendations (1 Dec). Placeholders are highlighted.'),
     ('/dance/', 'Dance', 'P0.26', 'Laid out as the Dance V4 boards. Placeholders are highlighted.'),
     ('/active-learning/', 'Active Learning', 'P0.35', 'From the Active Learning v2 design and Ian\'s changes (2 Dec). Placeholders are highlighted.'),
