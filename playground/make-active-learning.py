@@ -222,6 +222,12 @@ BLASTS = [('erf0zwq9kx', 'Energise', 'Fun dance and fitness blasts', 'Get childr
 blasts = ''.join(f'<li class="bl" style="--bg:var(--{bg})"><div class="bl-img">{pic(t)}</div><span class="bl-tag">{esc(n)}</span>'
                  f'<strong>{esc(h)}</strong><p>{esc(d)}</p></li>' for t, n, h, d, bg in BLASTS)
 FACTS = ['Just a few minutes', 'No extra planning', 'EYFS to Year 6']
+BEYOND = [('Lessons and transitions', 'Active lessons and Blasts in the classroom.', 'Included now', 'now'),
+          ('Breakfast club', 'Ideas to start the day moving.', 'In development', 'dev'),
+          ('Lunchtime and active play', 'Breaktime games and supervisor support.', '[Status to confirm]', 'dev'),
+          ('After school', 'Clubs and enrichment.', 'In development', 'dev')]
+beyond = ''.join(f'<li class="by by-{k}"><span class="by-status">{ph(st)}</span><strong>{esc(t)}</strong><span>{esc(d)}</span></li>'
+                 for t, d, st, k in BEYOND)
 day = S.band('lilac', f'''
 <div class="day-head"><p class="eyebrow">Also in your subscription</p>
 <h2 id="day-h">More movement throughout the day</h2>
@@ -232,7 +238,9 @@ day = S.band('lilac', f'''
   <ul class="blasts">{blasts}</ul>
   <ul class="dc-facts">{"".join(f'<li><span class="dot c-purple" aria-hidden="true"></span>{f}</li>' for f in FACTS)}</ul>
   <p class="dc-cta"><a class="btn btn-primary" href="/active-blasts/">Explore Active Blasts</a></p>
-</div>''', cls='al-day', label='More movement throughout the day')
+</div>
+<p class="small-eyebrow beyond-h">Beyond the classroom</p>
+<ul class="beyond">{beyond}</ul>''', cls='al-day', label='More movement throughout the day')
 
 # ---- 4. research -----------------------------------------------------------------------------------
 research = f'''<section class="al-res wrap" aria-labelledby="res-h">
