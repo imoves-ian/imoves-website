@@ -59,6 +59,7 @@ Data protection law distinguishes between a **controller**, which decides why an
 
 | Activity | Our role |
 | Our website, enquiries, demos and free trials | Controller |
+| Free membership accounts, including accounts that move to free membership when a subscription or free trial ends | Controller |
 | Quotes, orders, invoices, renewals and contracts | Controller |
 | Individual teacher subscriptions | Controller |
 | Customer records, service messages and marketing | Controller |
@@ -185,8 +186,8 @@ We keep personal information only for as long as we need it. How long depends on
 | Information | How long we keep it |
 | Enquiries from people who do not become customers | While the conversation is active and for a reasonable period afterwards, then deleted |
 | Customer, contract, invoice and payment records | For the customer relationship and afterwards for as long as tax and company law require |
-| Staff accounts on a school or trust subscription | For the subscription, then deleted as set out in Schedule 1 of our Terms and Conditions |
-| Individual teacher accounts | For the subscription and a limited period afterwards, so you can renew without losing your account, then deleted |
+| Staff accounts on a school or trust subscription | For the subscription. When it ends, accounts move to free membership unless the school or trust asks us to delete them (see Schedule 1 of our Terms and Conditions) |
+| Individual teacher and free membership accounts | While you have an account. When a subscription or free trial ends, your account moves to free membership. You can ask us to close it and delete your information at any time |
 | Support correspondence | For as long as we need it to resolve your request and refer back to it |
 | Technical and security logs | For short periods set by our systems, unless needed to investigate a security problem |
 | Database backups | Overwritten on a rolling cycle, so deleted information may remain in backups for a limited time |
@@ -298,7 +299,9 @@ We offer these types of subscription:
 - **Trust or multi-school subscription**: for the schools named in your order or agreed in writing.
 - **Individual teacher subscription**: for one named teacher only.
 
-Your order or invoice shows the products, subscription period and fees. Free trials last for the period shown when you sign up, and we tell you at sign-up what happens when a trial ends.
+Your order or invoice shows the products, subscription period and fees. Free trials last for the period shown when you sign up.
+
+**Free membership.** When a subscription or free trial ends, its users' accounts move to our free membership level, with access to our free resources only. Nobody is charged unless they choose to subscribe. You can ask us to close an account at any time.
 
 During your subscription, we grant you a non-exclusive, non-transferable licence for your authorised users to view, stream, download and print the resources for teaching and related purposes within your school, schools or, for an individual subscription, your own teaching.
 ''')),
@@ -386,7 +389,7 @@ We may suspend or end your subscription if you seriously breach these terms, or 
 
 You may end the agreement if we seriously breach these terms and do not put things right within a reasonable period after you ask us to.
 
-When a subscription ends, access ends for all its authorised users. Fees are not refunded when a subscription ends because of your breach, except where the law requires. What happens to personal information at the end is set out in our Privacy Policy and, for organisational customers, in Schedule 1.
+When a subscription ends, its authorised users lose access to the subscription's resources, and their accounts move to free membership. Fees are not refunded when a subscription ends because of your breach, except where the law requires. What happens to personal information at the end is set out in our Privacy Policy and, for organisational customers, in Schedule 1.
 ''')),
 
 ('availability', 'Availability, maintenance and changes to the service', md('''
@@ -447,7 +450,7 @@ This schedule sets out the terms required by Article 28 of the UK GDPR. It forms
 ### 1. Details of the processing
 | Item | Details |
 | Subject matter | Providing the imoves platform and related support under the customer's subscription |
-| Duration | The subscription period, and afterwards until the data is deleted or returned under paragraph 10 |
+| Duration | The subscription period, and afterwards until the accounts move to free membership or are deleted under paragraph 10 |
 | Nature and purpose | Creating and managing user accounts; signing users in; providing access to resources; recording and reporting platform usage to the customer; providing support; keeping the platform secure |
 | Data subjects | The customer's staff and other authorised users, including school administrators |
 | Personal data | Name, work email address, school or trust, role, user ID, account status and permissions, sign-in and usage records, technical data such as IP address and device information, and support correspondence |
@@ -484,8 +487,10 @@ Taking account of the nature of the processing and the information available to 
 - help the customer respond to requests from individuals exercising their data protection rights, and pass on any such request it receives;
 - help the customer meet its obligations on security, breach notification, data protection impact assessments and consultation with the Information Commissioner.
 
-### 10. End of the processing
-When the subscription ends, imoves will delete the personal data within 90 days, unless the customer asks before then for a copy of its account information, which imoves will provide in a commonly used format. Copies in routine backups are overwritten in the normal backup cycle. imoves may keep personal data where the law requires it to.
+### 10. End of the subscription
+When the subscription ends, the customer's authorised users keep their imoves accounts at free membership level, with access to free resources only. From then on, imoves holds those free membership accounts as controller under its Privacy Policy, and the customer no longer receives usage information about them. The customer should tell its staff about this.
+
+Before the subscription ends, or at any time afterwards, the customer may instead ask imoves to delete the accounts of its authorised users, or to provide a copy of its account information in a commonly used format. imoves will do so without undue delay. Copies in routine backups are overwritten in the normal backup cycle. imoves may keep personal data where the law requires it to.
 
 ### 11. Information and audits
 imoves will make available the information reasonably needed to demonstrate its compliance with this schedule. It will allow audits, including inspections, by the customer or an auditor it appoints where that information is not enough, on at least 30 days' notice, no more than once in any 12 months unless a regulator requires it or following a personal data breach, at the customer's cost, and subject to reasonable confidentiality and security conditions.
