@@ -169,13 +169,9 @@ love = f'''<section class="ab-love wrap" aria-labelledby="love-h">
 </section>'''
 
 # ---- 5. which subscription ------------------------------------------------------------------------
-# The cards come from the shared component; wording that differs from the default in
-# content/facts.json is listed in docs/DECISIONS.md for Ian to settle.
+# The cards come from the shared component, worded the same on every page (content/facts.json).
 cards = S.subscription_cards('blasts', featured='school', variant='tagged',
-    tags={'blasts': 'This page', 'learning': 'Includes every Active Blast', 'school': 'The complete approach'},
-    override={'blasts': {'bullets': [f'{S.COUNT["blasts"]} short follow-along movement videos', 'Get Energised, Get Focused, Be Calm', 'A standalone subscription']},
-              'learning': {'bullets': [f'{S.COUNT["active_lessons"]} active lessons across the curriculum', 'Every Active Blast', 'Bonus: PSHE and wellbeing']},
-              'school': {'best': 'Best for movement across the whole school.'}})
+    tags={'blasts': 'This page', 'learning': 'Includes every Active Blast', 'school': 'The complete approach'})
 compare = S.band('red25', f'''<h2 id="cmp-h">Which subscription is right for you?</h2>
 <p class="intro">Start with Active Blasts, or bring movement into every part of the school day.</p>
 {cards}''', cls='ab-compare', label='Which subscription is right for you?')

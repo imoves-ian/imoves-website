@@ -3,7 +3,7 @@
 .c-red{--c:var(--red)} .c-purple{--c:var(--purple)} .c-blue{--c:var(--blue)} .c-pink{--c:var(--pink)}
 .dot.c-red{background:var(--red)} .dot.c-purple{background:var(--purple)} .dot.c-blue{background:var(--blue)} .dot.c-pink{background:var(--pink)}
 .tag{position:absolute;margin:0;font-weight:700;font-size:.95rem;border-radius:999px;padding:2px 12px;background:var(--c);color:#fff;z-index:2}
-.tag.c-pink{color:var(--ink)} .tag.c-red,.tag.c-blue{color:#000}
+.tag.c-pink{color:var(--ink)} .tag.c-red,.tag.c-blue{color:var(--ink)}
 .small-eyebrow{margin:0;font-size:.95rem;font-weight:700;color:var(--purple)}
 .eyebrow.red{color:var(--purple);font-size:1.2rem;font-weight:700}
 

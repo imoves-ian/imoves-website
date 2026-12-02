@@ -56,6 +56,24 @@ if after != before:
     errors.append('generated pages differ from their scripts (hand-edited, or not rebuilt before committing): '
                   + ', '.join(c[3:] for c in changed[:8]))
 
+# Colours: Ian wants the site to stay close to the brand colours (2 Dec 2026). Every colour in the
+# Playground's stylesheets must be one of the tokens in shared.css's :root (brand colours, 25% tints
+# and the few agreed extras), or white. Shadows in rgba() are fine. A new colour means a new token,
+# agreed with Ian and recorded in docs/DECISIONS.md.
+css_shared = open(os.path.join(SITE, 'shared', 'shared.css'), encoding='utf-8').read()
+root = re.search(r'^:root\{.*?^\}', css_shared, flags=re.M | re.S).group(0)
+allowed = {c.lower() for c in re.findall(r'#[0-9A-Fa-f]{6}\b', root)} | {'#fff', '#ffffff'}
+for path in sorted(glob.glob(os.path.join(SITE, '*', '*.css'))):
+    rel = os.path.relpath(path, SITE)
+    if rel.split('/')[0] in ('default', 'video') or rel.split('/')[0] in OWN_HEADER:
+        continue
+    text = open(path, encoding='utf-8').read()
+    if rel == 'shared/shared.css':
+        text = text.replace(root, '')
+    off = sorted({c.lower() for c in re.findall(r'#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b', text)} - allowed)
+    if off:
+        errors.append(f'{rel}: colours that are not brand tokens: {", ".join(off)} (use a var(--token) from shared.css)')
+
 print(f'Open placeholders: {sum(placeholders.values())}')
 for rel, n in sorted(placeholders.items()):
     print(f'  {n:3}  {rel}')

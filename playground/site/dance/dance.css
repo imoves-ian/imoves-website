@@ -164,7 +164,7 @@
 .pr.c-pink::before{background-image:url(/shared/brush/circle-pink.svg)}.pr.c-green::before{background-image:url(/shared/brush/circle-green.svg)}
 .pr-word{position:relative;font-weight:700;font-size:.8rem;color:#fff}
 .pr.c-orange .pr-word,.pr.c-pink .pr-word{color:var(--ink)}
-.pr.c-red .pr-word,.pr.c-blue .pr-word,.pr.c-green .pr-word{color:#000}   /* P0.25: white on red, blue and green failed contrast */
+.pr.c-red .pr-word,.pr.c-blue .pr-word,.pr.c-green .pr-word{color:var(--ink)}   /* P0.25: white on red, blue and green failed contrast */
 .pd-wrap{position:absolute;inset:0;pointer-events:none}
 .pd{position:absolute;overflow:visible}
 .pr-travel{transform:translate(4px,0) rotate(-4deg)}

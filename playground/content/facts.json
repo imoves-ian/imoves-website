@@ -21,11 +21,11 @@
     "school":   {"name": "Active School",   "page": "/active-school/",   "colour": "pink",   "trial_nid": 138}
   },
   "subscription_cards": {
-    "_about": "The 'Which subscription is right for you?' cards. 'best' and 'bullets' are the default wording; a page may override a card's wording, and every override is listed in docs/DECISIONS.md as a difference for Ian to settle.",
+    "_about": "The 'Which subscription is right for you?' cards, the same on every page (Ian, 2 Dec 2026). {blasts} and {active_lessons} are filled in from counts above.",
     "blasts":   {"best": "Best for quick movement in any moment.",
-                 "bullets": ["Short follow-along movement videos", "Get Energised, Get Focused, Be Calm", "A standalone subscription"]},
+                 "bullets": ["{blasts} short follow-along movement videos", "Get Energised, Get Focused, Be Calm", "A standalone subscription"]},
     "learning": {"best": "Best for movement across the curriculum and the day.",
-                 "bullets": ["Active lessons across the curriculum", "Every Active Blast", "Special bonus: PSHE and wellbeing"]},
+                 "bullets": ["{active_lessons} active lessons across the curriculum", "Every Active Blast", "Special bonus: PSHE and wellbeing"]},
     "school":   {"best": "Best for the complete whole-school approach.",
                  "bullets": ["Everything in Active Learning", "Primary PE that builds physical literacy", "Dance made easy for every teacher"]}
   }

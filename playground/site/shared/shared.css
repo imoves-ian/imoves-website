@@ -16,8 +16,9 @@
   --blue:#0085CA;   --blue25:#BFE1F2;
   --green:#05A445;
   /* 50% tints and a darker orange for text: used for rules and small text; not in the brand rules'
-     colour table, listed in docs/DECISIONS.md for Ian to confirm */
+     colour table; agreed by Ian on 2 Dec 2026, kept to these few. No new colours without Ian (check.py enforces it) */
   --purple50:#B997C5; --orange50:#FBC697; --red50:#EF9A94; --orange-text:#C55F00;
+  --ph:#FFF6C7;   /* Playground only: the highlight on [placeholders], which can never reach staging */
   --ink:#231F20;    --pale:#F3EEF5; --white:#fff;
   --font:"Baloo Primary",system-ui,sans-serif;
   --wrap:1180px; --gutter:24px;
@@ -140,7 +141,7 @@ a:hover{text-decoration-thickness:2px}
 .site-footer .bottom a{color:#fff;font-size:.9rem}
 .site-footer .bottom .tel{font-size:1.1rem;font-weight:700;text-decoration:none}
 .site-footer .bottom span{display:flex;gap:20px}
-.site-footer.joined{margin-top:0;border-top:1px solid #9663A8}
+.site-footer.joined{margin-top:0;border-top:1px solid var(--purple50)}
 .site-footer.joined::before{content:none}
 @media (max-width:640px){.site-footer::before{top:-30px;height:32px}.site-footer{margin-top:30px}.site-footer .bottom{justify-content:center}.site-footer .bottom .tel{width:100%}}
 
@@ -208,7 +209,7 @@ a:hover{text-decoration-thickness:2px}
 @media (max-width:820px){.member-benefits .mb-grid{grid-template-columns:1fr}.member-benefits .savings{grid-template-columns:1fr}.member-benefits .visual .sticker{right:6px;width:104px;height:98px;font-size:1.5rem}}
 
 /* 10. Placeholders: visible in Playground so nothing slips through to staging ---------- */
-.ph{background:#FFF6C7;outline:2px dashed var(--orange);outline-offset:1px;border-radius:3px;padding:0 3px;color:var(--ink);font-style:normal}
+.ph{background:var(--ph);outline:2px dashed var(--orange);outline-offset:1px;border-radius:3px;padding:0 3px;color:var(--ink);font-style:normal}
 .ph::before{content:"\26A0\FE0E ";font-size:.85em}
 
 /* member benefits, V4 product-page layout (member_benefits_v4 in shared.py; Dance, PE) */

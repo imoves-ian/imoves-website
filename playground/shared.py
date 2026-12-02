@@ -78,7 +78,7 @@ def subscription_cards(current, featured, variant='lift', tags=None, override=No
     featured: the package whose card is highlighted. variant: 'lift' (featured card raised on pale
     purple, as Active Learning) or 'tagged' (thick borders with a tag above each name, as Active
     Blasts); tags: {package: tag text}, for 'tagged'. override: {package: {'best':..., 'bullets':[...]}}
-    for page-specific wording; every override is listed in docs/DECISIONS.md for Ian to settle."""
+    for page-specific wording (avoid: Ian wants the cards the same on every page)."""
     tags, override = tags or {}, override or {}
     out = []
     for k in order:
@@ -87,7 +87,7 @@ def subscription_cards(current, featured, variant='lift', tags=None, override=No
         tag = f'<span class="ctag">{esc(tags[k])}</span>' if k in tags else ''
         out.append(f'<div class="cmp-card{" featured" if k == featured else ""}">{tag}'
                    f'<p class="cname"><span class="dot c-{p["colour"]}" aria-hidden="true"></span><strong>{esc(p["name"])}</strong></p>'
-                   f'<p class="best">{esc(card["best"])}</p><ul>{"".join(f"<li>{esc(i)}</li>" for i in card["bullets"])}</ul>'
+                   f'<p class="best">{esc(card["best"])}</p><ul>{"".join(f"<li>{esc(i.format(**COUNT))}</li>" for i in card["bullets"])}</ul>'
                    f'<a href="{href}">{esc(link)}</a></div>')
     return f'<div class="cmp cmp--{variant}">{"".join(out)}</div>'
 
