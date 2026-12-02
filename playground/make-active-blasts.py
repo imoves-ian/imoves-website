@@ -174,7 +174,7 @@ CMP = [('Active Blasts', 'red', 'This page', 'Best for quick movement in any mom
        ('Active Learning', 'purple', 'Includes every Active Blast', 'Best for movement across the curriculum and the day.',
         ['2,000+ active lessons across the curriculum', 'Every Active Blast', 'Bonus: PSHE and wellbeing'], 'Explore Active Learning', '/active-learning/', ''),
        ('Active School', 'pink', 'The complete approach', 'Best for movement across the whole school.',
-        ['Everything in Active Learning', 'The imoves Primary PE curriculum, including dance', 'One subscription for the whole school'], 'Explore Active School', '/active-school/', ' featured')]
+        ['Everything in Active Learning', 'Primary PE that builds physical literacy', 'Dance made easy for every teacher'], 'Explore Active School', '/active-school/', ' featured')]
 cards = ''.join(f'<div class="cmp-card{f}">' + (f'<span class="ctag">{esc(tag)}</span>' if tag else '')
                 + f'<p class="cname"><span class="dot c-{c}" aria-hidden="true"></span><strong>{esc(n)}</strong></p>'
                 f'<p class="best">{esc(best)}</p><ul>{"".join(f"<li>{esc(i)}</li>" for i in items)}</ul>'
