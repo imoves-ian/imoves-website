@@ -189,7 +189,7 @@ def testimonials(video_card, quotes):
     return f'<div class="testimonials">{v}<div class="t-quotes">{q}</div></div>'
 
 # --- 11. final call-to-action band and phone trial bar (P0.55, first used on Active School) -------------
-def final_band(heading, line, buttons, visual='', label=None, note=''):
+def final_band(heading, line, buttons, visual='', label=None, note='', id=None):
     """The purple band at the foot of a product page that runs straight into the footer: heading, one
     line, the buttons (the first carries id="final-cta", which the phone trial bar watches), an optional
     note under the buttons (HTML; the homepage's "Not ready yet?" line) and an optional picture on the
@@ -199,7 +199,7 @@ def final_band(heading, line, buttons, visual='', label=None, note=''):
     nt = f'<p class="fb-note">{note}</p>' if note else ''
     return band('purple', f'<div class="fb-grid"><div class="fb-copy"><h2>{esc(heading)}</h2><p class="fb-line">{ph(line)}</p>'
                 f'<div class="btn-row" id="final-cta">{"".join(buttons)}</div>{nt}</div>{vis}</div>',
-                cls='final-band into-footer', label=label or heading)
+                cls='final-band into-footer', label=label or heading, id=id)
 
 def trial_bar(name, href, button=None):
     """Phone only: a slim trial bar at the foot of the screen once the element with id="hero-cta" has
@@ -224,7 +224,16 @@ def member_faq_sentence():
     link = f'<a href="{esc(MB["link"])}">{esc(MB["partner_name"])}</a>'
     return ph(MB['faq_sentence']).replace('{partner_link}', link)
 
-def member_benefits():
+def member_shop_link(shop='packs'):
+    """The secondary link to a Davies Sports product page (P0.62): 'pe' (Primary PE), 'dance' (Dance) or
+    'packs' (every other page), from shop_links in member-benefits.json. Opens in a new tab."""
+    l = MB.get('shop_links', {}).get(shop)
+    if not l:
+        return ''
+    return (f'<a class="mb-shop" href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["text"])}'
+            f'<span class="sr-only"> (opens in a new tab)</span></a>')
+
+def member_benefits(shop='packs'):
     """The member-benefits section (one layout for every page since P0.44), as the V4 product-page boards: text on the
     left; the photo card with the painted discount circle and the partner card on the right. On phones:
     offer card, photo, then the text. Wording from member-benefits.json. Placed after the testimonials and
@@ -236,7 +245,7 @@ def member_benefits():
     cols = ['orange', 'pink', 'purple']
     savings = ''.join(f'<li class="c-{cols[i % 3]}"><span>Spend {esc(s["spend"])}</span><strong><span class="sv">Save </span>{esc(s["save"])}</strong></li>'
                       for i, s in enumerate(MB['savings']))
-    offer = re.sub(r'^\s*' + re.escape(MB['discount']) + r'\s+off\s+', '', MB['offer_line'])
+    offer = MB.get('offer_card') or re.sub(r'^\s*' + re.escape(MB['discount']) + r'\s+off\s+', '', MB['offer_line'])
     disc = (f'<span class="mb-disc" aria-hidden="true">{esc(MB["discount"])}<small>off</small></span>')
     card = (f'<div class="mb-offer">{disc}<p><span>{ph(offer)}</span><img src="{shimg}{esc(MB["partner_logo"])}" '
             f'alt="{esc(MB["partner_logo_alt"])}" width="640" height="276" loading="lazy"></p></div>')
@@ -244,13 +253,13 @@ def member_benefits():
             f'<div class="mb-text"><p class="eyebrow">{ph(MB["eyebrow"])}</p><h2 id="benefit-h">{ph(MB["headline"])}</h2>'
             f'<p class="mb-copy">{ph(MB["copy"])}</p><h3>{ph(MB["savings_heading"])}</h3><ul class="savings">{savings}</ul>'
             f'<p class="closing">{ph(MB["closing_line"])}</p>'
-            f'<p class="mb-foot"><a href="{esc(MB["link"])}">{esc(MB["link_text"])}</a> '
+            f'<p class="mb-foot"><a href="{esc(MB["link"])}">{esc(MB["link_text"])}</a> {member_shop_link(shop)} '
             f'<span class="terms">{ph(MB["eligibility"])} {ph(MB["terms"])} {ph(MB.get("expiry_note", ""))}</span></p></div>'
             f'<div class="mb-visual"><div class="mb-photo"><img src="{shimg}{esc(MB["image"])}" alt="{esc(MB["image_alt"])}" width="800" height="502" loading="lazy"></div>'
             f'{card}</div></div></div></section>')
 
 def member_pricing_line(full=False):
-    """Pricing page (v3): the "Plus 20% off ..." line on a package card. full: the longer offer line
+    """Pricing page (v3): the "Plus 15% off ..." line on a package card. full: the longer offer line
     (the Active School card); otherwise the short one (the other four cards)."""
     if not MB['enabled']:
         return ''
@@ -263,7 +272,7 @@ def member_pricing_strip():
     s = MB['pricing_strip']
     return (f'<div class="mb-strip"{_mb_attrs()}><img src="/shared/img/{esc(MB["partner_logo"])}" alt="{esc(MB["partner_logo_alt"])}" width="640" height="276" loading="lazy">'
             f'<p><strong>Every subscription includes {ph(MB["offer_line"])}</strong>'
-            f'<span>{ph(s["copy"])} <a href="{esc(MB["link"])}">{esc(s["link_text"])}</a></span>'
+            f'<span>{ph(s["copy"])} <a href="{esc(MB["link"])}">{esc(s["link_text"])}</a> {member_shop_link("packs")}</span>'
             f'<small>{ph(s["small_print"])} {ph(MB.get("expiry_note", ""))}</small></p></div>')
 
 def member_table_row(n_products):

@@ -20,9 +20,9 @@ NOTES = [
     'Working across schools to /mats, Help and support to /help. Please check these.',
     'Member benefits: "Member benefits component - Davies Sports (26 Nov 2026)" was not in the bundle either. The settings '
     'follow the list in the shared-components handover; the wording is from the Active Blasts canvas. It hides itself '
-    'after its expiry date (31 December 2026) and can be switched off in member-benefits.json.',
-    'The wording for the pricing-page line, strip and table row (section 9) is the canvas offer line '
-    '"20% off PE and sports equipment with Davies Sports". The pricing canvas may say something different.',
+    'after its expiry date (31 December 2027, the 2027 offer from 4 January) and can be switched off in member-benefits.json.',
+    'The wording for the pricing-page line, strip and table row (section 9) is the 2027 offer line '
+    '"15% off PE and sports equipment with Davies Sports" (P0.62).',
     'Brush edges: the bundle has no e-header2-white file, so a white section has a torn top edge and a straight bottom '
     'edge. Every brush shape is the supplied brand file, recoloured only by its fill.',
     'Green #05A445 and the 25% tints come from the handover. They are not in the colours used on the live site today, '
@@ -59,8 +59,8 @@ buttons = (S.btn_row(S.btn_trial(), S.btn_demo(), '<a href="/pricing/">A text li
 circles = ('<div class="row">' + ''.join(S.num(i + 1, c) for i, c in enumerate(S.CIRCLES)) + '</div>'
            '<div class="row" style="margin-top:16px">' + S.num('Label one', 'purple', True) + S.num('Label two', 'orange', True)
            + S.num('Label three', 'pink', True) + '</div>'
-           '<div class="row" style="margin-top:28px;align-items:center;gap:40px">' + S.sticker('20%', 'off', 'pink', -2)
-           + S.sticker('20%', 'off', 'orange', 2)
+           '<div class="row" style="margin-top:28px;align-items:center;gap:40px">' + S.sticker('15%', 'off', 'pink', -2)
+           + S.sticker('15%', 'off', 'orange', 2)
            + f'<div style="max-width:320px">{S.tilt_photo("/shared/img/davies-kit.jpg", "Colourful PE equipment from Davies Sports", -1.5, 800, 502)}</div></div>')
 
 THUMB = ('/assets/awn6tkd1mu.jpg', '/assets/awn6tkd1mu.webp')

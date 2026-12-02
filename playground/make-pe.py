@@ -389,7 +389,7 @@ final = S.band('purple', f'''<div class="final">
 sticky = (f'<div class="sticky-trial" id="sticky-trial" hidden><span><strong>imoves Primary PE</strong> Free 28-day trial</span>'
           f'<a class="btn btn-primary" href="{PE_TRIAL}">Start free trial</a></div>')
 
-body = hero + included + diff + skills + path + lesson + cpd + lead + afpe + S.member_benefits() + start + final
+body = hero + included + diff + skills + path + lesson + cpd + lead + afpe + S.member_benefits(shop='pe') + start + final
 head_ = META + SCHEMA + f'<link rel="stylesheet" href="{S.bust("/primary-pe/pe.css")}">'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, canonical=CANONICAL, extra_head=head_, footer_joined=True,

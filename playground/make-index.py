@@ -17,6 +17,7 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
+    ('/partnership-davies-sports/', 'Davies Sports partnership', 'P0.62', 'From the Davies Sports v1 design, with Davies Sports\' 2027 offer and copy (Christine Wheatcroft, 1 Dec). Placeholders are highlighted.'),
     ('/mats/', 'Working across schools', 'P0.58', 'From the Working Across Schools v3 design (Desktop V3, Mobile V2). Placeholders are highlighted.'),
     ('/cpd-for-primary-school-teachers/', 'Teacher training', 'P0.59', 'From the Teacher Training v3 design (Desktop V3, Mobile V2). Placeholders are highlighted.'),
     ('/about-us/', 'About us', 'P0.60', 'From the About Us v3 design (Desktop V3, Mobile V3). Placeholders are highlighted.'),

@@ -244,6 +244,7 @@ a:hover{text-decoration-thickness:2px}
 .mb-foot{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .mb-foot a{font-weight:700;font-size:1.05rem;min-height:44px;display:inline-flex;align-items:center}
 .mb-foot .terms{font-size:.82rem;margin:0}
+.mb-foot a.mb-shop{font-size:1rem}
 .mb-visual{position:relative;padding:12px 0 40px}
 .mb-photo{aspect-ratio:4/3;border-radius:18px;background:#fff;box-shadow:0 0 0 6px #fff;transform:rotate(1.5deg);padding:30px 30px 56px;display:flex;align-items:center;justify-content:center}
 .mb-photo img{width:100%;height:100%;object-fit:contain;display:block}
@@ -269,6 +270,7 @@ a:hover{text-decoration-thickness:2px}
   .mb-copy{order:5;font-size:1rem}.mb-text h3{order:6;font-size:.9rem;margin:0}.mb-v4 .savings{order:7;gap:8px}
   .mb-v4 .closing{order:8;font-size:1.05rem;margin:0}.mb-foot{order:9;display:block}
   .mb-foot .terms{display:block;font-size:.75rem}
+  .mb-foot a{margin-right:16px}
   .mb-v4 .savings li{padding:8px 6px;text-align:center;border-top-width:5px;font-size:.75rem;border-radius:14px}
   .mb-v4 .savings strong{font-size:1.45rem;line-height:1.05}
   .mb-v4 .savings .sv{display:block;font-size:.875rem}

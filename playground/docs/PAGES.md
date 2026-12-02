@@ -6,22 +6,23 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 
 ## Rebuilt pages
 
-| Page | Address | Design | Script | Status | Open placeholders (2 Dec) |
+| Page | Address | Design | Script | Status | Open placeholders (2 Dec, P0.62) |
 |---|---|---|---|---|---|
-| Active Blasts (pilot) | /active-blasts/ | v3 | make-active-blasts.py | Built: Ian to confirm approval | 1 |
-| Active Learning | /active-learning/ | v2 | make-active-learning.py | Built | 18 |
-| Dance | /dance/ | V4 | make-dance.py | Built | 11 |
-| Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 28 |
+| Active Blasts (pilot) | /active-blasts/ | v3 | make-active-blasts.py | Built: Ian to confirm approval | 0 |
+| Active Learning | /active-learning/ | v2 | make-active-learning.py | Built | 17 |
+| Dance | /dance/ | V4 | make-dance.py | Built | 10 |
+| Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 27 |
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
-| Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 3 |
-| Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 9 |
-| Homepage | / | v6 | make-homepage.py | Built (P0.57) | 7 |
+| Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 2 |
+| Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 8 |
+| Homepage | / | v6 | make-homepage.py | Built (P0.57) | 6 |
 | Working across schools | /mats/ | Desktop V3, Mobile V2 (2 Dec) | make-mats.py | Built (P0.58) | 2 |
 | Teacher training | /cpd-for-primary-school-teachers/ | Desktop V3, Mobile V2 (2 Dec) | make-training.py | Built (P0.59) | 8 |
 | About us | /about-us/ | Desktop V3, Mobile V3 (2 Dec) | make-about.py | Built (P0.60) | 13 |
+| Davies Sports partnership | /partnership-davies-sports/ | v1 canvas + 2027 offer (2 Dec) | make-davies.py | Built (P0.62); Christine Wheatcroft (Davies Sports) to approve before staging | 1 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
 | Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
-| Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |
+| Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 5 |
 
 Run `python3 playground/check.py` for the current placeholder list.
 
@@ -29,7 +30,6 @@ Run `python3 playground/check.py` for the current placeholder list.
 
 | Page | Address | Design | Notes |
 |---|---|---|---|
-| Davies Sports partnership | /partnership-davies-sports/ | v1 canvas | uses `member-benefits.json` |
 
 ## Need a design refresh before building
 

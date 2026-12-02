@@ -1,5 +1,5 @@
 {
-  "_about": "Central settings for the Davies Sports member-benefits component. Change a value here, run python3 playground/make-components.py (and the page builders), and every page updates. Set enabled to false to remove it everywhere. Text in [square brackets] is a placeholder and blocks staging. Never add the discount code here; never present the discount as part of the free trial.",
+  "_about": "Central settings for the Davies Sports member-benefits component. Change a value here, run python3 playground/make-components.py (and the page builders), and every page updates. Set enabled to false to remove it everywhere. Text in [square brackets] is a placeholder and blocks staging. Never add the discount code here; never present the discount as part of the free trial. The 2027 offer (Christine Wheatcroft, Davies Sports, 1 Dec 2026): 15% off orders of £75 or more ex VAT, 4 Jan to 31 Dec 2027. shop_links: the Davies Sports product page each page links to (member_benefits(shop=...)).",
   "enabled": true,
   "eyebrow": "imoves member benefits",
   "headline": "More than a subscription. More value for your school.",
@@ -8,27 +8,52 @@
   "partner_logo_alt": "Davies Sports",
   "image": "davies-kit.jpg",
   "image_alt": "Colourful PE equipment from Davies Sports, including beanbags, balls, hoops, scarves and catching sets",
-  "discount": "20%",
-  "offer_line": "20% off PE and sports equipment with Davies Sports",
-  "offer_short": "20% off Davies Sports equipment",
+  "discount": "15%",
+  "offer_line": "15% off PE and sports equipment with Davies Sports",
+  "offer_short": "15% off Davies Sports equipment",
   "pricing_strip": {
-    "copy": "A member benefit for schools with a paid subscription, to help your school budget go further.",
+    "copy": "A member benefit for schools with a paid subscription, when you spend £75 or more (ex VAT), to help your school budget go further.",
     "link_text": "Discover your member benefit",
-    "small_print": "Eligible purchases only. Terms, conditions and product exclusions apply. Not included in the free trial."
+    "small_print": "Eligible orders of £75 or more (ex VAT), 4 January to 31 December 2027. Can't be combined with an existing Findel price group. Terms, conditions and product exclusions apply. Not included in the free trial."
   },
-  "copy": "As an imoves member, you can enjoy additional savings with our equipment partner, Davies Sports. From refreshing your PE cupboard to purchasing new equipment, we're helping your school budget go further.",
-  "savings_heading": "What 20% could mean for your school",
+  "copy": "As an imoves member, you can enjoy additional savings with our equipment partner, Davies Sports. From refreshing your PE cupboard to purchasing new equipment, we're helping your school budget go further. Davies Sports supplies PE equipment that's made for education, chosen to support safe, engaging and effective physical activity for children of all ages and abilities.",
+  "savings_heading": "What 15% could mean for your school",
   "savings": [
-    {"spend": "£500", "save": "£100"},
-    {"spend": "£1,000", "save": "£200"},
-    {"spend": "£2,000", "save": "£400"}
+    {
+      "spend": "£500",
+      "save": "£75"
+    },
+    {
+      "spend": "£1,000",
+      "save": "£150"
+    },
+    {
+      "spend": "£2,000",
+      "save": "£300"
+    }
   ],
   "closing_line": "Just one more reason to become an imoves school.",
   "link_text": "Discover your Davies Sports member benefit",
   "link": "/partnership-davies-sports/",
-  "eligibility": "Illustrative savings based on eligible purchases.",
-  "terms": "Terms, conditions and product exclusions apply.",
-  "expires": "2026-12-31",
-  "expiry_note": "[Offer currently runs to 31 December 2026: confirm renewal and eligibility wording]",
-  "faq_sentence": "Your imoves membership also includes access to a 20% discount on eligible PE and sports equipment with our partner, {partner_link}, helping your school budget go further."
+  "eligibility": "*Illustrative savings on eligible orders of £75 or more (ex VAT).",
+  "terms": "Offer runs 4 January to 31 December 2027. Can't be combined with an existing Findel price group. Terms, conditions and product exclusions apply.",
+  "expires": "2027-12-31",
+  "faq_sentence": "Your imoves membership also includes access to a 15% discount on eligible PE and sports equipment with our partner, {partner_link}, on orders of £75 or more (ex VAT), helping your school budget go further.",
+  "min_spend": "£75",
+  "offer_card": "Spend £75 for 15% off* PE and sports equipment with Davies Sports",
+  "starts": "2027-01-04",
+  "shop_links": {
+    "pe": {
+      "text": "Browse PE essentials at Davies Sports",
+      "url": "https://www.daviessports.co.uk/products/pe-essentials"
+    },
+    "dance": {
+      "text": "Browse dance equipment at Davies Sports",
+      "url": "https://www.daviessports.co.uk/products/all-sports/dance"
+    },
+    "packs": {
+      "text": "Browse PE packs and bundles at Davies Sports",
+      "url": "https://www.daviessports.co.uk/products/pe-essentials/pe-and-playtime-packs"
+    }
+  }
 }
