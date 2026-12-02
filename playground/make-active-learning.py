@@ -237,7 +237,6 @@ day = S.band('lilac', f'''
   <p class="dc-intro">Short, follow-along movement videos for whatever your class needs right now. Simply choose a Blast, press play and get moving.</p>
   <ul class="blasts">{blasts}</ul>
   <ul class="dc-facts">{"".join(f'<li><span class="dot c-purple" aria-hidden="true"></span>{f}</li>' for f in FACTS)}</ul>
-  <p class="dc-cta"><a class="btn btn-primary" href="/active-blasts/">Explore Active Blasts</a></p>
 </div>
 <p class="small-eyebrow beyond-h">Beyond the classroom</p>
 <ul class="beyond">{beyond}</ul>''', cls='al-day', label='More movement throughout the day')
