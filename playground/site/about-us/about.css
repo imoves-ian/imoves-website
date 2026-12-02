@@ -7,11 +7,11 @@
 .au-hero .wrap{max-width:1280px}
 .au-hero-grid{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
 .au-hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
-.kicker{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:600;line-height:1.2;color:var(--purple)}
+.kicker{display:flex;align-items:center;gap:10px;font-size:var(--fs-kicker);font-weight:600;line-height:1.2;color:var(--purple)}
 .kicker .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--pink)}
-.headline{margin:0;font-size:clamp(2.4rem,4.6vw,3.75rem);line-height:1.02;color:var(--purple);font-weight:700}
+.headline{margin:0;font-size:var(--fs-hero);line-height:1.02;color:var(--purple);font-weight:700}
 .au-underline{width:300px;max-width:80%;height:10px}
-.lede{margin:0;font-size:1.25rem;line-height:1.45}
+.lede{margin:0;font-size:var(--fs-lede);line-height:1.45}
 .au-hero-visual{flex:1 1 560px;position:relative;padding:20px 0 70px}
 .au-hero-fly{position:absolute;left:-6%;top:-4%;width:112%;z-index:0}
 .au-hero-main{position:relative;z-index:1;margin:0;transform:rotate(-1.5deg)}
@@ -24,7 +24,7 @@
 
 /* 2. story */
 .au-story{padding-top:24px;padding-bottom:56px;display:flex;flex-direction:column;gap:6px}
-.au-story h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.04;margin-bottom:20px}
+.au-story h2{font-size:var(--fs-h2);line-height:1.04;margin-bottom:20px}
 .founders{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:stretch}
 .founder{border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:12px}
 .founder p{margin:0}
@@ -46,7 +46,7 @@
 
 /* 3. journey */
 .au-journey{background:var(--pale);padding:56px 0 0}
-.au-journey h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:28px}
+.au-journey h2{font-size:var(--fs-h2);margin-bottom:28px}
 .stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .stage{display:flex;flex-direction:column;gap:8px}
 .stage p,.stage h3{margin:0}
@@ -62,7 +62,7 @@
 /* 4. team */
 .au-team{padding-top:64px;padding-bottom:48px;display:flex;flex-direction:column;gap:24px}
 .team-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-.team-head h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.04}
+.team-head h2{font-size:var(--fs-h2);line-height:1.04}
 .team-head > p{margin:0;font-size:1.15rem}
 .core{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .member{background:var(--bg);border-radius:26px;padding:20px 22px;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
@@ -89,7 +89,7 @@
 
 /* 5. trust */
 .au-trust{padding-top:8px;padding-bottom:72px}
-.au-trust h2{font-size:clamp(1.8rem,3.2vw,2.3rem);margin-bottom:20px}
+.au-trust h2{font-size:var(--fs-h2);margin-bottom:20px}
 .trust-grid{display:grid;grid-template-columns:1fr 1.7fr 1.1fr;gap:18px;align-items:stretch}
 .tr{border-radius:22px;padding:22px;margin:0;display:flex;flex-direction:column;gap:12px}
 .tr p{margin:0}
@@ -121,7 +121,7 @@
 @media (max-width:640px){
   .au-hero{padding:32px 0 56px}
   .au-hero-grid{gap:28px}
-  .lede{font-size:1.05rem}
+  .lede{font-size:var(--fs-lede)}
   .au-hero-visual{padding:6px 0 44px}
   .face{width:60px;height:60px;box-shadow:0 0 0 4px #fff}
   .au-faces li{margin-left:-10px}

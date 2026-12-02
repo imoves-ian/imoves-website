@@ -3,7 +3,7 @@
 .dot.c-red{background:var(--red)} .dot.c-purple{background:var(--purple)} .dot.c-blue{background:var(--blue)}
 .dot.c-pink{background:var(--pink)} .dot.c-green{background:var(--green)}
 .small-eyebrow{margin:0;font-size:.95rem;font-weight:700;color:var(--purple)}
-.intro{font-size:1.15rem;max-width:none}
+.intro{font-size:var(--fs-intro);max-width:none}
 .arrow-link{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 .arrow-link::after{content:"→";margin-left:.35em}
 
@@ -21,12 +21,12 @@
 .al-hero .wrap{max-width:1280px}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero-copy{flex:1 1 460px;display:flex;flex-direction:column;gap:16px}
-.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.35rem;font-weight:600;line-height:1.2}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-kicker);font-weight:600;line-height:1.2}
 .kicker{flex-wrap:wrap;row-gap:2px} .kicker-sub{flex-basis:100%;font-size:1.05rem;font-weight:600;color:var(--ink)}   /* P0.36: search phrase in the main heading */
-.headline{margin:0;font-size:clamp(2.4rem,4.4vw,3.5rem);line-height:1.05;color:var(--purple);font-weight:700;max-width:14ch}
+.headline{margin:0;font-size:var(--fs-hero);line-height:1.05;color:var(--purple);font-weight:700;max-width:14ch}
 .underline{display:block;width:260px;height:32px;margin-top:-8px;background:var(--orange);
   -webkit-mask:url(swipe-1.svg) 0 0/100% 100% no-repeat;mask:url(swipe-1.svg) 0 0/100% 100% no-repeat}
-.lede{margin:0;font-size:1.25rem;line-height:1.45}
+.lede{margin:0;font-size:var(--fs-lede);line-height:1.45}
 .hero-visual{flex:1 1 540px;position:relative;padding:20px 0}
 .hero-visual .deco-fly{position:absolute;left:-4%;top:-6%;width:108%;z-index:0;opacity:.9}
 .hero-main{position:relative;z-index:1;margin:0}
@@ -57,7 +57,7 @@
   .pillars{margin-top:28px;padding:18px}
 }
 @media (max-width:640px){
-  .headline{font-size:2.2rem}.lede{font-size:1.05rem}
+  .headline{font-size:var(--fs-hero)}.lede{font-size:var(--fs-lede)}
   #hero-cta{flex-direction:column;align-items:stretch}#hero-cta .btn{justify-content:center}
   .w-play{width:72px;height:68px}.w-play::after{margin:-12px 0 0 -7px;border-width:12px 0 12px 20px}
   .w-blank img{width:110px}

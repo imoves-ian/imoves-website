@@ -5,7 +5,7 @@
 .c-pink{--c:var(--pink)} .c-green{--c:var(--green)}
 .eyebrow{font-size:1.05rem;font-weight:700}
 .small-eyebrow{margin:0;font-size:.95rem;font-weight:700;color:var(--purple)}
-.intro{font-size:1.2rem;max-width:none}
+.intro{font-size:var(--fs-intro);max-width:none}
 .underline{display:block;width:320px;max-width:100%;height:10px;background:url(/dance/deco/line-purple.svg) 0 50%/100% 100% no-repeat}
 .deco-fly{position:absolute;left:-6%;top:-8%;width:112%;height:auto;z-index:0;pointer-events:none}
 .clip-note{position:relative;margin:16px 0 0;font-size:.95rem;color:var(--ink)}
@@ -36,10 +36,10 @@
 .hero-swirl{position:absolute;right:-40px;top:-28px;width:110px;height:auto;z-index:0}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
 .hero-copy{flex:1 1 520px;display:flex;flex-direction:column;gap:18px}
-.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.35rem;font-weight:600;color:var(--purple);line-height:1.2}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-kicker);font-weight:600;color:var(--purple);line-height:1.2}
 .kicker .dot{width:16px;height:16px}
-.p-hero h1{margin:0;font-size:clamp(2.3rem,3.9vw,3.5rem);line-height:1.04}
-.lede{margin:0;font-size:1.25rem;line-height:1.45}
+.p-hero h1{margin:0;font-size:var(--fs-hero);line-height:1.04}
+.lede{margin:0;font-size:var(--fs-lede);line-height:1.45}
 #hero-cta{margin-top:6px}
 .afpe{display:flex;align-items:center;gap:12px;margin-top:6px}
 .afpe-logo{height:72px;width:auto;border-radius:12px;background:var(--purple);padding:6px;flex:none}
@@ -58,9 +58,9 @@
   .hero{gap:24px}
   .hero-copy{gap:14px;display:contents}
   .hero{display:flex;flex-direction:column;align-items:stretch}
-  .kicker{font-size:1rem}
-  .p-hero h1{font-size:1.95rem}
-  .lede{font-size:1rem}
+  .kicker{font-size:var(--fs-kicker)}
+  .p-hero h1{font-size:var(--fs-hero)}
+  .lede{font-size:var(--fs-lede)}
   #hero-cta{flex-direction:column;align-items:stretch}
   #hero-cta .btn{justify-content:center}
   .hero-visual{order:1;padding:0;flex:none}
@@ -84,7 +84,7 @@
 
 /* 3. what makes imoves PE different */
 .p-diff{margin-top:56px;padding:56px 0 64px}
-.p-diff h2,.p-skills h2,.p-path h2,.p-lesson h2,.p-lead h2{font-size:clamp(1.9rem,3.3vw,2.9rem);line-height:1.06;margin:0 0 8px}
+.p-diff h2,.p-skills h2,.p-path h2,.p-lesson h2,.p-lead h2{font-size:var(--fs-h2);line-height:1.06;margin:0 0 8px}
 .p-diff .intro{margin:0 0 32px}
 .diff{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .diff-media{flex:1 1 560px;position:relative;padding:16px 0}
@@ -275,7 +275,7 @@
 .cpd{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .cpd-text{flex:1 1 440px;display:flex;flex-direction:column;gap:14px}
 .cpd-text > *{margin:0}
-.cpd-text h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08}
+.cpd-text h2{font-size:var(--fs-h2);line-height:1.08}
 .cpd-text .big{font-size:1.25rem;line-height:1.45}
 .cpd-links{border-top:2px solid var(--purple50);border-bottom:2px solid var(--purple50);margin-top:6px}
 .cpd-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:56px;text-decoration:none;color:var(--ink)}
@@ -294,7 +294,7 @@
   .p-cpd{padding:36px 0 44px}
   .cpd{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
   .cpd-text{display:contents}
-  .cpd-text .eyebrow{order:1}.cpd-text h2{order:2;font-size:1.6rem}
+  .cpd-text .eyebrow{order:1}.cpd-text h2{order:2;font-size:var(--fs-h2)}
   .cpd-media{order:3;margin:4px 0;flex:none}.cpd-media .deco-fly{display:none}.cpd-media .w-card{transform:none}
   .cpd-text .big{order:4;font-size:1rem}.cpd-text > p:not(.eyebrow):not(.big){order:5;font-size:.95rem}
   .cpd-links{order:6}.cpd-text .vq{order:7}
@@ -334,7 +334,7 @@
 /* 9. afPE and teachers */
 .p-afpe{padding-top:64px;padding-bottom:64px}
 .afpe-head{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:32px}
-.afpe-head h2{margin:0;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.08}
+.afpe-head h2{margin:0;font-size:var(--fs-h2);line-height:1.08}
 .p-afpe .small-eyebrow{font-size:1.1rem;margin-bottom:20px}
 .aq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .aq .vq,.tq .vq{margin:0}
@@ -345,7 +345,7 @@
 @media (max-width:860px){.aq{grid-template-columns:1fr}}
 @media (max-width:640px){
   .p-afpe{padding-top:56px;padding-bottom:44px}
-  .afpe-head{gap:14px;margin-bottom:18px}.afpe-head h2{font-size:1.5rem}
+  .afpe-head{gap:14px;margin-bottom:18px}.afpe-head h2{font-size:var(--fs-h2)}
   .afpe-logo.big{height:64px}
   .aq,.tq{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 4px}
   .aq::-webkit-scrollbar,.tq::-webkit-scrollbar{display:none}

@@ -5,7 +5,7 @@
 .c-pink{--c:var(--pink)} .c-green{--c:var(--green)}
 .small-eyebrow{margin:0;font-size:1.05rem;font-weight:700;color:var(--purple)}
 .eyebrow{font-size:1rem}
-.intro{font-size:1.15rem;max-width:none}
+.intro{font-size:var(--fs-intro);max-width:none}
 .ph-box{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:16/9;width:100%;
   background:var(--pink25);border-radius:14px;padding:16px;font-size:.9rem}
 .ph-box p{margin:0}
@@ -29,11 +29,11 @@
 .hero-copy{grid-area:copy;align-self:end;display:flex;flex-direction:column;gap:20px}
 .afpe{grid-area:afpe;align-self:start;display:flex;align-items:center;gap:14px;margin-top:30px}
 .hero-visual{grid-area:vis;display:flex;flex-direction:column;gap:30px;padding:10px 0}
-.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.5rem;font-weight:600;line-height:1.2}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-kicker);font-weight:600;line-height:1.2}
 .kicker .dot{width:16px;height:16px}
 .kicker{flex-wrap:wrap;row-gap:2px} .kicker-sub{flex-basis:100%;font-size:1.05rem;font-weight:600;color:var(--ink)}   /* P0.25: search phrase in the main heading */
 .headline{margin:0;font-size:clamp(2rem,3vw,2.6rem);line-height:1.1;color:var(--purple);font-weight:700}
-.lede{margin:0;font-size:1.3rem;line-height:1.45}
+.lede{margin:0;font-size:var(--fs-lede);line-height:1.45}
 .nowrap{white-space:nowrap}
 #hero-cta{margin-top:12px}
 .afpe-logo{height:72px;width:auto;border-radius:12px;background:var(--purple);padding:6px;flex:none}
@@ -60,7 +60,7 @@
 }
 @media (max-width:640px){
   .headline{font-size:1.85rem}
-  .lede{font-size:1.05rem}
+  .lede{font-size:var(--fs-lede)}
   #hero-cta{flex-direction:column;align-items:stretch;gap:6px}
   #hero-cta .btn{justify-content:center}
   #hero-cta .btn-secondary{border:0;background:none;text-decoration:underline;min-height:44px}
@@ -305,7 +305,7 @@
 @media (max-width:860px){.voices{grid-template-columns:1fr}.vq-video{grid-row:auto}}
 @media (max-width:640px){
   .d-voices{padding-top:36px;padding-bottom:44px}
-  .d-voices h2{margin-bottom:16px;font-size:1.75rem}
+  .d-voices h2{margin-bottom:16px;font-size:var(--fs-h2)}
   .voices{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 4px;scroll-padding-left:var(--gutter)}
   .voices::-webkit-scrollbar{display:none}
   .vq-video,.vq{flex:none;width:300px;scroll-snap-align:start}

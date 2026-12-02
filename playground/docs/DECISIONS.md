@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026, Ian (P0.61):** one set of text sizes on every rebuilt page, held once in `shared.css` (`--fs-hero`, `--fs-h2`, `--fs-kicker`, `--fs-lede`, `--fs-intro`). Pages don't set their own sizes for these; a new page uses the tokens. Dance keeps its smaller hero line (P0.26).
 - **2 Dec 2026, Ian (P0.60, About us):** Imogen is the founder. Her title is "Founder" (no placeholder) on About us; the homepage's "co-founder" alt text becomes "founder". Ian's own title stays a placeholder, as "co-founder" no longer fits.
 - **2 Dec 2026, Ian (P0.60, About us):** no Sheffield Hallam evidence on About us; the rule stays Homepage, Active School, Active Learning, Working across schools and the Research page.
 - **2 Dec 2026, Ian (P0.60):** T Jackson's quote uses the homepage wording everywhere ("Fantastic planning resources, adaptable to any setting. Flexible curriculum paths.", T Jackson, Head Teacher, Captain Shaws Primary School); Working across schools changes to match.

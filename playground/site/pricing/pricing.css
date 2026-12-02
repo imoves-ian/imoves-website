@@ -12,12 +12,12 @@
 .pr-hero .wrap{max-width:1264px}
 .pr-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
 .pr-hero-copy{display:flex;flex-direction:column;gap:10px}
-.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.35rem;font-weight:600;line-height:1.2}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-kicker);font-weight:600;line-height:1.2}
 .kicker .dot{width:14px;height:14px}
-.headline{margin:0;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.02;color:var(--purple);font-weight:700}
+.headline{margin:0;font-size:var(--fs-hero);line-height:1.02;color:var(--purple);font-weight:700}
 .underline{display:block;width:280px;height:22px;margin:2px 0 4px;background:var(--purple50);
   -webkit-mask:url(line-purple.svg) 0 50%/100% 100% no-repeat;mask:url(line-purple.svg) 0 50%/100% 100% no-repeat}
-.lede{margin:0;font-size:1.2rem}
+.lede{margin:0;font-size:var(--fs-lede)}
 .type-tiles{border:0;margin:0;padding:0;min-width:0}
 .type-tiles legend{font-size:1.15rem;font-weight:700;color:var(--purple);padding:0;margin-bottom:10px}
 .type-tiles .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -33,7 +33,7 @@
 /* 2. prices */
 .pr-prices{display:flex;flex-direction:column;gap:20px;padding-top:16px;padding-bottom:56px;max-width:1264px}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
-.sec-head h2{margin:0;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05}
+.sec-head h2{margin:0;font-size:var(--fs-h2);line-height:1.05}
 .sec-head p{margin:0}
 .as-card{display:grid;grid-template-columns:1.5fr 1fr;background:var(--pink25);border-radius:28px;box-shadow:0 0 0 3px var(--pink)}
 .as-copy{padding:26px 32px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -146,7 +146,7 @@
   .pr-hero{margin-top:-16px;padding:28px 0 32px}
   .pr-hero-grid{grid-template-columns:1fr;gap:18px}
   .underline{width:200px;height:16px}
-  .lede{font-size:1.05rem}
+  .lede{font-size:var(--fs-lede)}
   .type-tiles .opts{gap:6px}
   .type-tiles label > span{min-height:58px;border-width:2px;border-radius:14px;align-items:center;text-align:center;padding:2px 4px}
   .type-tiles strong{font-size:1.1rem} .type-tiles small{font-size:.78rem}

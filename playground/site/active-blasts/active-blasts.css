@@ -15,15 +15,15 @@
 .deco-swirl{position:absolute;right:1%;top:40px;width:110px;z-index:1}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
-.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.5rem;font-weight:600;line-height:1.2}
+.kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-kicker);font-weight:600;line-height:1.2}
 .kicker .dot{background:var(--red)}
 .kicker{flex-wrap:wrap;row-gap:2px} .kicker-sub{flex-basis:100%;font-size:1.05rem;font-weight:600;color:var(--ink)}   /* P0.20: search phrase in the main heading */
-.headline{margin:0;font-size:clamp(2.6rem,5.2vw,3.8rem);line-height:1.02;color:var(--purple);font-weight:700}
+.headline{margin:0;font-size:var(--fs-hero);line-height:1.02;color:var(--purple);font-weight:700}
 /* "Choose. Press play." on the first line, "Get moving." on the second */
 .headline span{display:block;white-space:nowrap}
 @media (max-width:640px){.headline{font-size:min(2.6rem,10vw)}}
 .underline{width:300px;height:38px;margin-top:-6px}
-.lede{margin:0;font-size:1.25rem}
+.lede{margin:0;font-size:var(--fs-lede)}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pills li{background:#fff;border-radius:999px;padding:4px 14px;font-size:1.05rem;font-weight:700;color:var(--purple)}
 .hero-visual{flex:1 1 600px;position:relative;height:560px}
@@ -87,7 +87,7 @@
 /* 3. moments and subscription */
 .ab-moments .wrap,.ab-compare .wrap{display:flex;flex-direction:column;gap:20px}
 .ab-moments h2,.ab-moments .eyebrow,.ab-compare h2{margin:0}
-.intro{margin:0;font-size:1.15rem}
+.intro{margin:0;font-size:var(--fs-intro)}
 .moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:8px}
 .moment h3{margin:20px 0 4px;font-size:1.5rem}
 .moment p{margin:0}

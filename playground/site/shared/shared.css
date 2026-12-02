@@ -24,6 +24,12 @@
   --wrap:1180px; --gutter:24px;
 }
 @media (max-width:640px){:root{--gutter:16px}}
+/* Type sizes shared by every rebuilt page (P0.61, Ian 2 Dec 2026): change a size here and every page follows.
+   hero = the big display line in each hero; h2 = section headings; kicker = the small heading above the hero
+   line (the page's h1); lede = the hero's opening paragraph; intro = a section's opening paragraph.
+   Dance keeps its own smaller hero line (Ian, P0.26). */
+:root{--fs-hero:clamp(2.1rem,3.8vw,3rem);--fs-h2:clamp(1.75rem,3vw,2.5rem);--fs-kicker:1.35rem;--fs-lede:1.25rem;--fs-intro:1.15rem}
+@media (max-width:640px){:root{--fs-hero:2.1rem;--fs-h2:1.75rem;--fs-kicker:1.1rem;--fs-lede:1.05rem;--fs-intro:1rem}}
 /* colour helper: .c-<colour> sets --c, used by shared components (member-benefit savings bars) and pages */
 .c-red{--c:var(--red)} .c-purple{--c:var(--purple)} .c-blue{--c:var(--blue)} .c-orange{--c:var(--orange)} .c-pink{--c:var(--pink)} .c-green{--c:var(--green)}
 
@@ -31,7 +37,7 @@
 body{overflow-x:clip;margin:0;font-family:var(--font);font-weight:400;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,h4{color:var(--purple);font-weight:700;line-height:1.15;margin:0 0 .5em}
-h1{font-size:clamp(2.2rem,5vw,3.4rem)} h2{font-size:clamp(1.8rem,3.6vw,2.6rem)} h3{font-size:1.4rem}
+h1{font-size:clamp(2.2rem,5vw,3.4rem)} h2{font-size:var(--fs-h2)} h3{font-size:1.4rem}
 p{margin:0 0 1em}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
 .eyebrow{font-weight:600;text-transform:none;letter-spacing:0;margin:0 0 .4em;color:var(--purple)}
@@ -345,8 +351,8 @@ a:hover{text-decoration-thickness:2px}
 .final-band{padding:40px 0 72px}
 .final-band .fb-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .final-band .fb-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
-.final-band .fb-copy h2{margin:0;font-size:clamp(1.8rem,3.2vw,2.75rem);line-height:1.1}
-.final-band .fb-line{margin:0;font-size:1.25rem}
+.final-band .fb-copy h2{margin:0;font-size:var(--fs-h2);line-height:1.1}
+.final-band .fb-line{margin:0;font-size:var(--fs-lede)}
 .final-band .fb-note{margin:4px 0 0;font-size:1.05rem}
 .final-band .fb-visual{flex:1 1 400px;position:relative;margin:20px 0}
 .final-band .fb-visual .fb-deco{position:absolute;left:-8%;top:-16%;width:116%;z-index:0}

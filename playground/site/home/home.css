@@ -1,6 +1,6 @@
 /* Homepage (Playground, v6 design): only what is unique to this page. Shared parts are in /shared/shared.css. */
 .hm-line{display:block;width:300px;max-width:70%;height:10px;margin:4px 0 0}
-.intro{font-size:1.25rem;margin:0}
+.intro{font-size:var(--fs-intro);margin:0}
 .dot{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;background:var(--dot,var(--purple))}
 .hm-circle{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:92px;height:86px;font-weight:700;font-size:1.6rem;line-height:1}
 .hm-circle > img{position:absolute;inset:0;width:100%;height:100%}
@@ -14,9 +14,9 @@
 .hm-hero{overflow-x:clip}
 .hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:64px;row-gap:18px;
   grid-template-areas:". v" "h v" "u v" "l v" "c v" "a v" ". v";grid-template-rows:1fr auto auto auto auto auto 1fr}
-.hm-h1{grid-area:h;margin:0;font-size:clamp(2.6rem,5vw,4.25rem);line-height:1.02;color:#fff}
+.hm-h1{grid-area:h;margin:0;font-size:var(--fs-hero);line-height:1.02;color:#fff}
 .hm-hero-line{grid-area:u;width:340px;height:11px;margin:-4px 0 0}
-.hm-lede{grid-area:l;margin:0;font-size:1.375rem;line-height:1.45;font-weight:500}
+.hm-lede{grid-area:l;margin:0;font-size:var(--fs-lede);line-height:1.45;font-weight:500}
 .hm-hero-cta{grid-area:c;gap:16px;margin-top:4px}
 .hm-hero-cta .btn{min-height:56px;font-size:1.2rem;font-weight:700}
 .hm-afpe{grid-area:a;display:flex;align-items:center;gap:16px;margin-top:12px}
@@ -35,7 +35,7 @@
 .hm-slot{position:absolute;right:var(--gutter);top:-18px;margin:0;font-size:.8rem;font-weight:700}
 .hm-camp-grid{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .hm-camp-copy{flex:1 1 460px;display:flex;flex-direction:column;gap:14px}
-.hm-camp-copy h2{margin:0;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.08}
+.hm-camp-copy h2{margin:0;font-size:var(--fs-h2);line-height:1.08}
 .hm-camp-copy p{margin:0;font-size:1.19rem}
 .hm-camp-top{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 .hm-advent-logo{width:200px;height:auto}
@@ -68,7 +68,7 @@
 
 /* 3. what we offer */
 .hm-offer{padding-top:24px;padding-bottom:24px}
-.hm-offer h2{margin:0;font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.04}
+.hm-offer h2{margin:0;font-size:var(--fs-h2);line-height:1.04}
 .hm-offer .intro{margin-top:14px}
 .hm-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;align-items:start;margin-top:30px}
 .hm-card{display:flex;flex-direction:column;gap:8px}
@@ -118,7 +118,7 @@
 .hm-moments{padding:40px 0 64px}
 .hm-m-head{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end}
 .hm-m-title{flex:1 1 520px}
-.hm-m-title h2{margin:0;font-size:clamp(2rem,4vw,3.25rem);line-height:1.02}
+.hm-m-title h2{margin:0;font-size:var(--fs-h2);line-height:1.02}
 .hm-stat{flex:1 1 440px;display:flex;gap:16px;align-items:center;background:#fff;border-radius:22px;padding:16px 20px}
 .hm-stat p{margin:0;font-size:1.06rem;line-height:1.4}
 .hm-stat strong{color:var(--purple)}
@@ -158,7 +158,7 @@
 .hm-teach-video{position:absolute;z-index:2;right:0;bottom:20px;width:58%;transform:rotate(2deg);border-radius:16px;box-shadow:0 0 0 6px #fff,0 14px 30px rgba(35,31,32,.18)}
 .hm-teach-swirl{position:absolute;z-index:3;left:6px;bottom:-6px;width:110px;height:auto}
 .hm-teach-copy{flex:1 1 540px;display:flex;flex-direction:column;gap:18px}
-.hm-teach-copy h2{margin:0;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.06}
+.hm-teach-copy h2{margin:0;font-size:var(--fs-h2);line-height:1.06}
 .hm-when2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .hm-when2 > div{border-top:5px solid var(--c);padding-top:10px}
 .hm-when2 h3{margin:0;font-size:1.31rem}
@@ -173,7 +173,7 @@
 
 /* 7. why primary schools trust imoves */
 .hm-trust{padding:64px 0 72px}
-.hm-trust h2{margin:0 0 32px;font-size:clamp(1.9rem,3.4vw,2.9rem)}
+.hm-trust h2{margin:0 0 32px;font-size:var(--fs-h2)}
 .hm-trust-grid{display:grid;grid-template-columns:2.4fr 1fr;gap:24px}
 .hm-research{display:flex;gap:28px;align-items:center;background:#fff;border-radius:26px;padding:30px 34px}
 .hm-research p{margin:0 0 8px;font-size:1.125rem;line-height:1.45}
@@ -256,9 +256,9 @@
 /* phone */
 @media (max-width:640px){
   .hm-hero{padding:22px 0 52px}
-  .hm-h1{font-size:2.6rem}
+  .hm-h1{font-size:var(--fs-hero)}
   .hm-hero-line{width:230px;height:8px}
-  .hm-lede{font-size:1.125rem}
+  .hm-lede{font-size:var(--fs-lede)}
   .hm-hero-cta{flex-direction:column;align-items:stretch;gap:12px}
   .hm-afpe .afpe-logo{height:58px}
   .hm-afpe p{font-size:1rem}

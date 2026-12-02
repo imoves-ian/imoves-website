@@ -2,7 +2,7 @@
    Shared parts are in /shared/shared.css; this is the page layout only. */
 .c-red{--c:var(--red)} .c-purple{--c:var(--purple)} .c-blue{--c:var(--blue)} .c-orange{--c:var(--orange)} .c-pink{--c:var(--pink)}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--c)}
-.intro{font-size:1.15rem;max-width:none}
+.intro{font-size:var(--fs-intro);max-width:none}
 .note{margin:0;font-size:.82rem}
 .chart{width:100%;height:auto;display:block;font-family:var(--font)}
 .chart text{font-family:var(--font)}
@@ -17,10 +17,10 @@
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag-dark,.tag-light{border-radius:999px;padding:2px 12px;font-size:.95rem;font-weight:700}
 .tag-dark{background:var(--purple);color:#fff}.tag-light{background:#fff;color:var(--purple)}
-.r-hero h1{font-size:clamp(2.1rem,3.6vw,3.25rem);line-height:1.05}
+.r-hero h1{font-size:var(--fs-hero);line-height:1.05}
 .underline{display:block;width:300px;height:32px;margin-top:-8px!important;background:var(--orange);
   -webkit-mask:url(swipe-1.svg) 0 0/100% 100% no-repeat;mask:url(swipe-1.svg) 0 0/100% 100% no-repeat}
-.lede{font-size:1.25rem;line-height:1.5}
+.lede{font-size:var(--fs-lede);line-height:1.5}
 .byline{font-size:.95rem}
 .hero-stat{flex:0 1 360px;aspect-ratio:1/.94;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   background:url(/shared/brush/circle-purple.svg) center/contain no-repeat;color:#fff;padding:0 60px}
@@ -29,8 +29,8 @@
 @media (max-width:640px){
   .r-hero{margin-top:-16px;padding:36px 0 56px}
   .hero{gap:20px}
-  .r-hero h1{font-size:1.85rem}
-  .lede{font-size:1.05rem}
+  .r-hero h1{font-size:var(--fs-hero)}
+  .lede{font-size:var(--fs-lede)}
   .hero-stat{flex:none;width:250px;margin:0 auto;padding:0 40px}
   .hero-stat strong{font-size:3.6rem}.hero-stat span{font-size:1rem}
 }
