@@ -1,0 +1,43 @@
+# Page register
+
+Every page of the new site and where it stands. Update this in the same commit as any change to a page's status. **Approved** means Ian has approved that page in the Playground at the commit shown; after that, `tools/visual-check.sh` must show the page unchanged unless Ian asks for a change.
+
+Status: **Design** (canvas only) → **Built** (in the Playground, in review) → **Approved** (Ian, with commit) → **Staging** → **Live**.
+
+## Rebuilt pages
+
+| Page | Address | Design | Script | Status | Open placeholders (2 Dec) |
+|---|---|---|---|---|---|
+| Active Blasts (pilot) | /active-blasts/ | v3 | make-active-blasts.py | Built: Ian to confirm approval | 1 |
+| Active Learning | /active-learning/ | v2 | make-active-learning.py | Built | 18 |
+| Dance | /dance/ | V4 | make-dance.py | Built | 11 |
+| Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 28 |
+| Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
+| Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |
+
+Run `python3 playground/check.py` for the current placeholder list.
+
+## Designed, not built yet (build order from the 30 Nov handover)
+
+| Page | Address | Design | Notes |
+|---|---|---|---|
+| Active School | /active-school/ | V2 canvas | build next; make heroes and final bands shared components first |
+| Pricing | /pricing/ | v3 canvas | prices from `tools/versiond-compare.py`; must match Quickbase |
+| Homepage | / | v6 canvas | the Playground front-page list moves elsewhere when this is built |
+| Davies Sports partnership | /partnership-davies-sports/ | v1 canvas | uses `member-benefits.json` |
+
+## Need a design refresh before building
+
+Teacher Training, About Us and Contact, Working Across Schools (canvases from 15 Nov predate later decisions).
+
+## Not designed yet
+
+Trial sign-up, thank-you, funding and SEND pages; Knowledge Hub (Dance prototype exists).
+
+## Older pages
+
+Every other page of the current site (blogs, guides, Knowledge Hub articles, landing and thank-you pages: 135 page files in all, less those rebuilt above) is published in the Playground as it is today, with the new header (P0.48). Decide page by page later whether each is kept as is, restyled or retired (forwarded).
+
+## Experiments (not part of the new site)
+
+/active-advent/, /active-advent-snowmen/ and /homepage/ are November suggestions for the live Active Advent and homepage, kept for reference. They have their own (old) header. Remove them before staging.
