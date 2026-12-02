@@ -265,9 +265,9 @@
 .cpd-text h2,.cpd-text p,.cpd-text ul{margin:0}
 .cpd-text .small-eyebrow{font-size:.95rem}
 .cpd-text .ticks{font-size:1.1rem;display:flex;flex-direction:column;gap:4px}
-.cpd-links{display:flex;flex-direction:column;border-top:2px solid #B997C5;margin-top:6px}
+.cpd-links{display:flex;flex-direction:column;border-top:2px solid var(--purple50);margin-top:6px}
 .cpd-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:56px;text-decoration:none;color:var(--ink)}
-.cpd-links a:first-child{border-bottom:2px solid #B997C5}
+.cpd-links a:first-child{border-bottom:2px solid var(--purple50)}
 .cpd-links a:hover .cl-t{text-decoration:underline}
 .cl-tag{display:block;font-size:.8rem;font-weight:700;color:var(--purple)}
 .cl-t{font-size:1.1rem;font-weight:700}
@@ -321,7 +321,7 @@
 .d-faq{padding-top:64px;padding-bottom:104px}
 .d-faq h2{margin:0 0 18px}
 .d-faq .faq{max-width:none;border-top:3px solid var(--orange)}
-.d-faq .faq-item{border-bottom:2px solid #FBC697}
+.d-faq .faq-item{border-bottom:2px solid var(--orange50)}
 .d-faq .faq-q{min-height:60px;padding:14px 0;font-size:1.3rem}
 .d-faq .faq-q::after{content:"";width:20px;height:20px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 7 L9 12 L14 7' stroke='%23702F8A' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .d-faq .faq-q[aria-expanded="true"]::after{content:"";transform:rotate(180deg)}

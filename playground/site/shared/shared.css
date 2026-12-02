@@ -15,6 +15,9 @@
   --orange:#F68D2E; --peach:#FDE3CB;
   --blue:#0085CA;   --blue25:#BFE1F2;
   --green:#05A445;
+  /* 50% tints and a darker orange for text: used for rules and small text; not in the brand rules'
+     colour table, listed in docs/DECISIONS.md for Ian to confirm */
+  --purple50:#B997C5; --orange50:#FBC697; --red50:#EF9A94; --orange-text:#C55F00;
   --ink:#231F20;    --pale:#F3EEF5; --white:#fff;
   --font:"Baloo Primary",system-ui,sans-serif;
   --wrap:1180px; --gutter:24px;
@@ -264,7 +267,7 @@ a:hover{text-decoration-thickness:2px}
 .cmp-card a{align-self:end;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 /* variant "tagged" (Active Blasts): thick borders and a tag above each name */
 .cmp--tagged .cmp-card{border-width:4px;grid-row:span 5}
-.cmp--tagged .cmp-card:first-child{border-color:#EF9A94}
+.cmp--tagged .cmp-card:first-child{border-color:var(--red50)}
 .cmp--tagged .cmp-card.featured{border-color:var(--purple)}
 .ctag{justify-self:start;background:var(--red25);color:var(--ink);font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 10px}
 .featured .ctag{background:var(--purple);color:#fff}

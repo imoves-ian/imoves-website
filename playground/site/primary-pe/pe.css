@@ -113,7 +113,7 @@
 .weave-main{flex:1 1 720px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .chips{margin-left:8px}
 .chips p{margin:0 0 6px;font-size:1.05rem;font-weight:700}
-.chips.phys p{color:#C55F00}.chips.soc p{color:var(--purple)}
+.chips.phys p{color:var(--orange-text)}.chips.soc p{color:var(--purple)}
 .chips ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}   /* P0.30: tighter, so each group fits one line on desktop */
 .chips li{white-space:nowrap;border-radius:999px;padding:2px 9px;font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:5px}
 .chips.phys li{background:var(--peach)}.chips.soc li{background:var(--lilac)}
@@ -163,7 +163,7 @@
 .stop.c-green{background-image:url(/shared/brush/circle-green.svg)}
 .stops h3{margin:0;font-size:1.45rem}
 .stops p{margin:0;max-width:320px}
-.tier{display:flex;flex-direction:column;gap:14px;border-top:3px solid #FBC697;padding-top:28px;margin-top:32px}
+.tier{display:flex;flex-direction:column;gap:14px;border-top:3px solid var(--orange50);padding-top:28px;margin-top:32px}
 .tier > *{margin:0}
 .tier h3{display:flex;align-items:center;gap:12px;font-size:1.6rem}
 .tag{font-size:.95rem;border-radius:999px;padding:2px 14px;background:var(--c);color:#fff}
@@ -220,7 +220,7 @@
 .flow li:nth-child(3) .fl-img{transform:rotate(-1deg);object-position:top}
 .flow li > span{display:flex;flex-direction:column;gap:2px}
 .flow strong{font-size:1.5rem;line-height:1.1}
-.flow strong.c-orange{color:#C55F00}.flow strong.c-purple{color:var(--purple)}.flow strong.c-red{color:var(--red)}
+.flow strong.c-orange{color:var(--orange-text)}.flow strong.c-purple{color:var(--purple)}.flow strong.c-red{color:var(--red)}
 .lessons{background:var(--pale);border-radius:24px;padding:28px 32px;margin-top:40px}
 .l-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;margin-bottom:24px}
 .l-tabs{display:flex;gap:6px;background:#fff;border-radius:999px;padding:5px}
@@ -277,7 +277,7 @@
 .cpd-text > *{margin:0}
 .cpd-text h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08}
 .cpd-text .big{font-size:1.25rem;line-height:1.45}
-.cpd-links{border-top:2px solid #B997C5;border-bottom:2px solid #B997C5;margin-top:6px}
+.cpd-links{border-top:2px solid var(--purple50);border-bottom:2px solid var(--purple50);margin-top:6px}
 .cpd-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:56px;text-decoration:none;color:var(--ink)}
 .cpd-links a:hover .cl-t{text-decoration:underline}
 .cl-tag{display:block;font-size:.8rem;font-weight:700;color:var(--purple)}
@@ -310,12 +310,12 @@
 .lead h3{font-size:1.6rem}
 .lead p{font-size:1.05rem}
 .x-ph{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;border-radius:10px;background:#fff;padding:8px;font-size:.8rem}
-.lead-ph{aspect-ratio:16/10;border:2px dashed #B997C5;padding:14px}
+.lead-ph{aspect-ratio:16/10;border:2px dashed var(--purple50);padding:14px}
 .lead-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 0 0 5px #fff;transform:rotate(-1deg)}
 .snap-img{width:62%;border-radius:6px;box-shadow:0 12px 26px rgba(35,31,32,.2);transform:rotate(-2deg);background:#fff}
 .p-lead .zoom{margin-top:24px}
 .snap-big{width:620px}
-.extras{border-top:3px solid #FBC697;padding-top:24px;margin-top:28px}
+.extras{border-top:3px solid var(--orange50);padding-top:24px;margin-top:28px}
 .extras-h{margin:0 0 12px;font-size:1.25rem;font-weight:700;color:var(--purple)}
 .extras ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .extras li{display:flex;flex-direction:column;gap:8px}
@@ -368,7 +368,7 @@
 .st-ph{font-size:.8rem}
 .p-start #faq-h{font-size:2.1rem;margin:0 0 18px}
 .p-start .faq{max-width:none;border-top:3px solid var(--orange)}
-.p-start .faq-item{border-bottom:2px solid #FBC697}
+.p-start .faq-item{border-bottom:2px solid var(--orange50)}
 .p-start .faq-q{min-height:60px;padding:14px 0;font-size:1.3rem}
 .p-start .faq-q::after{content:"";width:20px;height:20px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 7 L9 12 L14 7' stroke='%23702F8A' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .p-start .faq-q[aria-expanded="true"]::after{content:"";transform:rotate(180deg)}

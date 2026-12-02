@@ -132,7 +132,7 @@
 .ab-faq{padding-top:48px;padding-bottom:64px}
 .ab-faq .faq{max-width:none}
 .ab-faq .faq{border-top:3px solid var(--red)}
-.ab-faq .faq-item{border-bottom-color:#EF9A94}
+.ab-faq .faq-item{border-bottom-color:var(--red50)}
 
 /* 8. final */
 .ab-final{padding:40px 0 64px}
