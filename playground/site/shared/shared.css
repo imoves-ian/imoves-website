@@ -340,3 +340,28 @@ a:hover{text-decoration-thickness:2px}
   .legal-body section > h2,.legal-body h3{break-after:avoid}
   .legal-table tr{break-inside:avoid}
 }
+
+/* 11. Final call-to-action band and phone trial bar (P0.55) ----------------------------- */
+.final-band{padding:40px 0 72px}
+.final-band .fb-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.final-band .fb-copy{flex:1 1 440px;display:flex;flex-direction:column;gap:16px}
+.final-band .fb-copy h2{margin:0;font-size:clamp(1.8rem,3.2vw,2.75rem);line-height:1.1}
+.final-band .fb-line{margin:0;font-size:1.25rem}
+.final-band .fb-visual{flex:1 1 400px;position:relative;margin:20px 0}
+.final-band .fb-visual .fb-deco{position:absolute;left:-8%;top:-16%;width:116%;z-index:0}
+.final-band .fb-visual .fb-img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;transform:rotate(1.5deg)}
+@media (max-width:640px){
+  .final-band{padding:24px 0 48px}
+  .final-band .fb-grid{gap:20px}
+  .final-band .fb-copy{gap:12px}
+  .final-band .btn-row{flex-direction:column;align-items:stretch}
+  .final-band .fb-visual{display:none}
+}
+.trial-bar{display:none}
+@media (max-width:640px){
+  .trial-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 18px rgba(35,31,32,.15);font-weight:600;color:var(--purple);font-size:.9rem}
+  .trial-bar strong{display:block;font-size:1rem}
+  .trial-bar[hidden]{display:none}
+  .trial-bar .btn{min-height:44px;font-size:1rem;padding:.3em 1.2em}
+}

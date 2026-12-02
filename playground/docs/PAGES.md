@@ -14,6 +14,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 28 |
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
 | Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 3 |
+| Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 9 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
 | Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 6 |
@@ -24,7 +25,6 @@ Run `python3 playground/check.py` for the current placeholder list.
 
 | Page | Address | Design | Notes |
 |---|---|---|---|
-| Active School | /active-school/ | V2 canvas | build next; make heroes and final bands shared components first |
 | Homepage | / | v6 canvas | the Playground front-page list moves elsewhere when this is built |
 | Davies Sports partnership | /partnership-davies-sports/ | v1 canvas | uses `member-benefits.json` |
 

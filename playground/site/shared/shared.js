@@ -35,3 +35,20 @@
     if (!isNaN(end) && Date.now() > end.getTime()) el.hidden = true;
   });
 })();
+
+// Phone trial bar (shared.py trial_bar): shows once #hero-cta has scrolled away; hides while a video
+// plays and from the final band (#final-cta) or the footer down.
+(function () {
+  var bar = document.getElementById('trial-bar');
+  var hero = document.getElementById('hero-cta'), fin = document.getElementById('final-cta');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  var heroGone = false, seen = new Map();
+  function update() {
+    var endSeen = Array.from(seen.values()).some(Boolean);
+    bar.hidden = !heroGone || endSeen || !!document.querySelector('.cf-lightbox');
+  }
+  new IntersectionObserver(function (es) { heroGone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; update(); }).observe(hero);
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); update(); });
+  [fin, document.querySelector('.site-footer')].forEach(function (el) { if (el) io.observe(el); });
+  new MutationObserver(update).observe(document.body, { childList: true });
+})();

@@ -188,6 +188,24 @@ def testimonials(video_card, quotes):
                 for i, (text, name, role) in enumerate(quotes))
     return f'<div class="testimonials">{v}<div class="t-quotes">{q}</div></div>'
 
+# --- 11. final call-to-action band and phone trial bar (P0.55, first used on Active School) -------------
+def final_band(heading, line, buttons, visual='', label=None):
+    """The purple band at the foot of a product page that runs straight into the footer: heading, one
+    line, the buttons (the first carries id="final-cta", which the phone trial bar watches) and an
+    optional picture on the right (pass the HTML). Styles: .final-band in shared.css. Active School uses
+    it; the older pages still build their own and move to this one when they are next changed."""
+    vis = f'<div class="fb-visual">{visual}</div>' if visual else ''
+    return band('purple', f'<div class="fb-grid"><div class="fb-copy"><h2>{esc(heading)}</h2><p class="fb-line">{ph(line)}</p>'
+                f'<div class="btn-row" id="final-cta">{"".join(buttons)}</div></div>{vis}</div>',
+                cls='final-band into-footer', label=label or heading)
+
+def trial_bar(name, href):
+    """Phone only: a slim trial bar at the foot of the screen once the element with id="hero-cta" has
+    scrolled away; hidden while a video plays and from the final band (id="final-cta") down. Behaviour
+    in shared.js, styles in shared.css (.trial-bar)."""
+    return (f'<div class="trial-bar" id="trial-bar" hidden><span><strong>{esc(name)}</strong> Free for 28 days</span>'
+            f'<a class="btn btn-primary" href="{esc(href)}">Start free trial</a></div>')
+
 # --- 9. member benefits (Davies Sports) ---------------------------------------------------------
 MB = json.load(open(os.path.join(HERE, 'member-benefits.json'), encoding='utf-8'))
 

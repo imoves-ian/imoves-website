@@ -4,6 +4,9 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **2 Dec 2026 (P0.55, Active School):** "Online CPD and guidance included" is shown without its "[to verify]" placeholder, because Ian confirmed on 2 Dec (P0.53, Pricing) that online CPD is included in all five subscriptions.
+- **2 Dec 2026 (P0.55):** the final call-to-action band and the phone trial bar are shared components (`final_band()` and `trial_bar()` in `shared.py`, styles in `shared.css`, behaviour in `shared.js`). Active School uses them; the other pages keep their own until they are next changed, so no approved page moves.
+- **2 Dec 2026 (P0.55, Active School):** the cost FAQ uses the shared wording (`cost_faq()`: "Prices depend on your school type…", with the member-benefit sentence), as every product page does, in place of the canvas wording "It depends on the size of your school."
 - **2 Dec 2026, Ian (P0.53, Pricing):** online CPD is included in all five subscriptions; lesson plans and objectives are not in Active Blasts; progression and assessment are not in Active Learning; Dance keeps its progression tick.
 - **2 Dec 2026, Ian (P0.53, Pricing):** annual subscriptions only on the pricing page; renewal wording follows the Terms. The pricing page links to the Terms and Conditions. The payment pages (including how to ask for an invoice) are Ian's, separately; checkout routes for each school type come later.
 - **2 Dec 2026 (P0.53):** Playground prices live in `content/facts.json` (`pricing`), not `tools/versiond-compare.py`, which still feeds the live site and is not edited on this branch. Before staging, facts.json, the live script and Quickbase must hold the same prices.
@@ -23,3 +26,4 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 1. **The Playground's front page.** It lists what is in the Playground. When the new homepage is built it takes `/`; the list could move to `/playground-index/`.
 2. **Pricing before staging (P0.53):** the Buy now route for each school type, checkout showing the v3 prices (Active Learning £347 / £377 / £497 are new), the same prices in Quickbase, and how a school asks for an invoice. The renewal line ("We'll send your renewal invoice about a month before, and you can cancel any time before the renewal date") is taken from the Terms: confirm it suits card payers too.
+3. **Active School (P0.55): no hero video yet.** The hero shows its still and the "[Hero video: an Active School day — to select]" placeholder and plays nothing, the same rule as stand-in pictures on Active Learning. A PSHE and wellbeing page doesn't exist yet, so "Explore PSHE and wellbeing" (and "Explore Beyond lessons" in the Play and clubs moment) are not links until it does.
