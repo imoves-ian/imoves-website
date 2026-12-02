@@ -1,6 +1,6 @@
 name: Deploy playground
 
-# Publishes the password-protected single-page playground (playground/site plus the password gate in
+# Publishes the password-protected Playground, where the new website is built, (playground/site plus the password gate in
 # playground/functions) to its own Cloudflare Pages project, `imoves-playground`, at
 # https://imoves-playground.pages.dev. Completely separate from the live site and the development
 # view: different branch, different Pages project, different address. Nothing here touches
@@ -33,8 +33,11 @@ jobs:
         with:
           ref: playground
 
-      - name: Rebuild the packages block from the live price data
-        run: python3 playground/build.py
+      - name: Fetch main (the page scripts copy titles and descriptions from the live pages on main)
+        run: git fetch --depth=1 origin main:main
+
+      - name: Check every page (alt text, headings, ids, one header, no hand edits); stops the deploy on a problem
+        run: python3 playground/check.py
 
       - uses: actions/setup-node@v4
         with:

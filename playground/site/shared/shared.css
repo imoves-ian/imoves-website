@@ -3,10 +3,10 @@
    Brush shapes are the supplied brand files in shared/brush, recoloured only by their fill. */
 
 /* 1. Brand foundations ------------------------------------------------------------------ */
-@font-face{font-family:"Baloo Primary";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-Regular.ttf) format("truetype")}
-@font-face{font-family:"Baloo Primary";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-Medium.ttf) format("truetype")}
-@font-face{font-family:"Baloo Primary";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-SemiBold.ttf) format("truetype")}
-@font-face{font-family:"Baloo Primary";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-Bold.ttf) format("truetype")}
+@font-face{font-family:"Baloo Primary";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-Regular.woff) format("woff"),url(fonts/BalooPrimary-Regular.ttf) format("truetype")}
+@font-face{font-family:"Baloo Primary";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-Medium.woff) format("woff"),url(fonts/BalooPrimary-Medium.ttf) format("truetype")}
+@font-face{font-family:"Baloo Primary";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-SemiBold.woff) format("woff"),url(fonts/BalooPrimary-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"Baloo Primary";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/BalooPrimary-Bold.woff) format("woff"),url(fonts/BalooPrimary-Bold.ttf) format("truetype")}
 
 :root{
   --purple:#702F8A; --lilac:#DBCBE2;

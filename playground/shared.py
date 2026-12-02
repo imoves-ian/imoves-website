@@ -293,7 +293,7 @@ def page(title, description, body, canonical=None, extra_head='', logo=LOGO, foo
             f'<meta name="robots" content="{ROBOTS}">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}">{can}'
             '<link rel="icon" href="/favicon.png">'
-            f'<link rel="preload" href="{SHARED}fonts/BalooPrimary-Regular.ttf" as="font" type="font/ttf" crossorigin>'
+            f'<link rel="preload" href="{SHARED}fonts/BalooPrimary-Regular.woff" as="font" type="font/woff" crossorigin>'
             f'<link rel="stylesheet" href="{bust(SHARED + "shared.css")}"><link rel="stylesheet" href="{bust("/video/cf-player.css")}">'
             f'{extra_head}</head><body>'
             '<a class="sr-only" href="#main">Skip to content</a>'
