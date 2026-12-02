@@ -18,6 +18,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHARED = '/shared/'           # where site/shared is served
 esc = html.escape
 
+# Search engines: the Playground is never indexed. At the staging step this becomes 'index, follow'
+# for real pages (one change here), once the SEO Manager has signed the pages off.
+ROBOTS = 'noindex, nofollow'
+
 # --- links ------------------------------------------------------------------------------------
 LOGIN = 'https://platform.imoves.com/login'
 TRIAL = 'https://platform.imoves.com/sign-up'
@@ -31,7 +35,24 @@ OFFER = [('Active Blasts', '/active-blasts/'), ('Active Learning', '/active-lear
          ('PE', '/primary-pe/'), ('Active School', '/active-school/')]
 NAV = [('What we offer', OFFER), ('Teacher training', '/cpd-for-primary-school-teachers/'),
        ('Working across schools', '/mats/'), ('Pricing', PRICING), ('About us', '/about-us/')]
-LOGO = ('header-logo-white.png', 'imoves home')   # the monthly white header logo (November 2026)
+def _monthly_logo():
+    """The month's white header logo, read from partials/header.html (the one place it is set; see
+    "Monthly header logo" in CLAUDE.md) and copied into site/shared/img/logo/. Returns (file, alt, width)
+    for a 42px-high logo."""
+    import shutil
+    part = open(os.path.join(HERE, '..', 'partials', 'header.html'), encoding='utf-8').read()
+    m = re.search(r'<img[^>]*src="\{\{ROOT\}\}([^"]*logo[^"]*)"[^>]*>', part)
+    tag = m.group(0)
+    w = int(re.search(r'width="(\d+)"', tag).group(1)); h = int(re.search(r'height="(\d+)"', tag).group(1))
+    src = os.path.join(HERE, '..', m.group(1)); name = os.path.basename(src)
+    dest_dir = os.path.join(HERE, 'site', 'shared', 'img', 'logo'); os.makedirs(dest_dir, exist_ok=True)
+    dest = os.path.join(dest_dir, name)
+    if not os.path.exists(dest) or open(dest, 'rb').read() != open(src, 'rb').read():
+        shutil.copyfile(src, dest)
+    alt = re.search(r'alt="([^"]*)"', tag).group(1)
+    return ('logo/' + name, alt, round(w * 42 / h))
+
+LOGO = _monthly_logo()   # the monthly white header logo, from partials/header.html
 
 # --- product facts (content/facts.json): change a fact once, rebuild every page ----------------
 F = json.load(open(os.path.join(HERE, 'content', 'facts.json'), encoding='utf-8'))
@@ -239,9 +260,9 @@ def header(logo=LOGO):
             items.append(f'<li><a href="{target}">{esc(label)}</a></li>')
             mob.append(f'<li><a href="{target}">{esc(label)}</a></li>')
     hub = ''.join(f'<li class="hub"><a href="{h}">{esc(t)}</a></li>' for t, h in TOPBAR)
-    src, alt = logo
+    src, alt, w = logo
     return (top + '<header class="site-header"><div class="bar">'
-            f'<a class="logo" href="/"><img src="{SHARED}img/{esc(src)}" alt="{esc(alt)}" width="150" height="42"></a>'
+            f'<a class="logo" href="/"><img src="{SHARED}img/{esc(src)}" alt="{esc(alt)}" width="{w}" height="42"></a>'
             f'<nav aria-label="Main"><ul class="menu">{"".join(items)}</ul></nav>'
             f'<div class="actions"><a class="login" href="{LOGIN}">Log in</a>'
             f'<a class="btn btn-white" href="{TRIAL}">Start free trial</a>'
@@ -269,7 +290,7 @@ def page(title, description, body, canonical=None, extra_head='', logo=LOGO, foo
     can = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''
     return ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<meta name="robots" content="noindex, nofollow">'
+            f'<meta name="robots" content="{ROBOTS}">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}">{can}'
             '<link rel="icon" href="/favicon.png">'
             f'<link rel="preload" href="{SHARED}fonts/BalooPrimary-Regular.ttf" as="font" type="font/ttf" crossorigin>'

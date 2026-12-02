@@ -76,7 +76,7 @@ PILLARS = [('book', 'Active curriculum learning', 'Movement activities to reinfo
 pillars = ''.join(f'<li class="c-{c}"><svg class="pi" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{ICON[i]}</svg>'
                   f'<strong>{esc(t)}</strong><span>{esc(d)}</span></li>' for i, t, d, c in PILLARS)
 welcome = (f'<a class="w-card" href="{WELCOME}" target="_blank" rel="noopener" aria-label="Play the Active Learning welcome film (opens in a new tab)">'
-           f'<span class="w-blank"><img src="/shared/img/header-logo-white.png" alt="" aria-hidden="true"><span>{ph("[Welcome film on Wistia only: add to Cloudflare Stream, with a thumbnail]")}</span></span>'
+           f'<span class="w-blank"><img src="/shared/img/{S.LOGO[0]}" alt="" aria-hidden="true"><span>{ph("[Welcome film on Wistia only: add to Cloudflare Stream, with a thumbnail]")}</span></span>'
            f'<span class="w-play" aria-hidden="true"></span></a>')
 hero = S.band('lilac', f'''
 <div class="hero">
