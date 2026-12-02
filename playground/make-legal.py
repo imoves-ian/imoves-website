@@ -3,481 +3,500 @@
 
     python3 playground/make-legal.py
 
-Drafts for Ian's review (2 Dec 2026), from the published September 2026 versions on `main`, updated
-for the move from Quickbase to Cloudflare and Supabase and for current UK law. The review, the list
-of facts still to confirm, the change register and the internal actions are in the Claude Project
-doc "Legal pages review - Privacy Policy and Terms (2 Dec 2026)".
+New documents (Ian's revised brief, 2 Dec 2026), written for imoves operating on Cloudflare and
+Supabase. The September 2026 versions were used as reference for the business model and commercial
+terms, not as a template. The Terms include the UK GDPR Article 28 processor terms as Schedule 1, so
+there is no separate customer-facing Data Processing Addendum.
 
-Every statement that has not been confirmed is a [placeholder], so neither page can go to staging
-until each one is resolved. Wording marked "Proposed change for approval" changes the September 2026
-position and needs Ian's yes before the marker is removed.
+The pages are clean drafts. Decisions and confirmations still needed before launch are in the Claude
+Project doc "Legal pages - launch decisions and actions (2 Dec 2026)", not in the page text. The
+"Draft for approval" notice counts as an open item in check.py, so neither page can reach staging
+until it is removed (set DRAFT = '' once Ian approves).
 
-Same addresses as today. Titles are kept from the live pages; the live meta descriptions still name
-the old company (imovesdance uk ltd), so new ones are drafted for the SEO Manager. Both pages stay
-noindex, as they are on the live site.
+Same addresses as today; both pages stay noindex, as on the live site. The live meta descriptions
+name the old company (imovesdance uk ltd), so new ones are drafted for the SEO Manager.
 """
 import os
 import shared as S
 from legal_markup import md
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REVISED = 'Revised [December 2026: set the date on approval]'
-DRAFT = ('<p><strong>Draft for review (2 December 2026).</strong> Highlighted items are facts still to '
-         'confirm or changes still to approve. This notice and every highlight must go before the page can '
-         'move to staging. <mark class="ph">[Remove this notice before staging]</mark></p>')
-PRIVACY_EMAIL = 'ian@imoves.com'
+UPDATED = 'Last updated December 2026'
+DRAFT = '<p><strong>Draft for approval.</strong> Not yet in force.</p>'
+EMAIL = '{ian@imoves.com>>mailto:ian@imoves.com}'
+INFO = '{info@imoves.com>>mailto:info@imoves.com}'
+ACCOUNTS = '{annette@imoves.com>>mailto:annette@imoves.com}'
+
+def lead(text):
+    return md(text).replace('<p>', '<p class="legal-intro">', 1)
 
 # =====================================================================================================
 # PRIVACY POLICY
 # =====================================================================================================
-P_INTRO = md('''
-This policy explains how imoves active education ltd ("imoves", "we", "us") uses personal information when you visit our website, contact us, buy or manage a subscription, attend our training or use the imoves platform. It is written for teachers, school leaders, school business managers and data protection officers.
-''').replace('<p>', '<p class="legal-intro">', 1)
+P_INTRO = lead('''
+This policy explains how imoves active education ltd ("imoves", "we", "us") collects and uses personal information when you visit our website, contact us, buy or manage a subscription, attend our training or use the imoves platform.
+''')
 
-P_SUMMARY = '<div class="legal-summary"><h2>The short version</h2>' + md('''
-- The imoves platform is for teachers and school staff. Pupils do not have accounts, and schools do not need to give us pupils' names or any other pupil information.
-- When a school or trust sets up staff accounts, the school or trust decides how that information is used and we act on its behalf. For our own sales, billing and marketing, we make those decisions ourselves.
-- We use a small number of trusted suppliers to run our website and platform, including Cloudflare and Supabase.
+P_SUMMARY = '<div class="legal-summary"><h2>In brief</h2>' + md(f'''
+- The imoves platform is a teaching resource for teachers and school staff. Pupils do not have accounts, and schools do not need to give us any pupil information.
+- When a school or trust sets up staff accounts, the school or trust is responsible for that information and we process it on its behalf. For our own sales, billing and marketing, we are responsible.
+- Our website and platform run on Cloudflare and Supabase, two established infrastructure providers.
 - We do not sell personal information.
-- You can contact us about your information at any time: {ian@imoves.com>>mailto:ian@imoves.com}.
+- Questions about your information: {EMAIL}.
 ''') + '</div>'
 
 PRIVACY = [
-('who-we-are', 'Who we are', md('''
-imoves active education ltd trades as imoves. We are registered in England and Wales under company number 07234665. Our registered office is 109 Rustlings Road, Sheffield, S11 7AB.
+('who-we-are', 'Who we are', md(f'''
+imoves active education ltd trades as imoves. We provide digital teaching resources, training and support for primary schools, academy trusts and teachers.
 
-We are registered with the Information Commissioner's Office (ICO), registration number [ICO registration number to confirm].
+We are registered in England and Wales under company number 07234665. Our registered office is 109 Rustlings Road, Sheffield, S11 7AB.
 
-Our privacy contact is Ian Pickles. Email {ian@imoves.com>>mailto:ian@imoves.com} or write to the address above.
+For anything about your personal information, contact Ian Pickles at {EMAIL} or write to us at our registered office.
 ''')),
 
-('our-roles', 'Our two roles', md('''
-Data protection law gives different responsibilities to a **controller**, which decides why and how personal information is used, and a **processor**, which uses it on a controller's behalf. Depending on the activity, imoves can be either.
+('our-role', 'Our role', md('''
+Data protection law distinguishes between a **controller**, which decides why and how personal information is used, and a **processor**, which uses it on a controller's behalf. imoves is one or the other depending on the activity.
 
-| What we are doing | Our role |
-| Running our website, answering enquiries and arranging demos | Controller |
-| Free trials that a teacher starts for themselves [confirm how trials are set up on the new platform] | Controller |
-| Quotes, orders, invoices, renewals, contracts and recovering unpaid fees | Controller |
-| Individual teacher subscriptions that a teacher buys for themselves | Controller |
-| Our customer records, service messages and marketing | Controller |
+| Activity | Our role |
+| Our website, enquiries, demos and free trials | Controller |
+| Quotes, orders, invoices, renewals and contracts | Controller |
+| Individual teacher subscriptions | Controller |
+| Customer records, service messages and marketing | Controller |
 | Training and CPD bookings | Controller |
-| Keeping our systems secure, preventing misuse and dealing with legal claims | Controller |
-| Staff accounts that a school or trust provides or manages under its subscription, and the usage reports we give that school or trust | Processor for the school or trust |
-| Improving our resources from platform usage [confirm whether we do this, and whether the information is aggregated or de-identified first] | Controller |
+| Security of our systems and preventing misuse | Controller |
+| Staff accounts provided or managed by a school or trust under its subscription, including the usage information we report to it | Processor, for the school or trust |
 
-The same person can fall under both roles. For example, a teacher's account on a school subscription is held for the school, while the same teacher's name on an invoice is part of our own business records.
+The same person can fall under both. For example, a teacher's account on a school subscription is held for the school, while the same teacher's name on an invoice is part of our own records.
 
-When we act as a processor, we use the information only on the school's or trust's documented instructions, as set out in our {Terms and Conditions>>/terms-and-conditions/} and the imoves UK GDPR Data Processing Addendum [where schools can read the Data Processing Addendum: to confirm]. The school or trust decides the lawful basis for that processing and tells its staff about it. If you have a question about how your school uses your account, please ask your school first.
+Where we are a processor, we act only on the school's or trust's instructions, under the data processing terms in Schedule 1 of our {Terms and Conditions>>/terms-and-conditions/#schedule-1}. The school or trust is responsible for telling its staff how it uses their information, so please ask your school if you have a question about your school account.
 ''')),
 
 ('information', 'Information we collect', md('''
-### If you visit our website
-- your IP address, browser and device type, and the pages you visit;
-- technical and security logs kept by our hosting provider (see section 9);
-- with your consent, information collected by analytics and advertising cookies (see section 11).
+### Website visitors
+- IP address, browser and device information, and the pages you visit;
+- technical and security logs created when our website is delivered to you;
+- with your consent, information collected by analytics and advertising cookies (see section 12).
 
-### If you contact us, book a demo or buy from us
-- your name, school, trust or organisation, and job title or role;
-- your work email address, telephone number and other business contact details;
-- what you ask us and our replies, including notes of calls and meetings;
-- order, invoice, purchase order, payment and renewal records.
+### Enquiries and customers
+- name, school, trust or organisation, and job title;
+- work email address, telephone number and other contact details;
+- your enquiries and our replies, including notes of calls and meetings;
+- orders, invoices, purchase orders, payments and renewals.
 
-We do not see or keep full card numbers. Card payments are handled by our payment provider [payment provider to confirm].
+Card payments are handled by our payment provider. We do not receive or store full card details.
 
-### If you use the imoves platform
-- your name, school or trust, role and work email address;
-- your user ID, account status and permissions (for example, whether you are a school administrator);
-- your password, which is stored only in a protected (hashed) form that we cannot read [confirm for the new platform];
+### Platform users
+- name, school or trust, role and work email address;
+- user ID, account status and permissions, such as school administrator rights;
+- sign-in details, which are protected so that we cannot read your password;
 - when you sign in, and which lessons and resources you view and use;
 - technical information such as IP address, browser and device, and security logs.
 
-### If you attend our training or CPD
-- your name, school, role, booking and attendance details, and any feedback you give us.
+### Training and CPD
+- name, school, role, booking and attendance details, and any feedback you give us.
 
-### If you receive our emails
-- your contact details and marketing preferences, and records of the emails we send you [confirm whether our email system records opens and clicks].
+### Marketing
+- contact details, marketing preferences and a record of the emails we send you.
 ''')),
 
-('children', "Children's information", md('''
-The standard imoves platform is designed for teachers to use with their classes. Pupils do not have accounts or sign in, and schools do not need to give us pupils' names or any other identifiable pupil information. We do not ask for pupils' health, medical, attainment or behaviour records. Schools should not add pupil information to the platform.
+('children', "Information about children", md('''
+The imoves platform is designed for teachers to use with their classes. It is not a pupil management system or a learning platform for children. Pupils do not have accounts and do not sign in. Schools do not need to give us pupils' names, attainment, health information or any other pupil records, and should not add pupil information to the platform.
 
-We may occasionally receive information about a child in other ways, for example:
-
-- when a teacher or parent mentions a child in an email or a support request;
-- when a school shares photos, videos, work or comments with us for a case study, testimonial or social media post;
-- when we deliver separately agreed activities, such as workshops, events or research projects.
-
-We use that information only for the purpose it was shared for, share it no more widely than necessary and keep it no longer than we need it. We publish a child's image, name or work only where the school has confirmed it has the necessary permission [confirm how this is checked and recorded]. If a separately agreed activity needs pupil information, we agree specific data protection arrangements with the school before it starts.
+We may occasionally receive information about a child in other ways, for example when a teacher or parent mentions a child in an email, when a school shares photos, videos or work with us for a case study or testimonial, or when we deliver an activity separately agreed with a school. We use that information only for the purpose it was shared for, and we publish a child's image, name or work only where the school has confirmed it has the necessary permission. Where an agreed activity needs pupil information, we agree the data protection arrangements with the school before it starts.
 ''')),
 
-('sources', 'Where we get information from', md('''
-We get personal information:
-
-- from you, when you contact us, sign up, buy, renew, book training or use the platform;
-- from your school, trust or employer, when it sets up or manages your account or places an order;
-- from publicly available education-sector sources, such as school websites, where this is lawful and appropriate;
-- automatically, when you use our website and platform.
-''')),
-
-('lawful-bases', 'Why we use information and our lawful bases', md('''
-Where we are the controller, we rely on the following lawful bases.
+('use', 'How we use information and our lawful bases', md('''
+Where we are the controller, we use personal information for these purposes.
 
 | Purpose | Lawful basis |
-| Answering enquiries, arranging demos and preparing quotes | Legitimate interests (responding to schools and teachers), or steps you ask us to take before a contract |
+| Answering enquiries, arranging demos and free trials, and preparing quotes | Legitimate interests in responding to schools and teachers, or steps you ask us to take before a contract |
 | Providing an individual teacher subscription | Contract |
-| Setting up and supporting a school's or trust's subscription, and dealing with its named contacts | Legitimate interests (delivering the contract we have with the school or trust) |
+| Setting up and supporting a school's or trust's subscription and dealing with its contacts | Legitimate interests in delivering our contract with the school or trust |
 | Invoicing, accounts and tax records | Contract and legal obligation |
-| Service messages, such as renewal reminders, account and security notices | Contract, or legitimate interests |
-| Marketing emails to school and other work email addresses | Legitimate interests, following the email marketing rules (see section 7) |
-| Marketing emails to personal email addresses | Consent, or the "soft opt-in" for existing customers [confirm which we use] |
+| Service messages, such as renewal reminders and account notices | Contract or legitimate interests |
+| Marketing emails to work email addresses | Legitimate interests (see section 6) |
+| Marketing emails to personal email addresses | Consent, or our existing relationship with you as a customer |
 | Analytics and advertising cookies | Consent |
 | Keeping our website and platform secure and preventing misuse | Legitimate interests |
 | Improving our resources and services | Legitimate interests |
-| Recovering unpaid fees and dealing with legal claims | Legitimate interests, and legal obligation where it applies |
+| Recovering unpaid fees and dealing with legal claims | Legitimate interests and legal obligation |
 
-Where we rely on legitimate interests, we have balanced our interests against yours. You can object at any time (see section 14).
+Where we rely on legitimate interests, we have weighed our interests against yours, and you can object (see section 13). Where we rely on consent, you can withdraw it at any time.
 ''')),
 
-('marketing', 'Marketing emails', md('''
-We send news, offers and free resources to school and other work email addresses where the law allows, and to personal email addresses only with consent or where you are an existing customer and did not opt out [confirm]. Every marketing email includes an unsubscribe link.
+('marketing', 'Marketing communications', md(f'''
+We send news, offers and free teaching resources by email. We send them to school and work email addresses where the law allows, and to personal email addresses only with your consent or where you are a customer and have not opted out.
 
-You can stop marketing emails at any time by using that link or by emailing {info@imoves.com>>mailto:info@imoves.com}. We keep a short record that you have unsubscribed, so that we do not email you again by mistake. We will still send service messages needed to run your account or subscription, such as renewal reminders.
+Every marketing email includes an unsubscribe link, and you can also unsubscribe by emailing {INFO}. We keep a short record of your request so that we do not contact you again by mistake. We will still send messages you need about your account or subscription.
 ''')),
 
 ('sharing', 'Who we share information with', md('''
-We share personal information only where we need to:
+We share personal information only where necessary:
 
-- **Service providers** who run systems for us, such as hosting, our database, email, customer records and payments (see section 9). They act on our instructions under written data protection terms.
+- **Service providers** that run systems for us (see section 8). They act on our instructions under written data protection terms.
 - **Your school or trust.** If your account is part of a school or trust subscription, its account administrators can see your account details and how you use the platform.
 - **Professional advisers**, such as accountants, lawyers and insurers.
-- **Regulators, courts and public authorities**, where the law requires it.
-- **A buyer or successor**, if all or part of our business is sold or reorganised, under confidentiality terms.
-
-[Confirm whether any information is shared with partners, for example Davies Sports for member benefits. If not, delete this line.]
+- **Regulators, courts and public authorities**, where the law requires.
+- **A buyer or successor** of all or part of our business, under confidentiality terms.
 
 We do not sell personal information.
 ''')),
 
-('suppliers', 'Our main suppliers', md('''
-These are the main suppliers that process personal information for us. [Confirm each row before publication.]
-
-| Supplier | What they do for us | Where the data is |
-| Cloudflare, Inc. | Delivers and protects our website, hosts our videos (Cloudflare Stream) [and hosts the new platform: confirm which Cloudflare services the platform uses] | Cloudflare's worldwide network, including the UK, Europe and the United States |
-| Supabase | Database for the new imoves platform [confirm the other Supabase services used: sign-in, file storage, backups] | Main database and backups: [Supabase region to confirm]. Service logs: Europe. Support: worldwide, on request |
-| Quickbase, Inc. | Database for our current platform, until the move to the new platform is complete | United States |
-| [Customer records, booking and email marketing provider to confirm, for example HighLevel (LeadConnector)] | Customer and enquiry records, demo bookings, marketing emails | [to confirm] |
-| [Payment provider to confirm] | Card payments for subscriptions | [to confirm] |
-| [Email and office software to confirm] | Our email and documents | [to confirm] |
-| [Accounting software to confirm] | Invoices and accounts | [to confirm] |
-| Analytics and advertising providers (see section 11) | Website statistics and advertising, only with your consent | [to confirm once the cookie decision is made] |
-
+('providers', 'Our infrastructure and service providers', md('''
 ### Cloudflare
-Cloudflare provides the network that delivers imoves.com. When you visit, your browser connects to Cloudflare, which sends you our pages, protects the site from attacks and misuse, and keeps short-lived technical logs such as IP addresses and the pages requested. Our website videos are stored and played through Cloudflare Stream. [Confirm the Cloudflare services used by the new platform, for example hosting the application and protecting platform.imoves.com.]
-
-Cloudflare acts as our processor under its Data Processing Addendum. Because Cloudflare runs a worldwide network, information can be handled in data centres outside the UK, including in the United States (see section 10).
+Cloudflare, Inc. provides the network, hosting and security services that deliver our website and platform. When you visit, your browser connects to Cloudflare, which delivers our pages and videos, protects our services from attacks and misuse, and keeps short-lived technical logs such as IP addresses and the pages requested. Cloudflare operates data centres around the world.
 
 ### Supabase
-Supabase provides the database behind the new imoves platform, where teacher accounts and platform usage are stored. [Confirm which Supabase services we use: database, sign-in (authentication), file storage, backups.]
+Supabase provides the database and related services that run the imoves platform, including where teacher accounts and platform usage are stored. The main platform database is hosted in the region we select. Supabase's support and some of its service operations take place in other countries, including Singapore and the United States, where the safeguards in section 9 apply.
 
-Our main database and its backups are hosted in [Supabase region to confirm, for example London], on Amazon Web Services. Some processing happens elsewhere: Supabase handles its service logs and usage information outside our region (it says in European data centres), and its support team, which works worldwide, can see our data only when we ask for help or to deal with a security incident. Supabase is based in Singapore and the United States, so transfers to it are covered by the safeguards in section 10.
+### Other providers
+We also use providers for:
 
-### Quickbase and our move to the new platform
-We are moving the imoves platform from Quickbase to our new system built on Cloudflare and Supabase. Until the move is complete, the current platform and its data stay on Quickbase, Inc., which hosts it in the United States. Quickbase acts under its Data Protection Addendum and takes part in the UK Extension to the EU-US Data Privacy Framework.
+- customer records, enquiry forms and demo bookings;
+- sending emails, including marketing emails;
+- card payments;
+- email, documents and accounting;
+- website analytics and advertising, only with your consent (see section 12).
 
-For a short period, both platforms may hold the same account information. When the move is finished and checked, we will ask Quickbase to delete imoves data, and we will update this section. [Expected date for Quickbase to stop processing imoves data, and how deletion will be confirmed: to confirm.]
+Each acts under written terms that require it to protect personal information and use it only to provide its service to us.
 
-### Our sub-processors for schools
-Where we act as a processor for a school or trust, the suppliers that can access school staff account information are our sub-processors. We keep a current list [where the list will be published: to confirm] and tell school customers about changes as our Data Processing Addendum requires.
+### Sub-processors for schools and trusts
+Where we process staff account information for a school or trust, these providers act as our sub-processors:
+
+| Sub-processor | Service |
+| Cloudflare, Inc. | Hosting, content delivery and security for the imoves platform |
+| Supabase | Database and related services for the imoves platform |
+
+We will update this list, and tell school and trust customers in advance, before adding or replacing a sub-processor, as set out in Schedule 1 of our Terms and Conditions.
 ''')),
 
 ('transfers', 'International transfers', md('''
-Some of our suppliers handle personal information outside the UK. When they do, we make sure one of the safeguards allowed by UK data protection law is in place, such as:
+Some of our providers process personal information outside the UK, including in the European Union, the United States and Singapore. When they do, we rely on a safeguard recognised by UK data protection law, such as:
 
-- UK "adequacy" regulations, including the UK Extension to the EU-US Data Privacy Framework for certified US companies;
+- UK adequacy regulations, including the UK Extension to the EU-US Data Privacy Framework for certified US companies; or
 - the EU Standard Contractual Clauses with the UK Addendum, or the UK International Data Transfer Agreement.
 
-Cloudflare relies on the Data Privacy Framework and, where that does not apply, the Standard Contractual Clauses with the UK Addendum. Supabase relies on the Standard Contractual Clauses with the UK Addendum. Quickbase relies on the Data Privacy Framework. You can ask us for more detail about these safeguards.
-''')),
-
-('cookies', 'Cookies and similar technologies', md('''
-Cookies are small files that a website stores on your device. Similar technologies include pixels, tags and local storage. The law allows us to use some of them without asking, because the website cannot work without them. For all others, we ask for your consent first, and you can change your mind at any time.
-
-[Decision for Ian: which analytics and advertising tools the new website will use. This section must list exactly those, and the site must ask for consent before any of them runs.]
-
-| Technology | Provided by | What it does | Consent needed? |
-| Platform sign-in cookie [name to confirm] | imoves | Keeps you signed in to the platform | No: strictly necessary |
-| Security cookie, such as __cf_bm [confirm whether used] | Cloudflare | Tells people apart from automated traffic | No: strictly necessary |
-| Cookie choice record [once a consent tool is in place] | imoves | Remembers your cookie choices | No: strictly necessary |
-| Google Analytics [keep or remove: to decide] | Google | Shows which pages are used, so we can improve the site | Yes |
-| Hotjar [keep or remove: to decide] | Hotjar | Records how people move around pages | Yes |
-| Google Ads, Meta Pixel and X Pixel [keep or remove: to decide] | Google, Meta, X | Measures and targets our advertising | Yes |
-| Nudgify [keep or remove: to decide] | Nudgify | Shows notifications about recent activity on the site | Yes |
-
-Videos on our website play through Cloudflare Stream [confirm whether the player stores anything on your device]. Links to our demo booking page and the imoves platform take you to services with their own cookie information.
-
-You can change your choices through [Cookie settings link: once the consent tool is in place], and you can also delete or block cookies in your browser settings. Blocking strictly necessary cookies may stop parts of the website or platform working.
-''')),
-
-('security', 'How we keep information secure', md('''
-We use technical and organisational measures that are appropriate to the information we hold and the risks to it. We review them as our systems change. They include:
-
-- encrypted connections (HTTPS) to our website and platform;
-- access to our administrative systems and customer data limited to authorised imoves staff, who use stronger sign-in protection, including multi-factor authentication [confirm this is in place on every administrative system];
-- password-protected teacher accounts, with passwords stored only in protected (hashed) form [confirm for the new platform];
-- separate permissions for school administrators, who can manage other staff accounts [confirm whether school administrators are offered or required to use multi-factor authentication];
-- suppliers chosen for their security standards, bound by written data protection terms.
-
-To protect our systems, we do not publish more detail than this. Schools can ask us for further information about our security arrangements.
-
-You can help by using a strong password that you do not use anywhere else, keeping your sign-in details to yourself, and telling us straight away if you think someone else has used your account. School administrators should remove staff who leave.
-
-If a personal data breach happens, we will deal with it promptly and tell the ICO, affected schools and affected people where the law requires.
+Cloudflare relies on the Data Privacy Framework and, where that does not apply, the Standard Contractual Clauses with the UK Addendum. Supabase relies on the Standard Contractual Clauses with the UK Addendum. You can ask us for more information about these safeguards, and schools can ask us where their data is stored.
 ''')),
 
 ('retention', 'How long we keep information', md('''
-We keep personal information only for as long as we need it for the purpose we collected it for, including meeting legal, accounting and regulatory requirements. [Retention periods to confirm. Each row needs a period that imoves can actually deliver.]
+We keep personal information only for as long as we need it. How long depends on the type of information and why we hold it.
 
 | Information | How long we keep it |
-| Enquiries from people who do not become customers | [period to confirm] |
-| Customer, contract, invoice and payment records | [period to confirm: company and tax law normally require financial records to be kept for at least six years] |
-| Teacher accounts in an active subscription | For as long as the subscription is active |
-| Teacher accounts after a subscription ends or is cancelled | [period to confirm before deletion or anonymisation] |
-| Support emails and correspondence | [period to confirm] |
-| Technical, security and usage logs | [period to confirm, including our suppliers' log settings] |
-| Database backups | Overwritten on a rolling cycle, so deleted information can stay in a backup until it is overwritten [backup cycle to confirm] |
-| Marketing records | Until you unsubscribe. We then keep a short record so that we do not email you again |
-| Data on our current platform (Quickbase) | Until the move to the new platform is complete and checked, then deleted [date to confirm] |
+| Enquiries from people who do not become customers | While the conversation is active and for a reasonable period afterwards, then deleted |
+| Customer, contract, invoice and payment records | For the customer relationship and afterwards for as long as tax and company law require |
+| Staff accounts on a school or trust subscription | For the subscription, then deleted as set out in Schedule 1 of our Terms and Conditions |
+| Individual teacher accounts | For the subscription and a limited period afterwards, so you can renew without losing your account, then deleted |
+| Support correspondence | For as long as we need it to resolve your request and refer back to it |
+| Technical and security logs | For short periods set by our systems, unless needed to investigate a security problem |
+| Database backups | Overwritten on a rolling cycle, so deleted information may remain in backups for a limited time |
+| Marketing records | Until you unsubscribe, after which we keep a short suppression record |
 
-Where we act as a processor, we delete or return school data at the end of the service, as our Data Processing Addendum sets out.
+We may keep information for longer where the law requires it or where we need it to deal with a legal claim.
 ''')),
 
-('your-rights', 'Your rights', md('''
+('security', 'Security', md('''
+We protect personal information with technical and organisational measures that are appropriate to the information we hold and the risks to it. The platform holds information about teachers and school staff, not pupil records, and our measures reflect that, while treating all personal information with care.
+
+Our approach includes:
+
+- encrypted connections to our website and platform;
+- access to customer information limited to imoves staff who need it, with stronger protection for administrative access;
+- separate permissions for school administrators, who manage their own staff's access;
+- established infrastructure providers with recognised security standards, bound by written data protection terms;
+- reviewing our measures as our services develop.
+
+We do not publish detailed security information, as this could help someone attack our systems. Schools can contact us for more information.
+
+You can help by keeping your password private and not using it elsewhere, and by telling us straight away if you think your account has been misused. School administrators should remove access for staff who leave.
+
+If a personal data breach occurs, we will act promptly and notify the ICO, affected schools and affected people where the law requires.
+''')),
+
+('cookies', 'Cookies and similar technologies', md('''
+Cookies are small files that a website stores on your device. Similar technologies include pixels, tags and local storage. We use them in three ways:
+
+- **Strictly necessary.** These make our website and platform work and keep them secure. The law allows them without consent.
+- **Analytics.** These help us understand how our website is used, so we can improve it. We use them only with your consent.
+- **Advertising.** These help us measure our advertising and show relevant adverts on other websites. We use them only with your consent.
+
+| Technology | Provider | Purpose | Category |
+| Sign-in cookies | imoves | Keep you signed in to the platform | Strictly necessary |
+| Security cookies | Cloudflare | Protect our services from automated attacks | Strictly necessary |
+| Cookie preference record | imoves | Remember your cookie choices | Strictly necessary |
+| Google Analytics | Google | Website statistics | Analytics |
+| Google Ads | Google | Measure our adverts and show adverts to previous visitors | Advertising |
+| Meta Pixel | Meta | Measure our adverts and show adverts to previous visitors | Advertising |
+
+When you first visit our website, we ask whether you accept analytics and advertising cookies. Nothing in those categories runs unless you accept. You can change your choice at any time through the Cookie settings link at the bottom of every page, and you can also block or delete cookies in your browser. Blocking strictly necessary cookies may stop parts of the website or platform working.
+
+Links to other services, such as our demo booking page, take you to websites with their own cookie information.
+''')),
+
+('rights', 'Your rights', md('''
 Where we are the controller, you have the right to:
 
 - ask for a copy of your personal information;
 - ask us to correct information that is wrong or incomplete;
 - ask us to delete your information;
-- ask us to limit how we use your information;
-- object to our use of your information where we rely on legitimate interests, and to marketing at any time;
-- ask for information you gave us in a portable format, in some circumstances;
-- withdraw your consent at any time, where we rely on consent.
+- ask us to restrict how we use it;
+- object to our use of it where we rely on legitimate interests, and to marketing at any time;
+- receive information you gave us in a portable format, in some circumstances;
+- withdraw consent at any time, where we rely on consent.
 
-Some rights apply only in certain circumstances. We normally reply within one month and do not charge a fee. We may need to confirm your identity first.
+Some rights apply only in certain circumstances. We will normally respond within one month and do not charge a fee. We may need to confirm your identity first.
 
-Where we hold your information for your school or trust as its processor, please send your request to your school or trust. If you send it to us, we will pass it on and help them respond.
+If we hold your information for your school or trust, please contact them. If you contact us, we will pass your request to them and help them respond.
 ''')),
 
-('complaints', 'Complaints', md('''
-If you are unhappy with how we have used your personal information, please tell us first, at {ian@imoves.com>>mailto:ian@imoves.com} or by post. We will acknowledge your complaint within 30 days and tell you the outcome [confirm the internal complaints process].
+('contact', 'Contact and complaints', md(f'''
+To ask a question, make a request or complain about how we use your personal information, contact Ian Pickles at {EMAIL} or imoves active education ltd, 109 Rustlings Road, Sheffield, S11 7AB. We will acknowledge a complaint within 30 days and let you know the outcome.
 
-You also have the right to complain to the Information Commissioner's Office, the UK's data protection regulator: {ico.org.uk/make-a-complaint>>https://ico.org.uk/make-a-complaint/}.
-''')),
-
-('links', 'Links to other websites', md('''
-Our website links to other websites, such as social media and our partners. We are not responsible for how they use personal information, so please read their privacy information when you visit them.
+You can also complain to the Information Commissioner's Office, the UK data protection regulator, at {{ico.org.uk/make-a-complaint>>https://ico.org.uk/make-a-complaint/}}.
 ''')),
 
 ('changes', 'Changes to this policy', md('''
-We update this policy when our services, suppliers or the law change. The latest version is always on this page, with the date it was revised. Where we change the suppliers that handle school staff account information, we also tell school customers as our Data Processing Addendum requires.
-''')),
-
-('contact', 'Contact us', md('''
-For any question or request about your personal information, contact Ian Pickles, imoves active education ltd, 109 Rustlings Road, Sheffield, S11 7AB, or email {ian@imoves.com>>mailto:ian@imoves.com}.
+We update this policy when our services, providers or the law change. The current version is always on this page, with the date it was last updated.
 ''')),
 ]
 
 # =====================================================================================================
-# TERMS AND CONDITIONS (commercial baseline: the September 2026 version, unchanged unless marked)
+# TERMS AND CONDITIONS
 # =====================================================================================================
-T_INTRO = md('''
-These terms govern your use of our website (imoves.com), our learning platform (platform.imoves.com) and the resources and services that come with them.
-''').replace('<p>', '<p class="legal-intro">', 1)
+T_INTRO = lead('''
+These terms apply when a school, academy trust, other organisation or individual teacher subscribes to imoves or uses our website, platform and resources. Please read them before you buy.
+''')
 
 TERMS = [
-('introduction', 'Introduction', md('''
-By buying or using an imoves subscription, licence, website or resource, you agree to these terms.
+('about', 'About these terms', md(f'''
+### Who we are
+imoves active education ltd ("imoves", "we", "us") is registered in England and Wales under company number 07234665. Our registered office is 109 Rustlings Road, Sheffield, S11 7AB, and our VAT number is 990 2257 12. General enquiries: {INFO}. Accounts and cancellations: {ACCOUNTS}.
 
-If you buy on behalf of a school, academy trust, organisation or other establishment, you confirm that you have authority to enter into the agreement on its behalf.
+### Our agreement with you
+These terms, together with your order, invoice or order confirmation, form the agreement between you and imoves. If they conflict, the order, invoice or confirmation applies first, then Schedule 1 for data processing, then these terms. A separate written agreement signed by both parties takes priority where it says so.
 
-[Proposed change for approval: add the next paragraph, so individual teachers know that consumer law applies to them.] If you buy an individual teacher subscription for yourself, rather than for a school or organisation, you are a consumer. Some parts of these terms apply differently to you, as explained below, and nothing in them affects your legal rights as a consumer.
+You accept these terms when you place an order, pay an invoice, start a subscription or free trial, or use the platform. If you act for a school, trust or other organisation, you confirm that you are authorised to agree these terms on its behalf.
+
+### Organisational customers and consumers
+Some parts of these terms apply differently depending on who you are:
+
+- An **organisational customer** is a school, academy trust, local authority, other organisation, or an individual buying for their own business, such as a self-employed coach or tutor.
+- A **consumer** is an individual who buys a subscription for themselves, mainly for purposes outside a trade or business. We treat a teacher who buys an individual subscription and pays for it personally as a consumer.
+
+Consumers have legal rights that these terms do not affect. Section 8 applies only to organisational customers and section 9 only to consumers. Parts of sections 7, 13 and 16 also differ, as they say.
+
+### Definitions
+- **Authorised user**: a person you allow to use your subscription, within the limits of your licence.
+- **School administrator**: an authorised user given rights to manage other users' access for an organisational customer.
+- **Resources**: the lessons, videos, music, documents and other materials on the platform.
 ''')),
 
-('licence', 'Licence to use imoves', md('''
-Unless otherwise stated, imoves active education ltd owns, or is licensed to use, the intellectual property rights in the website, platform and materials made available through them. All such rights are reserved.
+('subscriptions', 'Subscriptions and licences', md('''
+We offer these types of subscription:
 
-Each school licence covers one educational establishment or site unless a multi-school or trust licence has been agreed in writing. An individual teacher licence may only be used by the teacher for whom it was purchased.
+- **School subscription**: for one school or site. Staff at that school may be authorised users, within any user limits shown in your order.
+- **Trust or multi-school subscription**: for the schools named in your order or agreed in writing.
+- **Individual teacher subscription**: for one named teacher only.
 
-Subject to the licence purchased, authorised users may view, stream and download materials for teaching purposes and may print resources for use within the licensed school or organisation.
+Your order or invoice shows the products, subscription period and fees. Free trials last for the period shown when you sign up, and we tell you at sign-up what happens when a trial ends.
 
-You must not, except where expressly permitted by us in writing:
-
-- republish imoves materials on another website or public platform;
-- sell, rent, sub-license or commercially exploit imoves materials;
-- reproduce or distribute materials outside the licensed school or organisation;
-- share individual teacher account credentials with another person; or
-- remove copyright, trade mark or other proprietary notices from imoves materials.
-
-You are responsible for obtaining and maintaining the equipment, software, internet connection and other services required to access imoves.
+During your subscription, we grant you a non-exclusive, non-transferable licence for your authorised users to view, stream, download and print the resources for teaching and related purposes within your school, schools or, for an individual subscription, your own teaching.
 ''')),
 
-('teaching', 'Teaching use and responsibility', md('''
-imoves resources are teaching resources. The school, organisation and individual teacher remain responsible for deciding whether an activity is appropriate for the children taking part, taking account of age, ability, additional needs, space, equipment and any relevant medical or safety information.
+('permitted-use', 'Permitted use and intellectual property', md('''
+All intellectual property in the imoves website, platform and resources, including lessons, videos, music, text, graphics and trade marks, belongs to imoves or our licensors. Your subscription gives you a licence to use them, not ownership.
 
-Users should hold any qualifications, training or professional status required by their employer or applicable education standards for the activities they deliver.
+Unless we agree in writing, you must not:
+
+- share resources, downloads or sign-in details with anyone outside the licensed school, schools or, for an individual subscription, anyone else at all;
+- publish resources on a website, social media, a shared drive open to others or any other public platform;
+- sell, rent, sub-license or otherwise use the resources commercially;
+- remove copyright or trade mark notices; or
+- copy, scrape or download resources in bulk, including by automated means.
+
+Feedback and materials you send us remain yours. You allow us to use them for the purpose you sent them, and to improve our resources from any feedback. We gain no ownership of your school's own materials or personal information.
 ''')),
 
-('payment', 'Subscriptions, invoices and payment', md('''
-The subscription period, products purchased and applicable fees will be shown on the invoice, order confirmation or other written agreement between you and imoves.
+('accounts', 'Accounts and access', md('''
+Each authorised user must have their own account and keep their sign-in details confidential. Accounts must not be shared.
 
-For a new school subscription paid by invoice, payment is due within 14 days of the invoice date unless different payment terms have been agreed in writing.
+Organisational customers are responsible for deciding who has access, giving school administrator rights only to staff who need them, keeping their list of users up to date, and removing access promptly when staff leave.
 
-For an annual school subscription that renews automatically, imoves will normally issue the renewal invoice approximately one month before the end of the current subscription period. Payment for the renewed subscription is due within 14 days of the renewal date shown on the invoice.
+Tell us straight away if you think an account has been misused or sign-in details have been disclosed. To protect accounts, we may introduce additional sign-in checks or other security measures.
 
-For subscriptions paid by card through a third-party payment provider, the subscription will renew at the interval selected when purchased (for example monthly or annually) unless cancelled in accordance with the instructions provided at purchase.
-
-If fees are not paid when due, imoves may suspend access to the relevant subscription until payment has been received.
-''')),
-
-('renewal', 'Automatic renewal and cancellation', md('''
-Annual school subscriptions paid by invoice renew automatically at the end of the current subscription period unless the school tells imoves in writing before the renewal date that it does not wish to renew.
-
-imoves will normally send a renewal invoice approximately one month before the renewal date. This is a reminder of the upcoming renewal and does not change the requirement to notify imoves before the renewal date if the school does not wish to continue.
-
-To cancel an annual school renewal, email {annette@imoves.com>>mailto:annette@imoves.com} before the renewal date. If no cancellation is received before the renewal date, the subscription will renew for the next subscription period and the renewal fee will become payable.
-
-If a customer believes a renewal notice or invoice has been sent to an out-of-date contact address, the customer should tell imoves as soon as possible. Schools and organisations are responsible for keeping their main contact and billing details up to date.
-
-For card subscriptions, cancellation will take effect in accordance with the cancellation process and billing cycle shown by the relevant payment provider.
-''')),
-
-('cancellation', 'Initial cancellation period', md('''
-For a new subscription purchased directly from imoves by invoice, imoves offers a 14-day cancellation period from the invoice date unless a different arrangement has been agreed in writing. A customer wishing to use this cancellation period should contact {annette@imoves.com>>mailto:annette@imoves.com} within those 14 days.
-
-This is a contractual cancellation right offered by imoves and does not affect any statutory rights that may apply.
-
-[Proposed change for approval: add the next two paragraphs, which set out the cancellation right that consumers already have by law. Wording to be checked with the card checkout before publication.] **Individual teachers buying as consumers.** If you buy an individual teacher subscription online for yourself, you have a legal right to cancel within 14 days of the day you buy it, without giving a reason. To cancel, email {annette@imoves.com>>mailto:annette@imoves.com} or follow the instructions given at purchase. We will refund you within 14 days, using the payment method you used.
-
-If you ask for access to start straight away and confirm that you understand you will lose the right to cancel once access begins, you will not be able to cancel under this paragraph after you start using the subscription. This does not affect your right to cancel future renewals.
-''')),
-
-('late-payment', 'Late payment', md('''
-If a school, organisation or individual fails to pay fees when due, imoves may exercise any rights available to it under the Late Payment of Commercial Debts (Interest) Act 1998 and other applicable law, including charging statutory interest and any applicable statutory compensation.
-
-Where an invoice remains unpaid more than 30 days after the applicable due date, imoves also reserves the right, where legally permitted and reasonable in the circumstances, to charge an administration fee of up to £100 to reflect additional work and costs associated with recovering the overdue payment.
-
-[Proposed change for approval: the 1998 Act applies only to business customers, such as schools, trusts and organisations, and not to individual teachers buying as consumers. Proposed wording: replace "a school, organisation or individual" with "a school, academy trust or other organisation", and add this sentence:] These late payment charges do not apply to individual teachers buying as consumers.
-
-imoves may suspend access to the subscription while amounts remain overdue. Suspension does not remove the customer's obligation to pay sums that have already become due.
+We may suspend an account where we reasonably believe it is necessary for security, to prevent misuse, or because of a serious breach of these terms. Where we can, we will tell you first.
 ''')),
 
 ('acceptable-use', 'Acceptable use', md('''
-You may use imoves to support teaching, physical activity, PE, dance, active learning and related activities within the scope of the licence purchased.
-
-You must not use the website, platform or resources:
+You may use imoves to support teaching, physical activity, PE, dance, active learning and related school activities within your licence. You must not use the website, platform or resources:
 
 - in any unlawful, fraudulent, harmful or misleading way;
-- to introduce viruses, malware or other malicious software;
-- to attempt unauthorised access to our systems or another user's account;
-- to conduct systematic or automated scraping, data mining, data extraction or similar activity without our written consent; or
-- in a way that materially damages or impairs the availability, security or operation of the service.
+- to introduce viruses or other harmful code;
+- to try to access our systems or another user's account without permission; or
+- in a way that damages or disrupts the service for others.
 ''')),
 
-('accounts', 'Accounts, access and security', md('''
-Access to parts of the platform is restricted to authorised users. Where a user ID, password or other login credential is issued, you must keep it confidential and must not allow unauthorised people to use it.
+('teaching', 'Teaching, supervision and safety', md('''
+imoves resources support qualified teaching. They do not replace the professional judgement of the school and its staff.
 
-You must tell us promptly if you believe your account has been used by someone else or your sign-in details have been disclosed.
+The school or organisation, and the teacher delivering an activity, are responsible for:
 
-Schools and organisations are responsible for deciding which staff have access, for giving administrator rights only to staff who need them, and for removing access promptly when staff leave or no longer need it.
-
-We may ask some users, such as school administrators, to use additional sign-in checks, such as multi-factor authentication, to protect accounts. [Confirm whether the new platform offers or requires this before publication; delete this paragraph if not.]
-
-imoves may suspend or disable an account where reasonably necessary for security, misuse, breach of these terms or non-payment.
+- deciding whether an activity suits the children taking part, taking account of their age, ability, additional needs and any medical or safety information;
+- checking that the space and any equipment are safe and suitable;
+- supervising children appropriately throughout; and
+- making sure that staff delivering activities have the training or qualifications their employer requires.
 ''')),
 
-('data-protection', 'Data protection and privacy', md('''
-Each party will comply with applicable UK data protection law, including the UK GDPR and the Data Protection Act 2018.
+('fees', 'Fees, invoicing and payment', md('''
+Fees are as shown on your order, invoice or order confirmation, plus VAT where it applies.
 
-Where a school, academy trust or other subscribing organisation provides staff account details to imoves so that imoves can provide, administer, secure or support the platform, the subscribing organisation is normally the Data Controller and imoves acts as its Data Processor.
+**Organisational customers paying by invoice.** Payment is due within 14 days of the invoice date, unless we agree different terms in writing. For annual subscriptions that renew, we normally send the renewal invoice about one month before the renewal date, and payment is due within 14 days of the renewal date.
 
-Where imoves acts as a Processor, the processing is governed by the imoves UK GDPR Data Processing Addendum [where the Data Processing Addendum is published or how to request it: to confirm], which forms part of the agreement between the parties where applicable. It sets out how we use sub-processors, such as our hosting and database providers, and how we tell customers about changes to them.
+**Card payments.** Subscriptions paid by card through our payment provider are charged at the start of each subscription period, at the interval you choose when you buy, such as monthly or annually.
 
-The standard platform does not require schools to provide identifiable pupil information, and schools should not add it unless a feature specifically requires it and suitable data protection arrangements have been agreed in writing.
+**Late payment by organisational customers.** If an invoice is not paid when due, we may claim statutory interest and compensation under the Late Payment of Commercial Debts (Interest) Act 1998. If an invoice remains unpaid more than 30 days after its due date, we may also charge a reasonable administration fee of up to £100 to cover the extra cost of recovering it. These charges do not apply to consumers.
 
-imoves may also act as an independent Data Controller for its own business purposes, including billing, contract administration, legal compliance, customer communications and other processing described in the {imoves Privacy Policy>>/privacy-policy/}.
-
-The current imoves Privacy Policy and Data Processing Addendum should be read alongside these terms.
+If fees are overdue, we may suspend access until they are paid. Suspension does not cancel amounts already due.
 ''')),
 
-('availability', 'Availability, updates and changes to the service', md('''
-imoves aims to keep the platform and resources available but does not guarantee uninterrupted or error-free access. Temporary interruptions may occur for maintenance, updates, security work, problems with the third-party hosting and infrastructure services we rely on, or circumstances outside our reasonable control.
+('renewal', 'Renewal and cancellation for organisational customers', md(f'''
+**Renewal.** Annual subscriptions paid by invoice renew automatically for a further year at the end of each subscription period, unless you tell us in writing before the renewal date that you do not want to renew. Our renewal invoice, sent about one month before, is a reminder; the deadline for telling us is still the renewal date. Card subscriptions renew at the interval you chose until cancelled.
 
-We may update, replace, reorganise or withdraw individual resources and features from time to time, and we may change the systems and suppliers used to provide the service. Where a material change substantially affects a paid subscription, we will act reasonably and, where appropriate, provide notice.
+**How to cancel a renewal.** Email {ACCOUNTS} before the renewal date. If we do not hear from you before then, the subscription renews and the renewal fee is payable. Please keep your contact and billing details up to date, and tell us promptly if a renewal notice has gone to an old address.
+
+**Cancelling a new subscription.** For a new subscription bought directly from us by invoice, you may cancel within 14 days of the invoice date by emailing {ACCOUNTS}, unless we have agreed otherwise in writing. This is a right we offer, in addition to any rights you have by law.
 ''')),
 
-('ip', 'Intellectual property and user materials', md('''
-All intellectual property rights in imoves content remain with imoves or the relevant rights holder.
+('consumers', 'Renewal and cancellation for consumers', md(f'''
+This section applies only to consumers (see section 1).
 
-If a user sends imoves feedback, suggestions, comments or materials for customer support purposes, the user grants imoves the rights reasonably necessary to use that material for the purpose for which it was provided. Nothing in these terms gives imoves ownership of a school's own materials or personal data.
+**Your right to cancel a new subscription.** You may cancel within 14 days of the day you buy, without giving a reason. If you ask for access to start straight away during those 14 days, and confirm that you understand you will then lose the right to cancel, you will not be able to cancel under this paragraph once you start using the subscription.
+
+**Renewal.** Your subscription renews automatically at the end of each subscription period, at the interval you chose, unless you cancel. Before a renewal, we will send you the reminders that consumer law requires, including the renewal date and price.
+
+**Cancelling at any time.** You can stop your subscription renewing at any time before the renewal date, through your account or the payment provider's instructions given when you bought, or by emailing {ACCOUNTS}. You will keep access until the end of the period you have paid for.
+
+**Refunds.** Where you cancel within a period in which the law gives you a right to cancel, we will refund you within 14 days, using the payment method you used, less any deduction the law allows for access you have already had.
+
+Consumer law gives you further rights, for example if the resources are faulty or not as described. Nothing in these terms affects them.
 ''')),
 
-('liability', 'Limitation of liability', md('''
-Nothing in these terms excludes or limits liability where it would be unlawful to do so, including liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation.
+('ending', 'Suspension and termination', md('''
+We may suspend or end your subscription if you seriously breach these terms, or breach them and do not put things right within a reasonable period after we ask you to. Unless the breach makes it inappropriate, we will warn you first.
 
-Subject to the paragraph above, imoves will not be liable for indirect or consequential loss, loss of profit, loss of revenue, loss of anticipated savings or loss of business opportunity arising from use of the service.
+You may end the agreement if we seriously breach these terms and do not put things right within a reasonable period after you ask us to.
 
-Any limitation or exclusion of liability relating to personal data is subject to the parties' obligations under applicable data protection law and the imoves Data Processing Addendum.
+When a subscription ends, access ends for all its authorised users. Fees are not refunded when a subscription ends because of your breach, except where the law requires. What happens to personal information at the end is set out in our Privacy Policy and, for organisational customers, in Schedule 1.
 ''')),
 
-('breach', 'Breach and suspension', md('''
-If you breach these terms, imoves may take reasonable action including warning you, suspending access, disabling accounts or terminating the licence where the breach is serious or is not remedied within a reasonable period after notice.
+('availability', 'Availability, maintenance and changes to the service', md('''
+We aim to keep the platform available, but we do not guarantee that it will always be available or free from errors. Access may be interrupted for maintenance, updates, security work, problems with the hosting and infrastructure services we rely on, or events outside our reasonable control. Where we can, we schedule planned maintenance to limit disruption to the school day.
+
+We develop our resources and platform continually. We may update, reorganise, replace or withdraw individual resources and features, and change the systems and suppliers we use. If a change substantially reduces what you have paid for, we will tell you, and you may end your subscription and receive a refund of fees paid for the period after the change.
+''')),
+
+('data-protection', 'Data protection', md('''
+Each party will comply with UK data protection law, including the UK GDPR and the Data Protection Act 2018.
+
+For organisational customers, the customer is the controller of the personal information of its authorised users that we process to provide the subscription, and imoves is its processor. **Schedule 1 forms part of these terms** and sets out how we process that information.
+
+imoves is the controller of personal information used for its own purposes, such as billing, customer relationships and marketing, and of information about consumers and their accounts. Our {Privacy Policy>>/privacy-policy/} explains how we use it.
+
+The platform does not require any pupil information. Customers must not upload pupil information or special category information to the platform unless we have agreed in writing that a feature requires it and how it will be protected.
+''')),
+
+('liability', 'Liability', md('''
+Nothing in these terms limits liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for anything else that cannot be limited by law.
+
+**Organisational customers.** We are not liable for indirect or consequential loss, or for loss of profit, revenue, savings or opportunity. Liability for data protection matters is subject to the parties' obligations under data protection law and Schedule 1.
+
+**Consumers.** We are responsible for loss you suffer that is a foreseeable result of our breaching these terms or failing to use reasonable care and skill. We are not responsible for loss that was not foreseeable, or for business losses, as the subscription is for your own use. If digital content we supply damages your device or other digital content because we did not use reasonable care and skill, we will repair the damage or pay you compensation.
 ''')),
 
 ('changes', 'Changes to these terms', md('''
-We may revise these terms from time to time. Revised terms will apply from the date they are published on the imoves website, except that a material change affecting an existing paid subscription will not retrospectively remove rights already acquired under that subscription.
+We may change these terms, for example to reflect changes in the law, our services or our suppliers. The current version is always on this page.
+
+Changes apply to your subscription from your next renewal. We will tell you about material changes before your renewal date, so you can decide whether to continue. We may make changes sooner where the law, a regulator or a security issue requires; if such a change is significant and to your disadvantage, you may end your subscription and receive a refund for the period after the change.
 ''')),
 
-('assignment', 'Assignment and subcontracting', md('''
-imoves may assign or subcontract its rights and obligations where reasonably necessary to operate the business or provide the service, including by using third-party hosting, database and other infrastructure providers. Any subcontracting involving personal data will remain subject to the applicable data protection obligations and the imoves Data Processing Addendum.
+('general', 'General', md('''
+**Suppliers and subcontractors.** We may use suppliers and subcontractors, including hosting, database and other infrastructure providers, to provide the service. Sub-processors of personal information are covered by Schedule 1.
 
-A customer may not transfer its subscription or rights under these terms to another organisation without imoves' written consent, except where the school or organisation changes name or legal structure and imoves agrees that the licence should continue.
-''')),
+**Transfer.** We may transfer our rights and obligations to another organisation, for example if our business is sold, and will tell you if we do; it will not reduce your rights. You may not transfer your subscription without our written consent, except where a school changes its name or legal structure and we agree that the subscription continues.
 
-('severability', 'Severability', md('''
-If any provision of these terms is found to be unlawful, invalid or unenforceable, that provision will be treated as modified to the minimum extent necessary or, if necessary, deleted. The remaining provisions will continue in effect.
-''')),
+**Notices.** We will send notices to the main contact email address we hold for you. Please send notices to us by email to {info@imoves.com>>mailto:info@imoves.com}, or to {annette@imoves.com>>mailto:annette@imoves.com} for accounts and cancellations.
 
-('third-parties', 'Third-party rights', md('''
-These terms are for the benefit of the customer and imoves and are not intended to give any third party a right to enforce them, except where the law expressly provides otherwise.
-''')),
+**Events outside our control.** We are not responsible for delays or failures caused by events outside our reasonable control.
 
-('entire-agreement', 'Entire agreement', md('''
-These terms, together with the applicable invoice or order confirmation, Privacy Policy and, where applicable, Data Processing Addendum, form the agreement relating to the relevant subscription and supersede previous discussions or representations about that subscription, except for any separate written agreement expressly stated to take precedence.
+**Entire agreement.** This agreement replaces any earlier discussions or statements about your subscription. This does not limit liability for fraudulent misrepresentation.
+
+**Third parties.** Only you and imoves may enforce these terms.
+
+**Severability.** If a court finds part of these terms invalid, the rest continues to apply.
+
+**Approvals and accreditations.** We may refer to approvals, accreditations and memberships, such as approval of our PE curriculum by the Association for Physical Education (afPE), only while they are current.
 ''')),
 
 ('law', 'Law and jurisdiction', md('''
-These terms are governed by the law of England and Wales. The courts of England and Wales will have jurisdiction over disputes arising from or connected with these terms.
-
-[Proposed change for approval: add] If you are a consumer living in Scotland or Northern Ireland, you may also bring proceedings in your local courts.
+These terms are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction over any dispute. If you are a consumer living in Scotland or Northern Ireland, you may also bring proceedings in your local courts.
 ''')),
 
-('accreditation', 'Professional status and accreditation', md('''
-imoves may refer on its website and marketing materials to current professional approvals, accreditations or memberships. Such statements apply only for as long as the relevant approval, accreditation or membership remains current.
+('schedule-1', 'Schedule 1: Data processing for organisational customers', md(f'''
+This schedule sets out the terms required by Article 28 of the UK GDPR. It forms part of the agreement between imoves and each organisational customer and applies whenever imoves processes personal information as the customer's processor. "Customer" here means the organisational customer, as controller. Terms used here, such as personal data, processing and personal data breach, have the meaning given in the UK GDPR.
 
-At the date of these terms, imoves' PE curriculum resource is approved by the Association for Physical Education (afPE). [Confirm the afPE approval is current on the revision date.]
-''')),
+### 1. Details of the processing
+| Item | Details |
+| Subject matter | Providing the imoves platform and related support under the customer's subscription |
+| Duration | The subscription period, and afterwards until the data is deleted or returned under paragraph 10 |
+| Nature and purpose | Creating and managing user accounts; signing users in; providing access to resources; recording and reporting platform usage to the customer; providing support; keeping the platform secure |
+| Data subjects | The customer's staff and other authorised users, including school administrators |
+| Personal data | Name, work email address, school or trust, role, user ID, account status and permissions, sign-in and usage records, technical data such as IP address and device information, and support correspondence |
+| Special category data | None. The platform is not designed for special category data or pupil information |
 
-('company', 'Company details', md('''
-The full company name is imoves active education ltd, trading as imoves. The business is owned by Imogen Pickles and Ian Pickles.
+### 2. The customer's responsibilities
+The customer is responsible for having a lawful basis for the processing, for giving its users the privacy information they need, for the accuracy of the information it provides, and for not uploading pupil information or special category data unless agreed under section 12 of these terms.
 
-imoves active education ltd is registered in England and Wales under company number 07234665. Its registered office is 109 Rustlings Road, Sheffield, S11 7AB. VAT number 990 2257 12.
+### 3. Instructions
+imoves will process the personal data only on the customer's documented instructions, unless the law requires otherwise, in which case imoves will tell the customer first unless the law prevents it. The customer's instructions are these terms, its use of the platform's account settings, and any further written instructions agreed between the parties. imoves will tell the customer if it believes an instruction breaks data protection law.
 
-General enquiries: {info@imoves.com>>mailto:info@imoves.com}. Accounts and cancellations: {annette@imoves.com>>mailto:annette@imoves.com}.
+### 4. Confidentiality
+imoves will make sure that everyone it authorises to process the personal data is bound by a duty of confidentiality.
+
+### 5. Security
+imoves will take appropriate technical and organisational measures to protect the personal data, as required by Article 32 of the UK GDPR, taking account of the nature of the data and the risks to it. imoves will review those measures as the service develops.
+
+### 6. Sub-processors
+The customer gives imoves general authorisation to use sub-processors. The current sub-processors are listed in the imoves {{Privacy Policy>>/privacy-policy/#providers}}.
+
+imoves will give the customer at least 30 days' notice of any intended addition or replacement of a sub-processor, by email to the customer's main contact and by updating that list. The customer may object, on reasonable data protection grounds, by emailing {ACCOUNTS} within 14 days of the notice. The parties will discuss the objection in good faith. If it cannot be resolved, the customer may end its subscription by notice before the change takes effect and receive a refund of fees paid for the remaining subscription period.
+
+imoves will put a written contract in place with each sub-processor that imposes data protection obligations equivalent to those in this schedule, and remains responsible to the customer for each sub-processor's performance.
+
+### 7. International transfers
+imoves will transfer the personal data outside the UK only where a safeguard recognised by UK data protection law is in place, such as adequacy regulations or appropriate contractual clauses.
+
+### 8. Personal data breaches
+imoves will notify the customer without undue delay after becoming aware of a personal data breach affecting the personal data. It will give the customer the information it reasonably needs to meet its own obligations, as that information becomes available, and will take reasonable steps to contain the breach and reduce its effects.
+
+### 9. Assistance
+Taking account of the nature of the processing and the information available to it, imoves will:
+
+- help the customer respond to requests from individuals exercising their data protection rights, and pass on any such request it receives;
+- help the customer meet its obligations on security, breach notification, data protection impact assessments and consultation with the Information Commissioner.
+
+### 10. End of the processing
+When the subscription ends, imoves will delete the personal data within 90 days, unless the customer asks before then for a copy of its account information, which imoves will provide in a commonly used format. Copies in routine backups are overwritten in the normal backup cycle. imoves may keep personal data where the law requires it to.
+
+### 11. Information and audits
+imoves will make available the information reasonably needed to demonstrate its compliance with this schedule. It will allow audits, including inspections, by the customer or an auditor it appoints where that information is not enough, on at least 30 days' notice, no more than once in any 12 months unless a regulator requires it or following a personal data breach, at the customer's cost, and subject to reasonable confidentiality and security conditions.
+
+### 12. Earlier data processing terms
+From the date these terms apply to a customer's subscription, this schedule replaces any earlier imoves data processing addendum for that subscription.
 ''')),
 ]
 
 def build(slug, title, desc, intro, sections, summary=''):
-    meta = (f'<span>{S.ph(REVISED)}</span>'
-            '<span>Replaces the version revised September 2026</span>')
+    meta = f'<span>{UPDATED}</span>'
     body = S.legal_doc(title, meta, sections, intro=intro, summary=summary, draft=DRAFT)
     out = os.path.join(HERE, 'site', slug, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -485,8 +504,8 @@ def build(slug, title, desc, intro, sections, summary=''):
     print('wrote', os.path.relpath(out, HERE))
 
 build('privacy-policy', 'Privacy Policy',
-      'How imoves active education ltd uses personal information: our role for schools, the suppliers we use, cookies, security and your rights.',
+      'How imoves active education ltd uses personal information: our role for schools, our providers, cookies, security and your rights.',
       P_INTRO, PRIVACY, P_SUMMARY)
 build('terms-and-conditions', 'Terms and Conditions',
-      'The terms for imoves subscriptions and licences for schools, academy trusts and teachers: payment, renewal, cancellation, acceptable use and data protection.',
+      'The terms for imoves subscriptions for schools, academy trusts and teachers, including licensing, payment, renewal, cancellation and data processing.',
       T_INTRO, TERMS)

@@ -309,11 +309,19 @@ def legal_doc(title, meta, sections, intro='', summary='', draft=''):
     a contents list linking to numbered sections, and the sections themselves.
     sections: list of (id, heading, body_html); numbers are added here, so the contents and the
     headings always agree. Styles: .legal in shared.css."""
-    toc = ''.join(f'<li><a href="#{sid}"><span class="n">{i}.</span><span>{esc(h)}</span></a></li>'
-                  for i, (sid, h, _) in enumerate(sections, 1))
-    secs = ''.join(f'<section id="{sid}" aria-labelledby="{sid}-h"><h2 id="{sid}-h"><span class="n">{i}.</span>'
+    # A section whose heading starts "Schedule" is not numbered (it carries its own name).
+    num, n = [], 0
+    for sid, h, _ in sections:
+        if h.startswith('Schedule'):
+            num.append('')
+        else:
+            n += 1
+            num.append(f'<span class="n">{n}.</span>')
+    toc = ''.join(f'<li><a href="#{sid}">{k}<span>{esc(h)}</span></a></li>'
+                  for k, (sid, h, _) in zip(num, sections))
+    secs = ''.join(f'<section id="{sid}" aria-labelledby="{sid}-h"><h2 id="{sid}-h">{k}'
                    f'<span>{esc(h)}</span></h2>{body}<p class="legal-top"><a href="#contents">Back to contents</a></p></section>'
-                   for i, (sid, h, body) in enumerate(sections, 1))
+                   for k, (sid, h, body) in zip(num, sections))
     d = f'<div class="legal-draft" role="note">{draft}</div>' if draft else ''
     return ('<div class="wrap legal"><div class="legal-head">'
             f'<h1>{esc(title)}</h1><p class="legal-meta">{meta}</p></div>{d}'

@@ -46,6 +46,8 @@ for path in sorted(glob.glob(os.path.join(SITE, '**', '*.html'), recursive=True)
         errors.append(f'{rel}: header differs from shared.header() (rebuild with make-all.py)')
     for p in PH.findall(h):
         placeholders[rel] += 1
+    if 'class="legal-draft"' in h:   # the "draft, not in force" notice on the legal pages blocks staging too
+        placeholders[rel] += 1
 
 # Hand edits: rebuild into the working tree and see whether git reports any generated page changed.
 before = subprocess.run(['git', 'status', '--porcelain', '--', SITE], capture_output=True, text=True, cwd=HERE).stdout
