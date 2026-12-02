@@ -135,7 +135,7 @@ skills = f'''<section class="p-skills wrap" aria-labelledby="lit-h">
     {STRANDS}
     <div class="chips soc"><p>Personal and social skills</p><ul>{chips(SOC, 'purple')}</ul></div>
   </div>
-  <p class="pl-circle"><span>Together they build</span><strong>physical literacy</strong></p>
+  <p class="pl-circle"><span>Together building</span><strong>physical literacy</strong></p>
 </div>
 <div class="iunit">
   <div class="iunit-media"><img class="deco-fly" src="{B}fly-purple.svg" alt="" aria-hidden="true">
