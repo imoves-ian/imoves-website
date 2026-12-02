@@ -81,7 +81,7 @@ welcome = (f'<a class="w-card" href="{WELCOME}" target="_blank" rel="noopener" a
 hero = S.band('lilac', f'''
 <div class="hero">
   <div class="hero-copy">
-    <h1 class="kicker"><span class="dot c-purple" aria-hidden="true"></span>imoves Active Learning</h1>
+    <h1 class="kicker"><span class="dot c-purple" aria-hidden="true"></span>imoves Active Learning<span class="sr-only">: </span><span class="kicker-sub">Active lessons and movement-based learning for primary schools</span></h1>
     <p class="headline">Bring learning to life through movement</p>
     <span class="underline" aria-hidden="true"></span>
     <p class="lede">Help children learn, move and thrive throughout the school day with fun, ready-to-use activities that fit into your existing timetable.</p>
@@ -210,7 +210,7 @@ curriculum = f'''<section class="al-cur wrap" aria-labelledby="cur-h">
 <div class="cur-head">
   <div><p class="eyebrow">Learning comes first</p>
   <h2 id="cur-h">Bring the curriculum to life</h2>
-  <p class="intro">Movement helps children explore, practise and remember what you're already teaching. Over 2,000 active lessons and activities, EYFS to Year 6.</p></div>
+  <p class="intro">Movement helps children explore, practise and remember what you're already teaching. Over 2,000 active lessons and activities from EYFS to Year 6, including active maths, English and science lessons for KS1 and KS2.</p></div>
   <div class="subj-tabs" role="tablist" aria-label="Choose a subject">{"".join(tabs)}</div>
 </div>
 {"".join(panels)}
@@ -235,7 +235,7 @@ day = S.band('lilac', f'''
 <p class="intro">Different moments. Different movement. Use them in the routines you already have, with no extra planning.</p></div>
 <div class="day-card">
   <div class="dc-head"><h3>Every Active Blast</h3><span class="dc-count">250+</span></div>
-  <p class="dc-intro">Short, follow-along movement videos for whatever your class needs right now. Simply choose a Blast, press play and get moving.</p>
+  <p class="dc-intro">Short, follow-along brain breaks and movement breaks for whatever your class needs right now. Simply choose a Blast, press play and get moving.</p>
   <ul class="blasts">{blasts}</ul>
   <ul class="dc-facts">{"".join(f'<li><span class="dot c-purple" aria-hidden="true"></span>{f}</li>' for f in FACTS)}</ul>
 </div>

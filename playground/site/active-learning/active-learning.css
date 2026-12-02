@@ -22,6 +22,7 @@
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
 .hero-copy{flex:1 1 460px;display:flex;flex-direction:column;gap:16px}
 .kicker{display:flex;align-items:center;gap:10px;margin:0;font-size:1.35rem;font-weight:600;line-height:1.2}
+.kicker{flex-wrap:wrap;row-gap:2px} .kicker-sub{flex-basis:100%;font-size:1.05rem;font-weight:600;color:var(--ink)}   /* P0.36: search phrase in the main heading */
 .headline{margin:0;font-size:clamp(2.4rem,4.4vw,3.5rem);line-height:1.05;color:var(--purple);font-weight:700;max-width:14ch}
 .underline{display:block;width:260px;height:32px;margin-top:-8px;background:var(--orange);
   -webkit-mask:url(swipe-1.svg) 0 0/100% 100% no-repeat;mask:url(swipe-1.svg) 0 0/100% 100% no-repeat}
