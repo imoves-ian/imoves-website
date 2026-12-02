@@ -68,9 +68,10 @@ ICON = {  # simple line icons, as the document's three pillars
     'book': '<path d="M4 6 C 8 4, 12 5, 16 7 C 20 5, 24 4, 28 6 V 25 C 24 23, 20 24, 16 26 C 12 24, 8 23, 4 25 Z M16 7 V 26" />',
     'globe': '<circle cx="16" cy="16" r="11"/><path d="M5 16 H27 M16 5 C 11 10, 11 22, 16 27 C 21 22, 21 10, 16 5"/>',
     'bolt': '<path d="M18 3 L7 18 H15 L13 29 L25 13 H17 Z"/>',
+    'heart': '<path d="M16 27 C 7 21, 4 16, 4 11.5 C 4 8, 6.8 5.5 10 5.5 C 12.6 5.5 14.6 7 16 9.2 C 17.4 7 19.4 5.5 22 5.5 C 25.2 5.5 28 8 28 11.5 C 28 16 25 21 16 27 Z"/>',
 }
-PILLARS = [('book', 'Active curriculum learning', 'Movement activities to reinforce learning in Maths, English and Science, plus PSHE as a special bonus.', 'purple'),
-           ('globe', 'History and geography through movement', 'Bring History, Geography and classroom topics to life through movement.', 'blue'),
+PILLARS = [('book', 'Active curriculum learning', 'Movement activities to reinforce learning in Maths, English, Science and History.', 'purple'),
+           ('heart', 'PSHE and wellbeing: a special bonus', 'A detailed PSHE and wellbeing programme, included with Active Learning, helping children build confidence and a growth mindset.', 'green'),
            ('bolt', 'Active movement breaks', 'Over 250 follow-along Active Blast videos to energise, refocus and reset.', 'red')]
 pillars = ''.join(f'<li class="c-{c}"><svg class="pi" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{ICON[i]}</svg>'
                   f'<strong>{esc(t)}</strong><span>{esc(d)}</span></li>' for i, t, d, c in PILLARS)
