@@ -12,6 +12,10 @@
 // signs everyone out, because the cookie is derived from the hash.
 //
 // If the Pages project has an environment variable PLAYGROUND_PASSWORD, that is accepted instead.
+//
+// A second, personal password for Imogen (P0.67, Ian, 3 Dec 2026): if the Pages project has a secret
+// PLAYGROUND_PASSWORD_IMOGEN, that password is accepted too. It gets its own sign-in cookie, so
+// changing or deleting that secret (then redeploying) signs Imogen out without signing anyone else out.
 
 const USER = 'imoves';
 const SALT = 'bc161a36039730007c9a4c4a8b159f3f';
@@ -33,13 +37,23 @@ function same(a, b) {
   return d === 0;
 }
 
-async function passwordOk(pass, env) {
-  if (typeof pass !== 'string' || !pass) return false;
-  if (env && env.PLAYGROUND_PASSWORD && same(pass, env.PLAYGROUND_PASSWORD)) return true;
-  return same(await sha256hex(SALT + pass), HASH);
+// Which password matched: 'main' (the stored hash or PLAYGROUND_PASSWORD), 'imogen', or '' for none.
+async function passwordKind(pass, env) {
+  if (typeof pass !== 'string' || !pass) return '';
+  if (env && env.PLAYGROUND_PASSWORD && same(pass, env.PLAYGROUND_PASSWORD)) return 'main';
+  if (same(await sha256hex(SALT + pass), HASH)) return 'main';
+  if (env && env.PLAYGROUND_PASSWORD_IMOGEN && same(pass, env.PLAYGROUND_PASSWORD_IMOGEN)) return 'imogen';
+  return '';
 }
 
-async function cookieValue(env) {
+async function passwordOk(pass, env) {
+  return (await passwordKind(pass, env)) !== '';
+}
+
+async function cookieValue(env, kind = 'main') {
+  if (kind === 'imogen') {
+    return sha256hex('cookie|imogen|' + SALT + '|' + ((env && env.PLAYGROUND_PASSWORD_IMOGEN) || ''));
+  }
   return sha256hex('cookie|' + SALT + '|' + HASH + '|' + ((env && env.PLAYGROUND_PASSWORD) || ''));
 }
 
@@ -55,6 +69,7 @@ function readCookie(request, name) {
 async function signedIn(request, env) {
   const c = readCookie(request, COOKIE);
   if (c && same(c, await cookieValue(env))) return true;
+  if (c && env && env.PLAYGROUND_PASSWORD_IMOGEN && same(c, await cookieValue(env, 'imogen'))) return true;
   const header = request.headers.get('Authorization') || '';
   if (!header.startsWith('Basic ')) return false;
   let decoded;
@@ -130,12 +145,13 @@ export async function onRequest({ request, env, next }) {
     let form;
     try { form = await request.formData(); } catch { form = new FormData(); }
     const to = safeNext(form.get('next'));
-    if (!(await passwordOk(form.get('password'), env))) return html(page(to, true), 401);
+    const kind = await passwordKind(form.get('password'), env);
+    if (!kind) return html(page(to, true), 401);
     return new Response(null, {
       status: 303,
       headers: {
         Location: to,
-        'Set-Cookie': `${COOKIE}=${await cookieValue(env)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
+        'Set-Cookie': `${COOKIE}=${await cookieValue(env, kind)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
         'Cache-Control': 'no-store',
       },
     });
