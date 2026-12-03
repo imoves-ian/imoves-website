@@ -20,7 +20,7 @@ NOTES = [
     'Working across schools to /mats, Help and support to /help. Please check these.',
     'Member benefits: "Member benefits component - Davies Sports (26 Nov 2026)" was not in the bundle either. The settings '
     'follow the list in the shared-components handover; the wording is from the Active Blasts canvas. It hides itself '
-    'after its expiry date (31 December 2027, the 2027 offer from 4 January) and can be switched off in member-benefits.json.',
+    'after its expiry date (31 December 2027) and can be switched off in member-benefits.json.',
     'The wording for the pricing-page line, strip and table row (section 9) is the 2027 offer line '
     '"15% off PE and sports equipment with Davies Sports" (P0.62).',
     'Brush edges: the bundle has no e-header2-white file, so a white section has a torn top edge and a straight bottom '

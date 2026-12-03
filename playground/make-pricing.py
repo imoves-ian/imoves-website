@@ -153,7 +153,7 @@ GROUPS = [
         ('Child-facing demonstration videos', 'Children follow the movement on screen', [Y] * 5),
         ('Teaching guidance', 'Tips and instructions within each activity', [Y] * 5),
         ('Online CPD', 'Short professional learning videos for staff', [Y] * 5)]),                       # Ian 2 Dec: in all five
-] + ([('Member benefits', 'blue', [(S.MB['offer_short'], 'On orders of £75 or more (ex VAT)', [Y] * 5)])] if S.MB['enabled'] else []) + [
+] + ([('Member benefits', 'blue', [(S.MB['offer_short'], 'On any order, with no minimum spend', [Y] * 5)])] if S.MB['enabled'] else []) + [
     ('School access', 'pink', [
         ('Whole-school access', 'Every teacher in your school', [Y] * 5),
         ('Annual subscription', 'Twelve months, renewed each year', [Y] * 5)]),

@@ -7,7 +7,8 @@ From "Build handover - Davies Sports partnership (30 Nov 2026)" and its design c
 Mobile boards), with the copy updated by "Build handover - Davies Sports 2027 offer, page v2 and
 member benefits (2 Dec 2026)": Christine Wheatcroft's (Davies Sports) copy, category links and terms of
 1 Dec 2026, and Ian's decisions of 2 Dec 2026:
-  - the 2027 offer only: 15% off orders of £75 or more (ex VAT), 4 January to 31 December 2027;
+  - the 2027 offer only: 15% off any order, no minimum spend, valid until 31 December 2027 (simplified by
+    Christine on 3 Dec 2026, with new terms);
   - the code is never shown (the terms say "your imoves member code");
   - savings recalculated at 15%; no new product photos (Ian, 2 Dec).
 The offer figures come from member-benefits.json, so this page and every other page agree.
@@ -40,7 +41,7 @@ def ext(href, text, cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<a{c} href="{esc(href)}" target="_blank" rel="noopener">{text}{NEW_TAB}</a>'
 
-DISC, SPEND = MB['discount'], MB['min_spend']
+DISC = MB['discount']
 LOGO = (f'<img src="{SHIMG}{esc(MB["partner_logo"])}" alt="Davies Sports: play, learn, compete" width="640" height="276"')
 
 # ---- 1. hero ------------------------------------------------------------------------------------------
@@ -50,7 +51,7 @@ hero = S.band('blue25', f'''
     <h1 class="kicker"><span class="dot" aria-hidden="true"></span>Partnership · Davies Sports</h1>
     <p class="headline">Our equipment and kit partner for everything imoves</p>
     <img class="dv-underline" src="{DECO}line-blue.svg" alt="" aria-hidden="true">
-    <p class="lede">imoves schools get <strong>{esc(DISC)} off PE and sports equipment</strong> from Davies Sports when they spend {esc(SPEND)} or more (ex VAT), so your school budget goes further.</p>
+    <p class="lede">imoves schools get <strong>{esc(DISC)} off PE and sports equipment</strong> from Davies Sports on any order, so your school budget goes further.</p>
     <div class="btn-row" id="hero-cta">{S.btn_trial('How members claim it', href='#claim')}{S.btn_demo('Become an imoves school', href='#join')}</div>
   </div>
   <div class="dv-hero-visual">
@@ -101,22 +102,22 @@ save = f'''<section class="dv-save wrap" aria-labelledby="save-h">
   <p class="eyebrow">{esc(MB["eyebrow"])}</p>
   <h2 id="save-h">{esc(MB["headline"])}</h2>
   <p class="intro">Whether you’re replacing worn-out kit or buying for a new unit, {esc(DISC)} off adds up.</p>
-  <p class="dv-offer">Spend {esc(SPEND)} for {esc(DISC)} off*</p>
+  <p class="dv-offer">{esc(DISC)} off any order, with no minimum spend</p>
 </div>
 <div class="dv-save-tiles">
   <h3>{esc(MB["savings_heading"])}</h3>
   <ul class="dv-tiles">{tiles}</ul>
-  <p class="dv-small">*Illustrative savings based on eligible orders of {esc(SPEND)} or more (ex VAT) at the full {esc(DISC)} discount. Terms, conditions and product exclusions apply.</p>
+  <p class="dv-small">Illustrative savings based on eligible purchases at the full {esc(DISC)} discount. Terms, conditions and product exclusions apply.</p>
 </div>
 </section>'''
 
 # ---- 5. how to claim ------------------------------------------------------------------------------------
 STEPS = [('Be an imoves school', 'The discount is for schools with a paid imoves subscription.', 'orange'),
          ('Get your member code', 'We share the code with members directly, so it stays exclusive to imoves schools.', 'purple'),
-         ('Order online or by phone', f'Spend {SPEND} or more (ex VAT), then enter the code at checkout on the Davies Sports website, or quote it when you order by phone.', 'green')]
+         ('Order online or by phone', 'Enter the code at checkout on the Davies Sports website, or quote it when you order by phone.', 'green')]
 steps = ''.join(f'<li>{S.num(i + 1, c)}<h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for i, (t, d, c) in enumerate(STEPS))
 TERMS = (f'Quote your imoves member code for {DISC} off your order with Davies Sports. The code can be used on more than one order and '
-         f'applies when the basket value reaches {SPEND} ex VAT. Valid from 4 January 2027 until 31 December 2027. If your school is already '
+         'is valid until 31 December 2027. If your school is already '
          'in a Findel price group, that arrangement replaces the imoves offer: two offers can’t be used at the same time. Product exclusions '
          'apply, including items marked “no further discount”, clearance items and some third-party lines. Every item in the basket must '
          'qualify for the discount to be applied. Davies Sports reserves the right to withdraw this offer at any time without prior notice. '

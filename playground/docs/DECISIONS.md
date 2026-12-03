@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **3 Dec 2026, Ian (P0.66):** Davies Sports simplified the offer (Christine Wheatcroft, 3 Dec): 15% off any order with no minimum spend, valid until 31 December 2027, with new terms. The £75 minimum and the 4 January start date are removed everywhere; the savings tiles stay at 15% (£75, £150, £300). The code (IMOVES15) is still never shown.
 - **2 Dec 2026, Ian (P0.65, legal pages):** when a subscription or free trial ends, users move to the free membership level; imoves deletes account information only when asked (by the school for its staff accounts, or by the user). Replaces the 90-day deletion proposal in Schedule 1.
 - **2 Dec 2026, Ian (P0.64, Homepage):** the "Different moments. Different movement." section sits above the "Which is right for your school?" comparison, and its heading is set on two lines (a line break after "Different moments.").
 - **2 Dec 2026, Ian (P0.63, Contact us):** phone hours are Monday to Friday, 9am to 5pm; support@imoves.com is the one address for every kind of enquiry (no separate sales address). The page keeps /contact-us/ and the live title, description and social tags; one booking calendar (Imogen's, as on every rebuilt page); no form and no trial or demo sections; the board's "Follow us" row is left out because the footer below has the same links. The live footer still says "Call (24/7)": for Ian, when the footer is redesigned.
