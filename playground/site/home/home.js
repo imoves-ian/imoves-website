@@ -71,11 +71,4 @@
     step.querySelector('.hm-qprev').addEventListener('click', function () { show(q - 1); });
     step.querySelector('.hm-qnext').addEventListener('click', function () { show(q + 1); });
   }
-
-  // Active Advent doors: tap to open or close.
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.aa-door button');
-    if (!b) return;
-    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-  });
 })();

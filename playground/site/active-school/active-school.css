@@ -36,6 +36,8 @@ h2{color:var(--purple)}
 .why-stat strong{color:var(--purple)}
 .why-stat .src{font-size:.8rem;font-weight:600;color:var(--purple)}
 .whys-wrap{position:relative;margin-top:36px}
+.why-guide{margin:28px 0 0;text-align:center;font-size:var(--fs-intro);font-weight:600}
+.why-guide a{color:var(--purple);font-weight:700}
 .whys-swipe{position:absolute;left:14%;top:-14px;width:72%;z-index:0}
 .whys{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;text-align:center}
 .whys li{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -192,6 +194,7 @@ h2{color:var(--purple)}
   .why-stat .as-circle{width:70px;height:66px;font-size:1.2rem}
   .why-stat p{font-size:.95rem}
   .whys-wrap{margin-top:16px}
+  .why-guide{margin-top:16px;text-align:left}
   .whys-swipe{display:none}
   .whys{grid-template-columns:1fr;gap:12px;text-align:left}
   .whys::before{content:"";position:absolute;left:33px;top:30px;bottom:30px;width:6px;border-radius:3px;background:var(--pink25)}

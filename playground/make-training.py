@@ -130,6 +130,7 @@ active = S.band('lilac', f'''
     <figure class="as-small as-right">{pic('teacher-ribbons', 'A teacher and her class dancing with ribbons in the hall', 800, 800)}<figcaption>Back in the classroom</figcaption></figure>
   </div>
 </div>
+<p class="as-mats">New to the idea? <a href="/teacher-knowledge-hub/creating-an-active-school/">Read our guide to creating an active school →</a></p>
 <p class="as-mats">Supporting several schools? <a href="/mats/">See Working across schools →</a></p>''', cls='tt-active', id='active-school', label='Creating a more active school')
 
 # ---- 5. support in every moment ------------------------------------------------------------------------

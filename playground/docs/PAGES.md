@@ -14,8 +14,8 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 27 |
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
 | Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 2 |
-| Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55) | 8 |
-| Homepage | / | v6 | make-homepage.py | Built (P0.57) | 6 |
+| Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55; strategic alignment P0.68) | 5 |
+| Homepage | / | v6 | make-homepage.py | Built (P0.57; Active Advent removed, Start where you are, P0.68) | 3 |
 | Working across schools | /mats/ | Desktop V3, Mobile V2 (2 Dec) | make-mats.py | Built (P0.58) | 2 |
 | Teacher training | /cpd-for-primary-school-teachers/ | Desktop V3, Mobile V2 (2 Dec) | make-training.py | Built (P0.59) | 8 |
 | About us | /about-us/ | Desktop V3, Mobile V3 (2 Dec) | make-about.py | Built (P0.60) | 13 |
@@ -38,7 +38,7 @@ None. Contact was brought up to date and built at P0.63. About Us, Working Acros
 
 ## Not designed yet
 
-Trial sign-up, thank-you, funding and SEND pages; Knowledge Hub (Dance prototype exists).
+Trial sign-up, thank-you, funding and SEND pages; Knowledge Hub (Dance prototype exists); the active school guide (rewrite of /teacher-knowledge-hub/creating-an-active-school/, review of 5 Dec 2026).
 
 ## Older pages
 

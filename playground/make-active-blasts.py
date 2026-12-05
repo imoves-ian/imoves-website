@@ -141,7 +141,7 @@ VARIETY = [('w8yxybhpiy', 'Dance and music'), ('z2rwkhuq6a', 'Fitness and moveme
 variety = ''.join(f'<li>{pic(t, "")}<span>{esc(n)}</span></li>' for t, n in VARIETY)
 moments_sec = S.band('red25', f'''
 <p class="eyebrow red">More movement throughout the school day, without more planning.</p>
-<h2 id="moments-h">Different moments. Different movement.</h2>
+<h2 id="moments-h">When does your class need it?</h2>
 <p class="intro">Short, ready-to-play activities help teachers bring movement into everyday classroom routines, whether children need energy, focus or a calmer moment. No extra lesson, no setting up.</p>
 <div class="moments">{moments}</div>
 <div class="sub-box">
@@ -151,7 +151,7 @@ moments_sec = S.band('red25', f'''
     <dl>{sub}</dl>
   </div>
   <div class="variety"><p class="small-eyebrow">A mix of themes, from real Active Blasts</p><ul>{variety}</ul></div>
-</div>''', cls='ab-moments', label='Different moments. Different movement.')
+</div>''', cls='ab-moments', label='When does your class need it?')
 
 # ---- 4. why teachers love Active Blasts -----------------------------------------------------------
 uid, t = V['love']

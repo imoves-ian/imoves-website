@@ -69,6 +69,10 @@ hero = S.band('pink25', f'''
   </div>
 </div>''', cls='as-hero')
 
+# The Knowledge Hub guide "Creating an active school" (strategic alignment review, 5 Dec 2026): the
+# independent whole-school guide this subscription page links to. To be rewritten before staging.
+GUIDE = '/teacher-knowledge-hub/creating-an-active-school/'
+
 # ---- 2. why it matters --------------------------------------------------------------------------------
 WHYS = [('More active minutes, no longer day', 'Movement fits moments you already have, from the first bell to home time.', 'pink', 'ink',
          'M17 4 A13 13 0 1 0 17.01 4 M17 10 V17 L22 21'),
@@ -85,6 +89,7 @@ why = f'''<section class="as-why wrap" aria-labelledby="why-h">
   <div class="why-stat">{circle('purple', '1 in 4')}<p><strong>More than 1 in 4 children do less than 30 active minutes a day.</strong> Schools are asked to provide 30 every day. <span class="src">Sport England Active Lives 2024–25; government guidance</span></p></div>
 </div>
 <div class="whys-wrap">{deco(DECO + 'swipe2-pink25.svg', 'whys-swipe')}<ul class="whys">{whys}</ul></div>
+<p class="why-guide">New to the idea of an active school? <a href="{GUIDE}">Read our guide →</a></p>
 </section>'''
 
 # ---- 3. different moments: six tabs (desktop) / a card with previous and next (phone) ------------------
@@ -108,10 +113,10 @@ MOMENTS = [  # short, type, colour, title, text, reason, picture (name or thumb 
     ('A quieter moment', 'Calm', 'green', 'Settle the class with calm movement',
      'Gentle movement and breathing for after lunch, after a busy moment, or before a test.',
      'Right reason: a calmer class, ready for what comes next.', ('thumb', 'q738egcj8t'),
-     'An imoves presenter leading a calm, seated activity', 'PSHE and wellbeing', None),
+     'An imoves presenter leading a calm, seated activity', 'PSHE and wellbeing in Active Learning', '/active-learning/'),
     ('Play and clubs', 'Play', 'pink', 'More chances to play and move',
-     'Ideas for breaktimes, lunchtimes and clubs. [Which resources are available now — to confirm]',
-     'Right reason: active play children choose.', None, '', 'Beyond lessons', None),
+     'Simple zones, games and clubs give more children a reason to join in.',
+     'Right reason: active play children choose.', None, '', 'ideas for active breaktimes and clubs', GUIDE),
 ]
 def mpic(p, alt, cls='', lazy=True):
     if p is None:
@@ -138,13 +143,13 @@ for i, (short, typ, col, t, d, why_, p, alt, ltext, href) in enumerate(MOMENTS):
 </div>''')
 dots = ''.join(f'<span{" class=\"on\"" if i == 0 else ""}></span>' for i in range(6))
 moments = S.band('pink25', f'''
-<div class="m-head"><div><h2 id="day-h">Different moments. Different movement.</h2>
+<div class="m-head"><div><h2 id="day-h">Right moment. Right movement.</h2>
 <p class="m-sub">The right movement, at the right moment, for the right reason.</p></div>
 <p class="m-hint">Choose a moment to see how movement helps.</p></div>
 <div class="m-tabs" role="tablist" aria-label="Moments in a school day">{deco(DECO + 'swipe1-pink.svg', 'm-tabs-swipe')}{"".join(tabs)}</div>
 <div class="m-panels">{"".join(panels)}</div>
 <p class="m-dots" aria-hidden="true">{dots}</p>
-<p class="m-swipe-hint">Swipe the card or tap a button to see another moment</p>''', cls='as-moments', label='Different moments. Different movement.')
+<p class="m-swipe-hint">Swipe the card or tap a button to see another moment</p>''', cls='as-moments', label='Right moment. Right movement.')
 
 # ---- 4. what your school receives --------------------------------------------------------------------
 SMALL = [('Across the curriculum', 'Active Learning', 'Movement as a teaching tool in Maths, English, Science and more.',
@@ -208,9 +213,9 @@ proof = f'''<section class="as-proof wrap" aria-labelledby="proof-h">
 
 # ---- 8. FAQs ---------------------------------------------------------------------------------------------
 FAQS = [
-    ('What is imoves Active School?', '<p>A whole-school programme that brings together PE, dance, active learning, movement breaks, and PSHE and wellbeing, with guidance and online CPD to help every teacher use them.</p>'),
+    ('What is imoves Active School?', '<p>Our whole-school subscription, bringing together PE, dance, active learning, movement breaks, and PSHE and wellbeing, with guidance and online CPD to help every teacher use them.</p>'),
     ('Do staff need PE experience?', '<p>No. Lessons come with plans, demonstrations and guidance designed for non-specialist teachers.</p>'),
-    ('How do schools usually get started?', '<p>Many start with movement breaks, then add active learning, PE and wider routines as confidence grows.</p>'),
+    ('How do schools usually get started?', '<p>Wherever suits your school. Some begin with movement breaks in a few classes. Others start with PE, a curriculum subject or a whole-school priority. You get everything from day one, so start with what matters most and build from there.</p>'),
     S.cost_faq(),
 ]
 faqs = f'<section class="as-faq wrap" aria-labelledby="faq-h">{S.faq(FAQS, heading="Active School FAQs").replace("<h2>", "<h2 id=\"faq-h\">", 1)}</section>'

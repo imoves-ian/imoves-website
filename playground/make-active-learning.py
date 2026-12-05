@@ -232,7 +232,7 @@ beyond = ''.join(f'<li class="by by-{k}"><span class="by-status">{ph(st)}</span>
 day = S.band('lilac', f'''
 <div class="day-head"><p class="eyebrow">Also in your subscription</p>
 <h2 id="day-h">More movement throughout the day</h2>
-<p class="intro">Different moments. Different movement. Use them in the routines you already have, with no extra planning.</p></div>
+<p class="intro">Right moment. Right movement. Use them in the routines you already have, with no extra planning.</p></div>
 <div class="day-card">
   <div class="dc-head"><h3>Every Active Blast</h3><span class="dc-count">{S.COUNT['blasts']}</span></div>
   <p class="dc-intro">Short, follow-along brain breaks and movement breaks for whatever your class needs right now. Simply choose a Blast, press play and get moving.</p>

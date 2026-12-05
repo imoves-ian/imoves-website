@@ -11,9 +11,9 @@ Title, meta description, social tags, canonical and structured data are copied u
 live homepage on `main` (changes wait for the SEO Manager).
 
 Pictures: every photo on the canvas is already on the live site (matched by file name): they are
-copied into site/home/img (with WebP) and site/video/thumbs. The canvas's Active Advent calendar
-picture is not in the handover bundle, so the section shows the real 15-door calendar that the live
-homepage already uses (advent_doors.py). Brush marks are the brand masters in brand/brush-graphics,
+copied into site/home/img (with WebP) and site/video/thumbs. The Active Advent section was removed on
+5 Dec 2026 (Ian: the new site launches after Active Advent ends); "Start where you are" takes its place.
+Brush marks are the brand masters in brand/brush-graphics,
 recoloured only by their fill, written to site/home/deco. The hero video is still to be confirmed,
 so the hero shows its still with the placeholder and plays nothing (same rule as Active School).
 On phones the desktop wording is used throughout (handover rule); the phone board's layouts (the
@@ -25,7 +25,6 @@ Before this page existed, / was the list of what is in the Playground; that list
 import html, os, re, shutil, subprocess
 import shared as S
 from shared import esc, ph
-import advent_doors as A
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -60,7 +59,7 @@ PICS = {   # name in site/home/img: source in the repository
     'era-2022.jpg': 'images/0x100/0x0-0x0/logos/era2022-finalist-logo-cmyk.jpg',
     'hundred.png': 'images/0x100/0x0-0x0/logos/hundred-logo.png',
 }
-THUMBS = ['hnawuajewv', 'fx2zcrto77', 'jw2qkrlav0', '1zudrwq13p', '8a7j0ty1kx', 'w55rcc61to'] + list(A.PEEK.values())
+THUMBS = ['hnawuajewv', 'fx2zcrto77', 'jw2qkrlav0', '1zudrwq13p', '8a7j0ty1kx', 'w55rcc61to']
 
 def _copy(src, dest):
     if not os.path.exists(dest) or open(dest, 'rb').read() != open(src, 'rb').read():
@@ -128,9 +127,10 @@ def page_of(k): return P[k]['page']
 # ---- 1. hero ---------------------------------------------------------------------------------------------
 hero = S.band('purple', f'''
 <div class="hm-hero-grid">
+  <p class="hm-kicker">Active schools. Richer school days.</p>
   <h1 class="hm-h1">Make every school day more active</h1>
   {deco(brush('Line', 'orange'), 'hm-line hm-hero-line')}
-  <p class="hm-lede">PE, dance, active lessons and movement breaks for primary schools, with the teacher support to use them confidently.</p>
+  <p class="hm-lede">PE, dance, active lessons and movement breaks for primary schools, with the teacher support to make movement part of everyday school life.</p>
   <div class="btn-row hm-hero-cta" id="hero-cta"><a class="btn btn-primary" href="#offer">Explore subscriptions</a>{S.btn_demo('Start a free 28-day trial', href=S.TRIAL, on_dark=True)}</div>
   <div class="hm-afpe">{S.afpe_badge()}{S.afpe_line()}</div>
   <div class="hm-hero-visual">
@@ -140,22 +140,29 @@ hero = S.band('purple', f'''
   </div>
 </div>''', cls='hm-hero', label='Make every school day more active')
 
-# ---- 2. campaign slot: Active Advent ---------------------------------------------------------------------------
-doors = ''.join(A.door_list()).replace('../video/thumbs/', '/video/thumbs/')
-campaign = S.band('lilac', f'''
-<p class="hm-slot">{ph('[Campaign slot · placeholder for the Active Advent background]')}</p>
-<div class="hm-camp-grid">
-  <div class="hm-camp-copy">
-    <div class="hm-camp-top"><picture><source srcset="/assets/active-advent-logo.webp" type="image/webp"><img class="hm-advent-logo" src="/assets/active-advent-logo.png" alt="Active Advent" width="289" height="112"></picture>
-      <span class="hm-pill">Free for every primary school</span></div>
-    <h2 id="camp-h">15 festive movement breaks, one a day</h2>
-    <p>From Monday 30 November to Friday 18 December, a new door opens on a fun, follow-along Active Blast. Just 3 to 5 minutes, with no planning and no equipment.</p>
-    <div class="btn-row"><a class="btn hm-btn-red" href="{A.SIGNUP}">Join Active Advent, it's free</a><span class="hm-have">Already have an account? <a href="{S.LOGIN}">Log in</a></span></div>
-  </div>
-  <div class="hm-camp-visual">{deco(brush('Swipe 3', 'purple'), 'hm-camp-splash')}
-    <ol class="aa-doors" aria-label="The Active Advent calendar: 15 snowy doors, some open to show festive videos">{doors}</ol></div>
-</div>
-{A.DEFS}''', cls='hm-camp', label='Active Advent')
+# ---- 2. start where you are: six starting points by need ---------------------------------------------------
+# Replaces the Active Advent slot (Ian, 5 Dec 2026: the new site launches after Active Advent ends). From the
+# strategic alignment review (5 Dec 2026): schools can start anywhere, so the homepage routes by need as
+# well as by product. Tiles 4 to 6 go to the Knowledge Hub guide "Creating an active school", which is to be
+# rewritten as the independent whole-school guide before staging.
+GUIDE = '/teacher-knowledge-hub/creating-an-active-school/'
+STARTS = [  # what the visitor wants, one line, link, link text, colour
+    ('More movement in my classroom', 'Short breaks to energise, refocus or settle your class, ready in seconds.', page_of('blasts'), 'Active Blasts', 'red'),
+    ('Make a lesson active', 'Bring movement into maths, English, science and PSHE, with learning still the goal.', page_of('learning'), 'Active Learning', 'purple'),
+    ('Better PE and more confident staff', "A progressive curriculum, and support for teachers who aren't PE specialists.", page_of('pe'), 'Primary PE', 'orange'),
+    ('Help with a school priority', 'Behaviour, engagement or wellbeing: where movement can help, and what else it needs.', GUIDE, 'Our active school guide', 'green'),
+    ('A richer enrichment offer', 'Dance, clubs and memorable experiences that more children want to join.', GUIDE, 'Our active school guide', 'blue'),
+    ('A whole-school approach', "Movement across the school day, led by your school's priorities.", GUIDE, 'Our active school guide', 'pink'),
+]
+tiles = ''.join(f'''<li class="hm-tile" style="--c:var(--{c})"><a href="{href}"><h3><span class="dot" style="background:var(--{c})" aria-hidden="true"></span>{esc(t)}</h3>
+  <p>{esc(line)}</p><span class="hm-go">{esc(go)} →</span></a></li>''' for t, line, href, go, c in STARTS)
+start = f'''<section class="hm-start wrap" id="start" aria-labelledby="start-h">
+<p class="eyebrow">Start where you are</p>
+<h2 id="start-h">What would you like to change?</h2>
+{deco(brush('Line', 'orange'), 'hm-line')}
+<p class="intro">Every school starts somewhere different. Choose what matters to you now. You can build from there.</p>
+<ul class="hm-tiles">{tiles}</ul>
+</section>'''
 
 # ---- 3. what we offer ------------------------------------------------------------------------------------------
 PRODUCTS = [  # key, picture, alt, short description, line, tilt, splash
@@ -206,7 +213,7 @@ COLS = [  # key, header tint, best if you want, what you get, teacher support
      'Lesson guides, flashcards, child-facing videos and online CPD'),
     ('blasts', 'red25', 'Quick movement breaks', f'{C["blasts"]} movement breaks to get your class energised, focused or calm',
      'Short no-prep videos to just press play'),
-    ('school', 'pink25', 'A whole-school approach', 'All four together, plus wellbeing, play and enrichment',
+    ('school', 'pink25', 'A whole-school approach', 'All four together, plus PSHE and wellbeing',
      'Videos, planning and teacher guidance for PE, dance, active lessons, movement breaks, and PSHE and wellbeing'),
 ]
 ROWS = [('Best if you want', 2), ('What you get', 3), ('Teacher support', 4)]
@@ -241,10 +248,10 @@ MOMENTS = [  # purpose, when, colour, outcome, how, product label, link, picture
      'A curriculum-linked dance unit turns the topic into movement, music and performance.', 'Dance', page_of('dance'),
      ('thumb', '1zudrwq13p'), 'imoves dancers performing a Roman god pose in a Romans dance video'),
     ('Be calm', 'After lunch', 'green', 'A calmer, more settled class',
-     'A short breathing, yoga or wellbeing activity changes the pace when the class needs it.', 'PSHE and wellbeing', None,
+     'A short breathing, yoga or wellbeing activity changes the pace when the class needs it.', 'PSHE and wellbeing in Active Learning', page_of('learning'),
      ('img', 'be-calm.png'), 'imoves Be Calm resources: breathing, yoga and managing emotions'),
     ('Play', 'Breaktime', 'pink', 'More children joining in at play',
-     'Simple games give children who usually hang back an easy way to join in. [In development: confirm what is available now]', 'Active School', page_of('school'),
+     'Simple zones and games give children who usually hang back an easy way to join in.', 'Ideas for active breaktimes', GUIDE,
      None, ''),
 ]
 SPLASH = {'red': 'Swipe 2', 'purple': 'Swipe 5', 'orange': 'Swipe 1', 'blue': 'Swipe 4', 'green': 'Swipe 3', 'pink': 'Swipe 3'}
@@ -256,7 +263,8 @@ for i, (purpose, when, col, outcome, how, prod, href, p, alt) in enumerate(MOMEN
                  f'<span class="hm-purpose">{esc(purpose)}</span><span class="hm-when">{esc(when)}</span></button>')
     pict = (f'<span class="hm-m-img">{media(p, alt)}</span>' if p else
             f'<div class="hm-m-none"><p>{ph("[Real imoves breaktime photo, to supply]")}</p></div>')
-    link = f'<a href="{href}">With {esc(prod)}</a>' if href else f'<span class="hm-nolink">With {esc(prod)}</span>'
+    label = prod if href == GUIDE else f'With {prod}'   # the play moment links to advice, not a product
+    link = f'<a href="{href}">{esc(label)}</a>' if href else f'<span class="hm-nolink">With {esc(prod)}</span>'
     mpanels.append(f'''<div class="hm-mpanel" role="tabpanel" id="mt-panel{i}" aria-labelledby="mt-tab{i}"{"" if on else " hidden"}>
   <div class="hm-m-media">{deco(brush(SPLASH[col], col), 'hm-m-splash')}{pict}</div>
   <div class="hm-m-text"><p class="hm-m-meta"><span class="dot" style="background:var(--{col})" aria-hidden="true"></span>{esc(purpose)} · {esc(when)}</p>
@@ -265,12 +273,12 @@ for i, (purpose, when, col, outcome, how, prod, href, p, alt) in enumerate(MOMEN
 </div>''')
 moments = S.band('pink25', f'''
 <div class="hm-m-head">
-  <div class="hm-m-title"><p class="eyebrow">Why movement matters</p><h2 id="day-h">Different moments.<br>Different movement.</h2>{deco(brush('Line', 'pink'), 'hm-line')}</div>
+  <div class="hm-m-title"><p class="eyebrow">Use the moments already there</p><h2 id="day-h">Right moment.<br>Right movement.</h2>{deco(brush('Line', 'pink'), 'hm-line')}</div>
   <div class="hm-stat">{circle('purple', '1 in 4')}<p><strong>More than 1 in 4 children do less than 30 active minutes a day.</strong> Schools are asked to provide 30 every day. <span class="src">Sport England Active Lives 2024–25; government guidance</span></p></div>
 </div>
 <div class="hm-mtabs" role="tablist" aria-label="Moments in the school day">{"".join(mtabs)}</div>
 <div class="hm-mpanels">{"".join(mpanels)}</div>
-<p class="hm-tool">Movement is a tool, not another task to fit in.</p>''', cls='hm-moments', id='day', label='Different moments. Different movement.')
+<p class="hm-tool">Movement is a tool, not another task to fit in.</p>''', cls='hm-moments', id='day', label='Right moment. Right movement.')
 
 # ---- 6. teacher support ------------------------------------------------------------------------------------
 STEPS = ['Lead a whole-class dance lesson', 'Understand how to teach effectively using music',
@@ -335,11 +343,11 @@ more = f'''<section class="hm-more wrap" aria-label="More from imoves">
 # ---- 10. final band (shared), straight into the footer, and the phone trial bar (shared) ----------------------
 final = S.final_band('Try imoves free for 28 days', 'Every resource, for every teacher in your school. No card needed [confirm trial terms].',
                      [S.btn_trial('Start your free trial'), S.btn_demo(on_dark=True)],
-                     note=f'Not ready yet? <strong>Join our free teacher community</strong> for free resources and campaigns like Active Advent. {ph("[Offer to confirm]")}',
+                     note='Not ready yet? <a href="/teacher-knowledge-hub/"><strong>Explore free guidance in our Knowledge Hub</strong></a>.',
                      visual=deco(brush('Swipe 3', 'pink'), 'fb-deco') + pic('cpd-laughing.png', 'Teachers laughing together at an imoves training day', 'fb-img')
                      + deco(BR + 'circle-pink.svg', 'hm-fb-circle'))
 
-body = hero + campaign + offer + moments + compare + teach + trust + S.member_benefits() + more + final
+body = hero + start + offer + moments + compare + teach + trust + S.member_benefits() + more + final
 head_extra = META + SCHEMA + f'<link rel="stylesheet" href="{S.bust("/home/home.css")}">'
 open(OUT, 'w', encoding='utf-8').write(S.page(TITLE, DESC, body, canonical=CANONICAL, extra_head=head_extra, footer_joined=True,
                                               extra_end=S.trial_bar('imoves', S.TRIAL)

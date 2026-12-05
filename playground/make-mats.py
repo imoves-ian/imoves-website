@@ -104,6 +104,7 @@ brings = S.band('lilac', f'''
 <p class="intro">We can provide our complete Active School programme or focus on particular areas, such as PE, Dance or Active Learning, depending on what your schools need.</p>
 <ul class="brings">{brings_html}</ul>
 <div class="brings-foot"><p><strong>Usage reports for each school and across your group</strong> show how imoves is being used and where schools may need more help. They show engagement, not measured activity levels.</p>
+<p>For school leads and champions: <a href="/teacher-knowledge-hub/creating-an-active-school/">our free guide to creating an active school →</a></p>
 <p class="mt-tool">Movement is a tool, not another task to fit in.</p></div>''', cls='mt-brings', label='What imoves brings')
 
 # ---- 4. trusted by schools ----------------------------------------------------------------------------
