@@ -14,8 +14,8 @@ Pictures: every photo on the canvas is already on the live site (matched by file
 copied into site/home/img (with WebP) and site/video/thumbs. The Active Advent section was removed on
 5 Dec 2026 (Ian: the new site launches after Active Advent ends); "Start where you are" takes its place.
 Brush marks are the brand masters in brand/brush-graphics,
-recoloured only by their fill, written to site/home/deco. The hero video is still to be confirmed,
-so the hero shows its still with the placeholder and plays nothing (same rule as Active School).
+recoloured only by their fill, written to site/home/deco. The hero plays the imoves showreel
+(Main_Showreel, on Cloudflare Stream) with the design's classroom still as its poster.
 On phones the desktop wording is used throughout (handover rule); the phone board's layouts (the
 comparison as one card with buttons, the moments and the quotes one at a time) are built in.
 
@@ -24,6 +24,7 @@ Before this page existed, / was the list of what is in the Playground; that list
 """
 import html, os, re, shutil, subprocess
 import shared as S
+from PIL import Image
 from shared import esc, ph
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,6 +88,8 @@ def _assets():
     return sizes
 
 SIZES = _assets()
+for _n in ('play-zones.png',):   # supplied by Ian (9 Dec 2026), stored in site/home/img with its WebP
+    SIZES[_n] = Image.open(os.path.join(SITE, 'home', 'img', _n)).size
 
 # ---- brush marks: brand masters recoloured by their fill only ---------------------------------------------
 HEX = {'purple': '#702F8A', 'red': '#E03C31', 'pink': '#F65275', 'orange': '#F68D2E', 'blue': '#0085CA', 'green': '#05A445',
@@ -125,6 +128,13 @@ P = S.F['packages']
 def page_of(k): return P[k]['page']
 
 # ---- 1. hero ---------------------------------------------------------------------------------------------
+# The hero plays the imoves showreel (Wistia awn6tkd1mu, "Main_Showreel", already on Cloudflare Stream; Ian,
+# 9 Dec 2026). Its own thumbnail is a generic "Watch this short video" card, so the design's classroom still is
+# the poster. It is above the fold, so the poster is not lazy-loaded.
+import json as _json
+VMAP = _json.load(open(os.path.join(ROOT, 'tools', 'video-stream-map.json'), encoding='utf-8'))
+hero_video = S.video(VMAP['awn6tkd1mu']['uid'], 'see imoves in a real classroom',
+                     IMG + 'class-following-video.png', IMG + 'class-following-video.webp', colour='orange').replace(' loading="lazy"', '', 1)
 hero = S.band('purple', f'''
 <div class="hm-hero-grid">
   <p class="hm-kicker">Active schools. Richer school days.</p>
@@ -135,8 +145,8 @@ hero = S.band('purple', f'''
   <div class="hm-afpe">{S.afpe_badge()}{S.afpe_line()}</div>
   <div class="hm-hero-visual">
     {deco(brush('Swipe 2', 'pink'), 'hm-hero-splash')}{deco(brush('Fly', 'orange'), 'hm-hero-fly')}
-    <figure class="hm-hero-video">{pic('class-following-video.png', 'A class following an imoves movement video in their classroom', lazy=False)}
-      <figcaption>See imoves in a real classroom {ph('[2 min, video to confirm]')}</figcaption></figure>
+    <figure class="hm-hero-video">{hero_video}
+      <figcaption>See imoves in a real classroom</figcaption></figure>
   </div>
 </div>''', cls='hm-hero', label='Make every school day more active')
 
@@ -252,7 +262,7 @@ MOMENTS = [  # purpose, when, colour, outcome, how, product label, link, picture
      ('img', 'be-calm.png'), 'imoves Be Calm resources: breathing, yoga and managing emotions'),
     ('Play', 'Breaktime', 'pink', 'More children joining in at play',
      'Simple zones and games give children who usually hang back an easy way to join in.', 'Ideas for active breaktimes', GUIDE,
-     None, ''),
+     ('img', 'play-zones.png'), 'An imoves play zones plan for the playground: ball sports, dance, circuits and themed games zones inside a running track, with the Sharks and Sailors and Rock Paper Scissors game cards'),
 ]
 SPLASH = {'red': 'Swipe 2', 'purple': 'Swipe 5', 'orange': 'Swipe 1', 'blue': 'Swipe 4', 'green': 'Swipe 3', 'pink': 'Swipe 3'}
 mtabs, mpanels = [], []

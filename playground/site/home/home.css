@@ -27,6 +27,8 @@
 .hm-hero-splash{position:absolute;left:-8%;top:-14%;width:116%;height:auto;z-index:0;opacity:.9}
 .hm-hero-fly{position:absolute;right:-10%;bottom:-6%;width:52%;height:auto;z-index:0}
 .hm-hero-video{position:relative;z-index:1;margin:0}
+.hm-hero-video .cf-video{border-radius:18px;box-shadow:0 0 0 7px #fff,0 20px 40px rgba(35,31,32,.3);transform:rotate(1.5deg)}
+.hm-hero-video .cf-video img{border-radius:18px;box-shadow:none;transform:none}
 .hm-hero-video img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 0 0 7px #fff,0 20px 40px rgba(35,31,32,.3);transform:rotate(1.5deg)}
 .hm-hero-video figcaption{margin:26px 0 0;font-size:1.06rem;font-weight:600;text-align:center}
 
