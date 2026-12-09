@@ -10,6 +10,7 @@ Three distinct offers, never blurred:
   - the Primary Dance CPD course, online, purchased separately;
   - professional development beyond the workshop, built into the subscriptions.
 
+P0.78 (9 Dec, Ian): one hero button; the subscription section is about the online CPD in every subscription.
 P0.77 (9 Dec, Ian): hero line without "and school leaders"; Ian's online course picture; the Dance workshop photo approved; no links under the final band's buttons.
 P0.76 (9 Dec, Ian): shorter hero copy; four workshops (Pilates removed), four across, one enquiry button under
 them; Ian's photos for PE (IMG_0299) and Active School (Fenstanton), the old Active School photo now on
@@ -71,7 +72,7 @@ hero = S.band('peach', f'''
     {deco(DECO + 'line-purple.svg', 'tt-underline')}
     <p class="lede">Hands-on training that helps teachers teach PE, dance and wellbeing with confidence.</p>
     <p class="lede-2">Led by Imogen Buxton-Pickles and Ryan Smith, for INSET days, PE conferences, cluster meetings and subject leader training.</p>
-    <div class="btn-row" id="hero-cta">{S.btn_trial('Enquire about a workshop', href=ENQ)}{S.btn_demo('Explore our workshops', href='#workshops')}</div>
+    <div class="btn-row" id="hero-cta">{S.btn_trial('Enquire about a workshop', href=ENQ)}</div>
   </div>
   <div class="tt-hero-visual">
     {deco(DECO + 'fly-orange.svg', 'tt-hero-fly')}
@@ -168,18 +169,17 @@ steps = ''.join(f'<li>{S.num(i, c)}<strong>{esc(t)}</strong></li>' for i, (t, c)
 beyond = S.band('peach', f'''
 <div class="by-grid">
   <div class="by-copy">
-    <p class="eyebrow"><span class="dot c-purple" aria-hidden="true"></span>Included in your subscription</p>
-    <h2 id="by-h">Professional development beyond the workshop</h2>
+    <p class="eyebrow"><span class="dot c-purple" aria-hidden="true"></span>Online training</p>
+    <h2 id="by-h">Online CPD in every subscription</h2>
     <p class="by-big"><span>We can’t train every member of staff for every moment.</span><span>We can support them in every moment.</span></p>
-    <p>Formal CPD is a valuable way to develop teachers’ knowledge, skills and confidence. But teachers also need support when they’re back in the classroom, putting that knowledge into practice.</p>
-    <p>That’s why imoves builds professional learning and practical teaching guidance directly into its programmes.</p>
+    <p>Every imoves subscription includes online CPD for every teacher in your school: short CPD videos and practical teaching guidance that sit beside the lessons, ready whenever staff need them.</p>
     <ol class="by-steps" aria-label="Learn, prepare, teach, review">{steps}</ol>
-    <p>Through short CPD videos, clear lesson structures, demonstrations and practical guidance, teachers can continue developing their skills and confidence through the process of teaching itself.</p>
-    <p>Teachers can access this support whether or not they have attended a formal CPD session.</p>
+    <p>Teachers learn at their own pace, then prepare, teach and review with clear lesson structures and demonstrations, building their skills and confidence through teaching itself.</p>
+    <p>No workshop needed: the online CPD is there from day one of your subscription.</p>
     <p><a class="more" href="{S.PRICING}">See what’s included in each subscription →</a></p>
   </div>
   <div class="by-visual">{pic('resources-devices', 'imoves teaching resources on a computer, tablet and phone', 1000, 991, 'by-img', ext='png')}</div>
-</div>''', cls='tt-beyond', id='beyond', label='Professional development beyond the workshop')
+</div>''', cls='tt-beyond', id='online-cpd', label='Online CPD in every subscription')
 
 # ---- 7. the knowledge behind the confidence (tabs kept from P0.59) ------------------------------------------
 STEP_C = [('purple', 1), ('orange', 2), ('pink', 3)]
