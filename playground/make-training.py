@@ -10,7 +10,12 @@ Three distinct offers, never blurred:
   - the Primary Dance CPD course, online, purchased separately;
   - professional development beyond the workshop, built into the subscriptions.
 
-Nine sections: hero; five workshops; training that fits your school or event; meet your trainers; the
+P0.76 (9 Dec, Ian): shorter hero copy; four workshops (Pilates removed), four across, one enquiry button under
+them; Ian's photos for PE (IMG_0299) and Active School (Fenstanton), the old Active School photo now on
+Wellbeing; no guide link on the card; Ryan's new photo; the two statements on two lines each; the "What can
+I do now?" card on its own, one line per question.
+
+Nine sections: hero; four workshops; training that fits your school or event; meet your trainers; the
 online course; professional development beyond the workshop; the knowledge behind the confidence (the two
 teaching-example tabs, kept); teacher feedback; discuss your training requirements (support@imoves.com
 and Book a call with Imogen, the shared final band). Copy is the review's, word for word, except:
@@ -18,7 +23,7 @@ workshop titles in sentence case (brand rule) and Imogen as "Founder" (Ian, 2 De
 
 Pictures: the review's photos are on Ian's Google Drive, which this session can't reach. Until he
 attaches them, the closest photos already on the page stand in, each marked by a placeholder caption.
-The Pilates picture is the slide supplied in the review; Ryan's photo is the one on About us.
+Ryan's photo is the one Ian supplied on 9 Dec; Imogen's stays the 222px one until a larger round photo arrives.
 
 Title, meta description, social tags and structured data are copied unchanged from the live page on
 `main`. No prices, no Sheffield Hallam evidence (Ian, 2 Dec), no Gymnastics workshop.
@@ -43,7 +48,6 @@ IMG, DECO = f'/{SLUG}/img/', f'/{SLUG}/deco/'
 ENQ = '#enquire'
 EMAIL = 'support@imoves.com'
 COURSE = 'https://primarydancecpd.imoves.com/'
-GUIDE = '/teacher-knowledge-hub/creating-an-active-school/'
 DRIVE = '[Photo: Ian’s image from Google Drive to add]'
 
 def pic(name, alt='', w=800, h=450, cls='', lazy=True, ext='jpg'):
@@ -64,8 +68,8 @@ hero = S.band('peach', f'''
     <h1 class="headline">Practical CPD for primary schools</h1>
     <p class="subline">Building confidence that carries into the classroom.</p>
     {deco(DECO + 'line-purple.svg', 'tt-underline')}
-    <p class="lede">Practical, hands-on training to help primary school teachers and school leaders develop the knowledge, skills and confidence to teach PE, dance and wellbeing, and make physical activity part of everyday school life.</p>
-    <p class="lede-2">Delivered by experienced primary education specialists Imogen Buxton-Pickles and Ryan Smith, our workshops are ideal for school INSET days, PE conferences, cluster meetings and subject leader training.</p>
+    <p class="lede">Hands-on training that helps teachers and school leaders teach PE, dance and wellbeing with confidence.</p>
+    <p class="lede-2">Led by Imogen Buxton-Pickles and Ryan Smith, for INSET days, PE conferences, cluster meetings and subject leader training.</p>
     <div class="btn-row" id="hero-cta">{S.btn_trial('Enquire about a workshop', href=ENQ)}{S.btn_demo('Explore our workshops', href='#workshops')}</div>
   </div>
   <div class="tt-hero-visual">
@@ -87,38 +91,33 @@ WORKSHOPS = [
      'Helping teachers and PE leads deliver an inclusive, progressive, child-centred PE curriculum that engages and challenges every child.',
      ['Developing children’s movement competence.', 'Teaching rules, strategies and tactics.', 'Planning, delivering and assessing PE.',
       'Developing children’s physical, personal and social skills.'],
-     'pe-training', 'School staff practising movements together at an imoves PE workshop', 500, 281, 'orange', True, ''),
+     'pe-workshop-balloons', 'Teachers jumping and catching balls and balloons at an imoves PE workshop', 1000, 750, 'orange', False, ''),
     ('Creating a truly active school',
      'Helping schools make physical activity part of everyday school life in a way that supports teachers, rather than adding to their workload.',
      ['Understanding how movement supports learning and wellbeing.', 'Choosing the right movement for the right moment.',
       'Embedding active learning and movement breaks.', 'Creating opportunities for active play.',
       'Seven practical teaching methods staff can use straight away.'],
-     'whole-staff', 'A whole staff team moving together during imoves whole-school training', 800, 450, 'purple', True,
-     f'<a class="ws-guide" href="{GUIDE}">Read our guide to creating an active school →</a>'),
+     'fenstanton-playground', 'Children playing a hoop game together in a circle on the school playground', 1000, 750, 'purple', False, ''),
     ('Supporting children’s mental health and wellbeing',
      'Practical activities and teaching approaches that help school staff support children’s emotional, social and physical wellbeing.',
      ['Developing children’s confidence and resilience.', 'Building positive relationships and healthy friendships.',
       'Helping children understand and manage their emotions.', 'Encouraging healthy lifestyle habits.', 'Supporting PSHE and RSHE teaching.'],
-     '', '', 0, 0, 'blue', True, ''),
-    ('Teaching Pilates to primary-aged children',
-     'Helping teachers use simple Pilates-inspired activities to develop children’s core strength, posture and movement skills.',
-     ['Developing agility, balance and coordination.', 'Supporting core strength and functional movement.',
-      'Introducing accessible Pilates activities.', 'Using Pilates within PE and the classroom.'],
-     'pilates-benefits', 'An imoves training slide on the benefits of yoga and Pilates for children', 715, 401, 'green', False, ''),
+     'whole-staff', 'A whole staff team moving together during imoves whole-school wellbeing training', 800, 450, 'blue', False, ''),
 ]
+
 cards = ''
 for i, (t, line, outs, img, alt, w, h, c, standin, extra) in enumerate(WORKSHOPS, 1):
     media = pic(img, alt, w, h, 'ws-img') if img else f'<div class="ws-img ws-noimg" role="img" aria-label="Photo to add">{ph(DRIVE)}</div>'
     note = f'<p class="ws-standin">{ph(DRIVE)}</p>' if standin and img else ''
     cards += (f'<article class="ws c-{c}" id="workshop-{i}"><div class="ws-media">{media}{note}</div><div class="ws-body">'
               f'<h3>{esc(t)}</h3><p>{esc(line)}</p><p class="ws-k">Staff will learn</p>'
-              f'<ul class="ws-outs">{"".join(f"<li>{esc(o)}</li>" for o in outs)}</ul>'
-              f'<p class="ws-cta"><a class="btn btn-primary" href="{ENQ}">Enquire about this workshop</a>{extra}</p></div></article>')
+              f'<ul class="ws-outs">{"".join(f"<li>{esc(o)}</li>" for o in outs)}</ul></div></article>')
 workshops = f'''<section class="tt-workshops wrap" id="workshops" aria-labelledby="ws-h">
 <p class="eyebrow"><span class="dot c-orange" aria-hidden="true"></span>Face-to-face CPD</p>
 <h2 id="ws-h">Our practical CPD workshops</h2>
-<p class="intro">Five hands-on workshops, each delivered in person by our trainers. Staff learn by doing, and leave with ideas they can use straight away.</p>
+<p class="intro">Four hands-on workshops, each delivered in person by our trainers. Staff learn by doing, and leave with ideas they can use straight away.</p>
 <div class="ws-grid">{cards}</div>
+<p class="ws-one">{S.btn_trial('Enquire about a workshop', href=ENQ)}</p>
 </section>'''
 
 # ---- 3. training that fits ---------------------------------------------------------------------------
@@ -139,12 +138,11 @@ fit = S.band('lilac', f'''
 # ---- 4. meet your trainers -----------------------------------------------------------------------------
 TRAINERS = [
     ('imogen', 'Imogen Buxton-Pickles', 'Founder of imoves and primary dance education specialist',
-     'With over 20 years of experience supporting primary dance education, Imogen specialises in helping non-specialist teachers develop their understanding of musicality, creative movement and effective teaching approaches, making dance accessible to every teacher and child.', 222, 222),
-    ('ryan', 'Ryan Smith', 'Primary educator and PE specialist',
-     'Experienced primary educator, former deputy headteacher, PE specialist and BBC Live Lessons presenter, Ryan brings first-hand experience of the challenges facing primary teachers and school leaders, with a focus on inclusive PE, increasing children’s physical activity and embedding practical approaches across the school day.', 400, 400)]
-trainers = ''.join(f'<article class="trainer">{pic(k, n, w, h, "trainer-img")}<div><h3>{esc(n)}</h3><p class="trainer-role">{esc(r)}</p><p>{esc(b)}</p>'
-                   f'<p class="ws-standin">{ph("[Photo: " + n.split()[0] + "’s image from Google Drive to add]")}</p></div></article>'
-                   for k, n, r, b, w, h in TRAINERS)
+     'With over 20 years of experience supporting primary dance education, Imogen specialises in helping non-specialist teachers develop their understanding of musicality, creative movement and effective teaching approaches, making dance accessible to every teacher and child.', 222, 222, 'jpg'),
+    ('ryan-circle', 'Ryan Smith', 'Primary educator and PE specialist',
+     'Experienced primary educator, former deputy headteacher, PE specialist and BBC Live Lessons presenter, Ryan brings first-hand experience of the challenges facing primary teachers and school leaders, with a focus on inclusive PE, increasing children’s physical activity and embedding practical approaches across the school day.', 400, 400, 'png')]
+trainers = ''.join(f'<article class="trainer">{pic(k, n, w, h, "trainer-img" + (" ringed" if ext == "png" else ""), ext=ext)}<div><h3>{esc(n)}</h3><p class="trainer-role">{esc(r)}</p><p>{esc(b)}</p></div></article>'
+                   for k, n, r, b, w, h, ext in TRAINERS)
 meet = f'''<section class="tt-trainers wrap" id="trainers" aria-labelledby="tr-h">
 <p class="eyebrow"><span class="dot c-pink" aria-hidden="true"></span>Who delivers the training</p>
 <h2 id="tr-h">Meet your trainers</h2>
@@ -171,7 +169,7 @@ beyond = S.band('peach', f'''
   <div class="by-copy">
     <p class="eyebrow"><span class="dot c-purple" aria-hidden="true"></span>Included in your subscription</p>
     <h2 id="by-h">Professional development beyond the workshop</h2>
-    <p class="by-big">We can’t train every member of staff for every moment. We can support them in every moment.</p>
+    <p class="by-big"><span>We can’t train every member of staff for every moment.</span><span>We can support them in every moment.</span></p>
     <p>Formal CPD is a valuable way to develop teachers’ knowledge, skills and confidence. But teachers also need support when they’re back in the classroom, putting that knowledge into practice.</p>
     <p>That’s why imoves builds professional learning and practical teaching guidance directly into its programmes.</p>
     <ol class="by-steps" aria-label="Learn, prepare, teach, review">{steps}</ol>
@@ -189,12 +187,12 @@ TABS = [
         ('The worry', '“I have two left feet.” Many teachers fear they can’t hear the beat, or that they’ll have to perform in front of their class.'),
         ('What teachers learn', 'How dance music is built: a steady beat counted in eights, with ‘the 1’ starting each phrase. Four eights make a 32-count phrase, the frame for a whole dance. Then the six movement principles children use to create.'),
         ('How it works in the lesson', 'Purpose-made music makes the beat and ‘the 1’ easy to hear. Professional dancers model the moves, so the teacher can watch, guide and help children create and perform.')],
-     'The teacher guides the learning. The children do the dancing.'),
+     ['The teacher guides the learning.', 'The children do the dancing.']),
     ('school', 'Whole school: the right movement for the moment', [
         ('The worry', '“There just isn’t time to fit anything else in.”'),
         ('What staff learn', 'To treat movement as a tool with a purpose (to learn, focus, regulate or build a skill) and match it to the moment, from a two-minute reset to a full active lesson.'),
         ('How it works in school', 'PE leads and champions help colleagues answer one practical question: “What can I do now?” Ready-to-use activities mean any member of staff can act straight away.')],
-     'Movement is a tool, not another task to fit in.')]
+     ['Movement is a tool, not another task to fit in.'])]
 PRINCIPLES = ['Travel', 'Turn', 'Jump', 'Stillness', 'Levels', 'Gesture']
 NOW = [('Who?', ['Teacher', 'TA', 'Lunchtime staff', 'Club leader']), ('Where?', ['Classroom', 'Hall', 'Playground']),
        ('How long?', ['2 mins', '5 mins', '20 mins', 'Full lesson']), ('What for?', ['Learn', 'Focus', 'Regulate', 'Move', 'Build a skill'])]
@@ -207,9 +205,8 @@ dance_visual = (f'<figure class="phrase">{pic("phrase-32-count", "The imoves 32-
                 f'<ol class="blocks" aria-hidden="true">{blocks}</ol>'
                 f'<figcaption>From our dance training: four blocks of eight counts make a 32-count phrase. <span class="phone-only">The circled count is ‘the 1’, where every phrase starts.</span></figcaption></figure>'
                 f'<p class="princ"><strong>Six movement principles:</strong>{"".join(f"<span>{esc(p)}</span>" for p in PRINCIPLES)}</p>')
-now = ''.join(f'<li><strong>{esc(k)}</strong>{"".join(f"<span>{esc(v)}</span>" for v in vs)}</li>' for k, vs in NOW)
-school_visual = (f'<div class="now"><p class="now-q">“What can I do now?”</p><p>The practical question every member of staff asks. We help them answer it.</p><ul>{now}</ul></div>'
-                 f'{pic("staff-joining-in", "School staff joining in during an imoves whole-school training session", cls="now-img")}')
+now = ''.join(f'<li><strong>{esc(k)}</strong><span class="chips">{"".join(f"<span>{esc(v)}</span>" for v in vs)}</span></li>' for k, vs in NOW)
+school_visual = (f'<div class="now"><p class="now-q">“What can I do now?”</p><p>The practical question every member of staff asks. We help them answer it.</p><ul>{now}</ul></div>')
 tabs, panels = [], []
 for i, (k, label, stps, phil) in enumerate(TABS):
     sel = i == 0
@@ -218,7 +215,7 @@ for i, (k, label, stps, phil) in enumerate(TABS):
     st = ''.join(f'<li>{S.num(n, c)}<span><strong>{esc(t)}</strong>{esc(d)}</span></li>' for (t, d), (c, n) in zip(stps, STEP_C))
     panels.append(f'<div role="tabpanel" class="k-panel" id="kp-{k}" aria-labelledby="kt-{k}"{"" if sel else " hidden"}>'
                   f'<div class="k-visual">{dance_visual if k == "dance" else school_visual}</div>'
-                  f'<div class="k-text"><ol class="k-steps">{st}</ol><p class="phil">{esc(phil)}</p></div></div>')
+                  f'<div class="k-text"><ol class="k-steps">{st}</ol><p class="phil">{"".join(f"<span>{esc(x)}</span>" for x in phil)}</p></div></div>')
 inside = f'''<section class="tt-inside" id="inside" aria-labelledby="in-h"><div class="wrap">
 <div class="in-head"><div><p class="eyebrow"><span class="dot c-pink" aria-hidden="true"></span>Inside our training</p>
 <h2 id="in-h">The knowledge behind the confidence</h2></div>
