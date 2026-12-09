@@ -8,18 +8,18 @@
 .hm-btn-purple{background:var(--purple);border-color:var(--purple);color:#fff}
 
 /* 1. hero: purple, straight on from the header */
-.hm-hero{margin-top:-24px;padding:56px 0 80px}
+.hm-hero{margin-top:-24px;padding:56px 0 32px}
 .hm-hero::before{content:none}
 .hm-hero{overflow-x:clip}
-.hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:64px;row-gap:18px;
+.hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:64px;row-gap:0;
   grid-template-areas:". v" "k v" "h v" "u v" "l v" "c v" "a v" ". v";grid-template-rows:1fr auto auto auto auto auto auto 1fr}
-.hm-kicker{grid-area:k;margin:0 0 -6px;font-size:var(--fs-kicker);font-weight:600;line-height:1.2;color:#fff}
+.hm-kicker{grid-area:k;margin:0 0 12px;font-size:var(--fs-kicker);font-weight:600;line-height:1.2;color:#fff}
 .hm-h1{grid-area:h;margin:0;font-size:var(--fs-hero);line-height:1.02;color:#fff}
-.hm-hero-line{grid-area:u;width:340px;height:11px;margin:-4px 0 0}
-.hm-lede{grid-area:l;margin:0;font-size:var(--fs-lede);line-height:1.45;font-weight:500}
-.hm-hero-cta{grid-area:c;gap:16px;margin-top:4px}
+.hm-hero-line{grid-area:u;width:340px;height:11px;margin:14px 0 0}
+.hm-lede{grid-area:l;margin:18px 0 0;font-size:var(--fs-lede);line-height:1.45;font-weight:500}
+.hm-hero-cta{grid-area:c;gap:16px;margin-top:22px}
 .hm-hero-cta .btn{min-height:56px;font-size:1.2rem;font-weight:700}
-.hm-afpe{grid-area:a;display:flex;align-items:center;gap:16px;margin-top:12px}
+.hm-afpe{grid-area:a;display:flex;align-items:center;gap:16px;margin-top:30px}
 .hm-afpe .afpe-logo{height:76px;width:auto;border-radius:12px}
 .hm-afpe p{margin:0;font-weight:700;font-size:1.125rem;line-height:1.25}
 .hm-afpe p span{display:block;font-size:.95rem;font-weight:500}
@@ -36,7 +36,8 @@
 .hm-start{padding-top:56px;padding-bottom:40px}
 .hm-start h2{margin:0;font-size:var(--fs-h2);line-height:1.08}
 .hm-start .intro{margin-top:10px}
-.hm-tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hm-tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hm-tile:last-child{grid-column:span 2}
 .hm-tile a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:22px 22px 20px 22px;border-radius:20px;background:#fff;
   color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 2px var(--purple50),0 6px 16px rgba(35,31,32,.06);border-top:8px solid var(--c)}
 .hm-tile a:hover,.hm-tile a:focus-visible{box-shadow:inset 0 0 0 2px var(--c),0 10px 22px rgba(35,31,32,.12)}
@@ -48,7 +49,7 @@
 .hm-offer{padding-top:24px;padding-bottom:24px}
 .hm-offer h2{margin:0;font-size:var(--fs-h2);line-height:1.04}
 .hm-offer .intro{margin-top:14px}
-.hm-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;align-items:start;margin-top:30px}
+.hm-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;align-items:stretch;margin-top:30px}
 .hm-card{display:flex;flex-direction:column;gap:8px}
 .hm-card-media{position:relative;margin:12px 0 16px}
 .hm-card-splash{position:absolute;left:-12%;top:-16%;width:124%;height:auto;z-index:0;opacity:.3}
@@ -59,7 +60,7 @@
 .hm-card h3 .dot{width:15px;height:15px}
 .hm-card p{margin:0;font-size:1.06rem}
 .hm-card .hm-card-desc{font-size:1rem;font-weight:700;color:var(--purple)}
-.hm-card a{font-weight:700;margin-top:4px}
+.hm-card a{font-weight:700;margin-top:auto;padding-top:4px}
 .hm-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:30px 0 22px}
 .hm-bars span{height:8px;border-radius:4px}
 .hm-school{position:relative;display:flex;flex-wrap:wrap;gap:44px;align-items:center;background:var(--pink25);border-radius:30px;padding:40px 44px}
@@ -77,7 +78,7 @@
 .hm-school-circle{position:absolute;z-index:2;left:-28px;bottom:-24px;width:82px;height:77px}
 
 /* 4. which is right for your school? */
-.hm-compare{padding:56px 0 72px}
+.hm-compare{padding:48px 0 32px}
 .hm-compare h2{margin:0 0 24px}
 .hm-table-wrap{background:#fff;border-radius:20px;overflow:hidden}
 .hm-table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -93,7 +94,7 @@
 .hm-every{margin:24px 0 0;font-size:1.125rem;text-align:center}
 
 /* 5. different moments, different movement */
-.hm-moments{padding:40px 0 64px}
+.hm-moments{padding:40px 0 32px}
 .hm-m-head{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-end}
 .hm-m-title{flex:1 1 520px}
 .hm-m-title h2{margin:0;font-size:var(--fs-h2);line-height:1.02}
@@ -137,20 +138,15 @@
 .hm-teach-swirl{position:absolute;z-index:3;left:6px;bottom:-6px;width:110px;height:auto}
 .hm-teach-copy{flex:1 1 540px;display:flex;flex-direction:column;gap:18px}
 .hm-teach-copy h2{margin:0;font-size:var(--fs-h2);line-height:1.06}
-.hm-when2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.hm-when2 > div{border-top:5px solid var(--c);padding-top:10px}
-.hm-when2 h3{margin:0;font-size:1.31rem}
-.hm-when2 p{margin:4px 0 0;font-size:1.06rem}
 .hm-dance-box{background:var(--blue25);border-radius:22px;padding:20px 22px}
 .hm-dance-h{margin:0 0 10px;font-size:1.125rem;font-weight:700;color:var(--purple)}
-.hm-dance-box ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.hm-dance-box ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
 .hm-dance-box li{display:flex;gap:10px;align-items:center;font-weight:600}
 .hm-dance-box .brush-num{flex:none}
 .hm-teach .btn-row{gap:22px}
-.hm-cpd-link{font-weight:700}
 
 /* 7. why primary schools trust imoves */
-.hm-trust{padding:64px 0 72px}
+.hm-trust{padding:56px 0 32px}
 .hm-trust h2{margin:0 0 32px;font-size:var(--fs-h2)}
 .hm-trust-grid{display:grid;grid-template-columns:2.4fr 1fr;gap:24px}
 .hm-research{display:flex;gap:28px;align-items:center;background:#fff;border-radius:26px;padding:30px 34px}
@@ -207,6 +203,9 @@
 }
 @media (max-width:900px){
   .hm-hero-grid{grid-template-columns:1fr;grid-template-areas:"k" "h" "u" "l" "v" "c" "a";grid-template-rows:none;row-gap:14px}
+  .hm-kicker,.hm-lede,.hm-hero-cta{margin:0}
+  .hm-hero-line{margin:-4px 0 0}
+  .hm-afpe{margin-top:12px}
   .hm-hero-visual{margin:8px 0}
   .hm-table-wrap{display:none}
   .hm-cmp-phone{display:flex;flex-direction:column;gap:10px;background:var(--pale);border-radius:22px;padding:18px 16px}
@@ -234,7 +233,7 @@
 
 /* phone */
 @media (max-width:640px){
-  .hm-hero{padding:22px 0 52px}
+  .hm-hero{padding:22px 0 24px}
   .hm-h1{font-size:var(--fs-hero)}
   .hm-hero-line{width:230px;height:8px}
   .hm-lede{font-size:var(--fs-lede)}
@@ -278,13 +277,10 @@
   .hm-m-step{display:flex}
   .hm-tool{font-size:1.31rem}
   .hm-teach{gap:24px;padding-top:40px;padding-bottom:24px}
-  .hm-when2{grid-template-columns:1fr;gap:10px}
-  .hm-when2 > div{border-top:0;border-left:5px solid var(--c);padding:0 0 0 12px}
   .hm-dance-box{padding:16px;border-radius:20px}
   .hm-dance-box ol{grid-template-columns:1fr;gap:8px}
   .hm-teach .btn-row{flex-direction:column;align-items:stretch;gap:10px}
-  .hm-cpd-link{text-align:center}
-  .hm-trust{padding:40px 0 48px}
+  .hm-trust{padding:40px 0 24px}
   .hm-trust h2{margin-bottom:14px}
   .hm-research{flex-direction:column;gap:10px;padding:18px;border-radius:20px;align-items:flex-start}
   .hm-big{width:104px;height:97px}
@@ -309,3 +305,12 @@
   .hm-more-card picture,.hm-more-card > img{display:none}
   .hm-more-h{font-size:1.125rem}
 }
+
+/* teacher support: two kinds of support (Imogen, 9 Dec 2026) */
+.hm-two{margin:0;font-size:1.06rem;font-weight:600;color:var(--purple)}
+.hm-stabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.hm-stab{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font:700 1rem var(--font);cursor:pointer}
+.hm-stab[aria-selected="true"]{background:var(--purple);color:#fff}
+.hm-spanel[hidden]{display:none}
+@media (max-width:640px){.hm-tile:last-child{grid-column:auto}}
+@media (max-width:1100px) and (min-width:641px){.hm-tile:last-child{grid-column:span 2}}

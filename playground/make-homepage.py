@@ -153,15 +153,20 @@ hero = S.band('purple', f'''
 # ---- 2. start where you are: six starting points by need ---------------------------------------------------
 # Replaces the Active Advent slot (Ian, 5 Dec 2026: the new site launches after Active Advent ends). From the
 # strategic alignment review (5 Dec 2026): schools can start anywhere, so the homepage routes by need as
-# well as by product. Tiles 4 to 6 go to the Knowledge Hub guide "Creating an active school", which is to be
-# rewritten as the independent whole-school guide before staging.
+# well as by product. The first four tiles go to the four product pages (Dance added by Ian, 9 Dec 2026); the
+# last three go to three different guides (Ian, 9 Dec): wellbeing, teaching dance, and the Knowledge Hub guide
+# "Creating an active school", which is to be rewritten as the independent whole-school guide before staging.
 GUIDE = '/teacher-knowledge-hub/creating-an-active-school/'
+WELLBEING = '/how-can-i-support-mental-wellbeing-within-my-primary-school/'
+DANCE_GUIDE = '/teacher-knowledge-hub/teaching-dance-in-primary-schools-guide/'
+PLAY_GUIDE = '/structured-active-play/'
 STARTS = [  # what the visitor wants, one line, link, link text, colour
     ('More movement in my classroom', 'Short breaks to energise, refocus or settle your class, ready in seconds.', page_of('blasts'), 'Active Blasts', 'red'),
     ('Make a lesson active', 'Bring movement into maths, English, science and PSHE, with learning still the goal.', page_of('learning'), 'Active Learning', 'purple'),
     ('Better PE and more confident staff', "A progressive curriculum, and support for teachers who aren't PE specialists.", page_of('pe'), 'Primary PE', 'orange'),
-    ('Help with a school priority', 'Behaviour, engagement or wellbeing: where movement can help, and what else it needs.', GUIDE, 'Our active school guide', 'green'),
-    ('A richer enrichment offer', 'Dance, clubs and memorable experiences that more children want to join.', GUIDE, 'Our active school guide', 'blue'),
+    ('Confident, creative dance', 'Lessons, original music and demonstrations any teacher can lead, from EYFS to Year 6.', page_of('dance'), 'Dance', 'blue'),
+    ('Help with a school priority', 'Behaviour, engagement or wellbeing: where movement can help, and what else it needs.', WELLBEING, 'Our wellbeing guide', 'green'),
+    ('A richer enrichment offer', 'Dance, clubs and memorable experiences that more children want to join.', DANCE_GUIDE, 'Our guide to teaching dance', 'blue'),
     ('A whole-school approach', "Movement across the school day, led by your school's priorities.", GUIDE, 'Our active school guide', 'pink'),
 ]
 tiles = ''.join(f'''<li class="hm-tile" style="--c:var(--{c})"><a href="{href}"><h3><span class="dot" style="background:var(--{c})" aria-hidden="true"></span>{esc(t)}</h3>
@@ -261,7 +266,7 @@ MOMENTS = [  # purpose, when, colour, outcome, how, product label, link, picture
      'A short breathing, yoga or wellbeing activity changes the pace when the class needs it.', 'PSHE and wellbeing in Active Learning', page_of('learning'),
      ('img', 'be-calm.png'), 'imoves Be Calm resources: breathing, yoga and managing emotions'),
     ('Play', 'Breaktime', 'pink', 'More children joining in at play',
-     'Simple zones and games give children who usually hang back an easy way to join in.', 'Ideas for active breaktimes', GUIDE,
+     'Simple zones and games give children who usually hang back an easy way to join in.', 'Ideas for active breaktimes', PLAY_GUIDE,
      ('img', 'play-zones.png'), 'An imoves play zones plan for the playground: ball sports, dance, circuits and themed games zones inside a running track, with the Sharks and Sailors and Rock Paper Scissors game cards'),
 ]
 SPLASH = {'red': 'Swipe 2', 'purple': 'Swipe 5', 'orange': 'Swipe 1', 'blue': 'Swipe 4', 'green': 'Swipe 3', 'pink': 'Swipe 3'}
@@ -273,7 +278,7 @@ for i, (purpose, when, col, outcome, how, prod, href, p, alt) in enumerate(MOMEN
                  f'<span class="hm-purpose">{esc(purpose)}</span><span class="hm-when">{esc(when)}</span></button>')
     pict = (f'<span class="hm-m-img">{media(p, alt)}</span>' if p else
             f'<div class="hm-m-none"><p>{ph("[Real imoves breaktime photo, to supply]")}</p></div>')
-    label = prod if href == GUIDE else f'With {prod}'   # the play moment links to advice, not a product
+    label = prod if href in (GUIDE, PLAY_GUIDE) else f'With {prod}'   # the play moment links to advice, not a product
     link = f'<a href="{href}">{esc(label)}</a>' if href else f'<span class="hm-nolink">With {esc(prod)}</span>'
     mpanels.append(f'''<div class="hm-mpanel" role="tabpanel" id="mt-panel{i}" aria-labelledby="mt-tab{i}"{"" if on else " hidden"}>
   <div class="hm-m-media">{deco(brush(SPLASH[col], col), 'hm-m-splash')}{pict}</div>
@@ -291,8 +296,25 @@ moments = S.band('pink25', f'''
 <p class="hm-tool">Movement is a tool, not another task to fit in.</p>''', cls='hm-moments', id='day', label='Right moment. Right movement.')
 
 # ---- 6. teacher support ------------------------------------------------------------------------------------
-STEPS = ['Lead a whole-class dance lesson', 'Understand how to teach effectively using music',
-         'Build themed sequences, from the Romans to the Jive!', 'Create a performance children are proud of']
+# Imogen (9 Dec 2026): two kinds of support, general (active learning across the school day) and subject
+# specific (dance), shown as two examples. "Before you teach / During the lesson" and the online dance CPD
+# link are gone (Ian), so the section says one thing and has one link.
+SUPPORT = [
+    ('al', 'Active learning', "For example, in active learning you'll be able to:", 'purple', [
+        'Build a mindset and culture where movement is part of learning',
+        'Set up your classroom so moving is safe and easy',
+        'Roll out in phases, from movement breaks to active lessons',
+        'Use tried and tested active learning methods',
+        'Use the moments already there to find 30 extra active minutes']),
+    ('dance', 'Dance', "For example, in dance you'll be able to:", 'orange', [
+        'Lead a whole-class dance lesson', 'Understand how to teach effectively using music',
+        'Build themed sequences, from the Romans to the Jive!', 'Create a performance children are proud of']),
+]
+stabs = ''.join(f'<button type="button" role="tab" class="hm-stab" id="sp-tab{i}" aria-controls="sp-panel{i}" aria-selected="{str(i == 0).lower()}"'
+                f'{"" if i == 0 else " tabindex=\"-1\""}>{esc(name)}</button>' for i, (k, name, h, c, items) in enumerate(SUPPORT))
+spanels = ''.join(f'''<div class="hm-spanel" role="tabpanel" id="sp-panel{i}" aria-labelledby="sp-tab{i}"{"" if i == 0 else " hidden"}>
+<p class="hm-dance-h">{esc(h)}</p><ol>{''.join(f'<li>{S.num(n, c)}<span>{esc(t)}</span></li>' for n, t in enumerate(items, 1))}</ol></div>'''
+                  for i, (k, name, h, c, items) in enumerate(SUPPORT))
 import json as _json
 VMAP = _json.load(open(os.path.join(ROOT, 'tools', 'video-stream-map.json'), encoding='utf-8'))
 cpd_video = S.video(VMAP['8a7j0ty1kx']['uid'], 'a short CPD video for teachers',
@@ -305,11 +327,9 @@ teach = f'''<section class="hm-teach wrap" aria-labelledby="teach-h">
   <p class="eyebrow">Teacher support</p>
   <h2 id="teach-h">Teach with confidence, even outside your specialism</h2>
   <p class="intro">You get more than resources. We support you before and during every lesson, from people who teach this every day.</p>
-  <div class="hm-when2"><div style="--c:var(--orange)"><h3>Before you teach</h3><p>Planning, teaching guidance and short CPD videos.</p></div>
-    <div style="--c:var(--blue)"><h3>During the lesson</h3><p>Demonstrations and music lead, so you can teach and encourage.</p></div></div>
-  <div class="hm-dance-box"><p class="hm-dance-h">For example, in dance you'll be able to:</p>
-    <ol>{''.join(f'<li>{S.num(n, "orange")}<span>{esc(t)}</span></li>' for n, t in enumerate(STEPS, 1))}</ol></div>
-  <div class="btn-row"><a class="btn btn-secondary" href="/cpd-for-primary-school-teachers/">Explore teacher training</a><a class="hm-cpd-link" href="/teaching-primary-dance-with-confidence/">Online dance CPD</a></div>
+  <p class="hm-two">Support comes in two kinds: help to bring movement into the whole school day, and help to teach a subject well.</p>
+  <div class="hm-dance-box"><div class="hm-stabs" role="tablist" aria-label="Examples of teacher support">{stabs}</div>{spanels}</div>
+  <div class="btn-row"><a class="btn btn-secondary" href="/cpd-for-primary-school-teachers/">Explore teacher training</a></div>
 </div>
 </section>'''
 
@@ -353,7 +373,7 @@ more = f'''<section class="hm-more wrap" aria-label="More from imoves">
 # ---- 10. final band (shared), straight into the footer, and the phone trial bar (shared) ----------------------
 final = S.final_band('Try imoves free for 28 days', 'Every resource, for every teacher in your school. No card needed [confirm trial terms].',
                      [S.btn_trial('Start your free trial'), S.btn_demo(on_dark=True)],
-                     note='Not ready yet? <a href="/teacher-knowledge-hub/"><strong>Explore free guidance in our Knowledge Hub</strong></a>.',
+                     note='<a href="/teacher-knowledge-hub/"><strong>Explore free guidance in our Knowledge Hub</strong></a>',
                      visual=deco(brush('Swipe 3', 'pink'), 'fb-deco') + pic('cpd-laughing.png', 'Teachers laughing together at an imoves training day', 'fb-img')
                      + deco(BR + 'circle-pink.svg', 'hm-fb-circle'))
 
