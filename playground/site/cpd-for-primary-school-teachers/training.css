@@ -73,7 +73,7 @@ figure{margin:0}
 /* 5. online course */
 .tt-course{padding-top:24px;padding-bottom:64px;scroll-margin-top:16px}
 .course-card{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;background:var(--blue25);border-radius:30px;padding:32px}
-.course-img{display:block;width:100%;height:auto;aspect-ratio:900/564;object-fit:cover;border-radius:18px;box-shadow:0 0 0 6px #fff}
+.course-img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;box-shadow:0 0 0 6px #fff}
 .course-body{display:flex;flex-direction:column;gap:10px}
 .course-body h2{margin:0;font-size:var(--fs-h2);line-height:1.05}
 .course-body p{margin:0}

@@ -10,6 +10,7 @@ Three distinct offers, never blurred:
   - the Primary Dance CPD course, online, purchased separately;
   - professional development beyond the workshop, built into the subscriptions.
 
+P0.77 (9 Dec, Ian): hero line without "and school leaders"; Ian's online course picture; the Dance workshop photo approved; no links under the final band's buttons.
 P0.76 (9 Dec, Ian): shorter hero copy; four workshops (Pilates removed), four across, one enquiry button under
 them; Ian's photos for PE (IMG_0299) and Active School (Fenstanton), the old Active School photo now on
 Wellbeing; no guide link on the card; Ryan's new photo; the two statements on two lines each; the "What can
@@ -68,7 +69,7 @@ hero = S.band('peach', f'''
     <h1 class="headline">Practical CPD for primary schools</h1>
     <p class="subline">Building confidence that carries into the classroom.</p>
     {deco(DECO + 'line-purple.svg', 'tt-underline')}
-    <p class="lede">Hands-on training that helps teachers and school leaders teach PE, dance and wellbeing with confidence.</p>
+    <p class="lede">Hands-on training that helps teachers teach PE, dance and wellbeing with confidence.</p>
     <p class="lede-2">Led by Imogen Buxton-Pickles and Ryan Smith, for INSET days, PE conferences, cluster meetings and subject leader training.</p>
     <div class="btn-row" id="hero-cta">{S.btn_trial('Enquire about a workshop', href=ENQ)}{S.btn_demo('Explore our workshops', href='#workshops')}</div>
   </div>
@@ -86,7 +87,7 @@ WORKSHOPS = [
      'Helping teachers of all abilities develop the knowledge and practical skills to deliver engaging, creative dance lessons.',
      ['Finding the beat and understanding musical structure.', 'Using the six movement principles to develop creative ideas.',
       'Building choreography and performances.', 'Practical teaching techniques for non-specialist teachers.'],
-     'dance-workshop', 'Teachers dancing together at an imoves dance workshop', 800, 450, 'pink', True, ''),
+     'dance-workshop', 'Teachers dancing together at an imoves dance workshop', 800, 450, 'pink', False, ''),
     ('Teaching primary PE with confidence',
      'Helping teachers and PE leads deliver an inclusive, progressive, child-centred PE curriculum that engages and challenges every child.',
      ['Developing children’s movement competence.', 'Teaching rules, strategies and tactics.', 'Planning, delivering and assessing PE.',
@@ -151,7 +152,7 @@ meet = f'''<section class="tt-trainers wrap" id="trainers" aria-labelledby="tr-h
 
 # ---- 5. the online course -------------------------------------------------------------------------------
 course = f'''<section class="tt-course wrap" id="online-course" aria-labelledby="co-h"><div class="course-card">
-<div class="course-media">{pic('dance-video', 'An imoves dance demonstration video playing on screen', 900, 564, 'course-img')}<p class="ws-standin">{ph(DRIVE)}</p></div>
+<div class="course-media">{pic('online-dance-course', 'The imoves Primary Dance online course: lesson videos, course chapters, a lesson plan template and the teacher’s guide on laptop, screen and tablet', 900, 900, 'course-img')}</div>
 <div class="course-body">
   <p class="eyebrow"><span class="dot c-blue" aria-hidden="true"></span>Online course, purchased separately</p>
   <h2 id="co-h">Primary Dance Online CPD Course</h2>
@@ -251,7 +252,6 @@ final = S.final_band('Discuss your training requirements',
                      'Tell us about your school or event, who the training is for and what you’d like staff to feel confident doing. We’ll suggest the right workshop and format.',
                      [S.btn_trial(f'Email {EMAIL}', href=f'mailto:{EMAIL}'), S.btn_demo('Book a call with Imogen', on_dark=True)],
                      visual=pic('whole-staff', 'A whole staff team moving together during an imoves training day', cls='fb-img'),
-                     note=f'Training across several schools? <a href="/mats/">Working across schools</a> · Want to learn online? <a href="#online-course">The Primary Dance CPD course</a>',
                      label='Discuss your training requirements', id='enquire')
 
 body = hero + workshops + fit + meet + course + beyond + inside + feedback + final
