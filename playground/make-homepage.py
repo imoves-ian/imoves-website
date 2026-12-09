@@ -141,7 +141,7 @@ hero = S.band('purple', f'''
   <h1 class="hm-h1">Make every school day more active</h1>
   {deco(brush('Line', 'orange'), 'hm-line hm-hero-line')}
   <p class="hm-lede">PE, dance, active lessons and movement breaks for primary schools, with the teacher support to make movement part of everyday school life.</p>
-  <div class="btn-row hm-hero-cta" id="hero-cta"><a class="btn btn-primary" href="#offer">Explore subscriptions</a>{S.btn_demo('Start a free 28-day trial', href=S.TRIAL, on_dark=True)}</div>
+  <div class="btn-row hm-hero-cta" id="hero-cta">{S.btn_trial('Start a free 28-day trial')}</div>
   <div class="hm-afpe">{S.afpe_badge()}{S.afpe_line()}</div>
   <div class="hm-hero-visual">
     {deco(brush('Swipe 2', 'pink'), 'hm-hero-splash')}{deco(brush('Fly', 'orange'), 'hm-hero-fly')}

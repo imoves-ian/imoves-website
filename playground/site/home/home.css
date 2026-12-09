@@ -11,7 +11,7 @@
 .hm-hero{margin-top:-24px;padding:56px 0 32px}
 .hm-hero::before{content:none}
 .hm-hero{overflow-x:clip}
-.hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:64px;row-gap:0;
+.hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);column-gap:48px;row-gap:0;
   grid-template-areas:". v" "k v" "h v" "u v" "l v" "c v" "a v" ". v";grid-template-rows:1fr auto auto auto auto auto auto 1fr}
 .hm-kicker{grid-area:k;margin:0 0 12px;font-size:var(--fs-kicker);font-weight:600;line-height:1.2;color:#fff}
 .hm-h1{grid-area:h;margin:0;font-size:var(--fs-hero);line-height:1.02;color:#fff}

@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **9 Dec 2026, Ian (P0.73, Homepage):** the hero has one call to action, "Start a free 28-day trial"; "Explore subscriptions" is removed. The hero video is larger to balance the text.
 - **9 Dec 2026, Ian (P0.72, Homepage):** "No card needed." in the final band stands as written; the [confirm trial terms] placeholder is removed. The homepage has no placeholders left.
 - **9 Dec 2026, Ian (P0.71, Homepage):** "Start where you are" has at most six cards and no links; it is about the "why" (what a school wants to change), and the subscriptions are in the next section. Replaces the P0.70 tiles decision.
 - **9 Dec 2026, Ian (P0.70, Homepage):** "Start where you are" has seven tiles: the four products (Dance added) and three guides, each to its own page (wellbeing, teaching dance, the active school guide). The Play moment links to /structured-active-play/.
