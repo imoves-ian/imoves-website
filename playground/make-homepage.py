@@ -367,7 +367,7 @@ more = f'''<section class="hm-more wrap" aria-label="More from imoves">
 </section>'''
 
 # ---- 10. final band (shared), straight into the footer, and the phone trial bar (shared) ----------------------
-final = S.final_band('Try imoves free for 28 days', 'Every resource, for every teacher in your school. No card needed [confirm trial terms].',
+final = S.final_band('Try imoves free for 28 days', 'Every resource, for every teacher in your school. No card needed.',
                      [S.btn_trial('Start your free trial'), S.btn_demo(on_dark=True)],
                      note='<a href="/teacher-knowledge-hub/"><strong>Explore free guidance in our Knowledge Hub</strong></a>',
                      visual=deco(brush('Swipe 3', 'pink'), 'fb-deco') + pic('cpd-laughing.png', 'Teachers laughing together at an imoves training day', 'fb-img')

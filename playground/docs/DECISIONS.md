@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **9 Dec 2026, Ian (P0.72, Homepage):** "No card needed." in the final band stands as written; the [confirm trial terms] placeholder is removed. The homepage has no placeholders left.
 - **9 Dec 2026, Ian (P0.71, Homepage):** "Start where you are" has at most six cards and no links; it is about the "why" (what a school wants to change), and the subscriptions are in the next section. Replaces the P0.70 tiles decision.
 - **9 Dec 2026, Ian (P0.70, Homepage):** "Start where you are" has seven tiles: the four products (Dance added) and three guides, each to its own page (wellbeing, teaching dance, the active school guide). The Play moment links to /structured-active-play/.
 - **9 Dec 2026, Imogen and Ian (P0.70, Homepage):** teacher support shows two kinds of support, general (active learning) and subject specific (dance), with one link (Explore teacher training); the online dance CPD link and "Before you teach / During the lesson" are removed.
