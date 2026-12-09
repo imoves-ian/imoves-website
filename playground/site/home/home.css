@@ -36,14 +36,11 @@
 .hm-start{padding-top:56px;padding-bottom:40px}
 .hm-start h2{margin:0;font-size:var(--fs-h2);line-height:1.08}
 .hm-start .intro{margin-top:10px}
-.hm-tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.hm-tile:last-child{grid-column:span 2}
-.hm-tile a{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:22px 22px 20px 22px;border-radius:20px;background:#fff;
+.hm-tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hm-tile > div{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:22px 22px 20px 22px;border-radius:20px;background:#fff;
   color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 2px var(--purple50),0 6px 16px rgba(35,31,32,.06);border-top:8px solid var(--c)}
-.hm-tile a:hover,.hm-tile a:focus-visible{box-shadow:inset 0 0 0 2px var(--c),0 10px 22px rgba(35,31,32,.12)}
 .hm-tile h3{display:flex;align-items:center;gap:10px;margin:0;font-size:1.3rem;line-height:1.15;color:var(--purple)}
 .hm-tile p{margin:0;font-size:1.06rem;line-height:1.4}
-.hm-tile .hm-go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--purple)}
 
 /* 3. what we offer */
 .hm-offer{padding-top:24px;padding-bottom:24px}
@@ -243,11 +240,10 @@
   .hm-hero-video figcaption{margin-top:16px;font-size:.94rem}
   .hm-start{padding-top:32px;padding-bottom:20px}
   .hm-tiles{grid-template-columns:1fr;gap:10px;margin-top:18px}
-  .hm-tile a{flex-direction:column;padding:14px 16px;border-top:0;border-left:8px solid var(--c);border-radius:16px;gap:4px}
+  .hm-tile > div{flex-direction:column;padding:14px 16px;border-top:0;border-left:8px solid var(--c);border-radius:16px;gap:4px}
   .hm-tile h3{font-size:1.13rem}
   .hm-tile p{font-size:.94rem}
-  .hm-tile .hm-go{display:none}
-  .hm-cards{gap:22px 14px;margin-top:18px}
+    .hm-cards{gap:22px 14px;margin-top:18px}
   .hm-card-media{margin:4px 0 8px}
   .hm-card-img img{aspect-ratio:1/1;border-radius:14px;box-shadow:0 0 0 4px #fff,0 6px 14px rgba(35,31,32,.15)}
   .hm-card-circle{width:36px;height:34px;right:-8px;bottom:-10px}
@@ -312,5 +308,3 @@
 .hm-stab{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font:700 1rem var(--font);cursor:pointer}
 .hm-stab[aria-selected="true"]{background:var(--purple);color:#fff}
 .hm-spanel[hidden]{display:none}
-@media (max-width:640px){.hm-tile:last-child{grid-column:auto}}
-@media (max-width:1100px) and (min-width:641px){.hm-tile:last-child{grid-column:span 2}}

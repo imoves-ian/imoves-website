@@ -152,25 +152,21 @@ hero = S.band('purple', f'''
 
 # ---- 2. start where you are: six starting points by need ---------------------------------------------------
 # Replaces the Active Advent slot (Ian, 5 Dec 2026: the new site launches after Active Advent ends). From the
-# strategic alignment review (5 Dec 2026): schools can start anywhere, so the homepage routes by need as
-# well as by product. The first four tiles go to the four product pages (Dance added by Ian, 9 Dec 2026); the
-# last three go to three different guides (Ian, 9 Dec): wellbeing, teaching dance, and the Knowledge Hub guide
-# "Creating an active school", which is to be rewritten as the independent whole-school guide before staging.
+# strategic alignment review (5 Dec 2026): schools can start anywhere, so the homepage starts from what a
+# school wants to change. Ian (9 Dec 2026): at most six cards and no links, so the section stays about the
+# "why"; the subscriptions are one section further down. Dance and enrichment share one card.
 GUIDE = '/teacher-knowledge-hub/creating-an-active-school/'
-WELLBEING = '/how-can-i-support-mental-wellbeing-within-my-primary-school/'
-DANCE_GUIDE = '/teacher-knowledge-hub/teaching-dance-in-primary-schools-guide/'
 PLAY_GUIDE = '/structured-active-play/'
-STARTS = [  # what the visitor wants, one line, link, link text, colour
-    ('More movement in my classroom', 'Short breaks to energise, refocus or settle your class, ready in seconds.', page_of('blasts'), 'Active Blasts', 'red'),
-    ('Make a lesson active', 'Bring movement into maths, English, science and PSHE, with learning still the goal.', page_of('learning'), 'Active Learning', 'purple'),
-    ('Better PE and more confident staff', "A progressive curriculum, and support for teachers who aren't PE specialists.", page_of('pe'), 'Primary PE', 'orange'),
-    ('Confident, creative dance', 'Lessons, original music and demonstrations any teacher can lead, from EYFS to Year 6.', page_of('dance'), 'Dance', 'blue'),
-    ('Help with a school priority', 'Behaviour, engagement or wellbeing: where movement can help, and what else it needs.', WELLBEING, 'Our wellbeing guide', 'green'),
-    ('A richer enrichment offer', 'Dance, clubs and memorable experiences that more children want to join.', DANCE_GUIDE, 'Our guide to teaching dance', 'blue'),
-    ('A whole-school approach', "Movement across the school day, led by your school's priorities.", GUIDE, 'Our active school guide', 'pink'),
+STARTS = [  # what the school wants to change, one line, colour
+    ('More movement in my classroom', 'Short breaks to energise, refocus or settle your class, ready in seconds.', 'red'),
+    ('Make a lesson active', 'Bring movement into maths, English, science and PSHE, with learning still the goal.', 'purple'),
+    ('Better PE and more confident staff', "A progressive curriculum, and support for teachers who aren't PE specialists.", 'orange'),
+    ('Confident, creative dance', 'Dance any teacher can lead, and clubs and performances more children want to join.', 'blue'),
+    ('Help with a school priority', 'Behaviour, engagement or wellbeing: where movement can help, and what else it needs.', 'green'),
+    ('A whole-school approach', "Movement across the school day, led by your school's priorities.", 'pink'),
 ]
-tiles = ''.join(f'''<li class="hm-tile" style="--c:var(--{c})"><a href="{href}"><h3><span class="dot" style="background:var(--{c})" aria-hidden="true"></span>{esc(t)}</h3>
-  <p>{esc(line)}</p><span class="hm-go">{esc(go)} →</span></a></li>''' for t, line, href, go, c in STARTS)
+tiles = ''.join(f'''<li class="hm-tile" style="--c:var(--{c})"><div><h3><span class="dot" style="background:var(--{c})" aria-hidden="true"></span>{esc(t)}</h3>
+  <p>{esc(line)}</p></div></li>''' for t, line, c in STARTS)
 start = f'''<section class="hm-start wrap" id="start" aria-labelledby="start-h">
 <p class="eyebrow">Start where you are</p>
 <h2 id="start-h">What would you like to change?</h2>
