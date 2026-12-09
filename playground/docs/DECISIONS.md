@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **9 Dec 2026, Ian (P0.83, legal pages):** the "Draft for approval" notice is removed from the Privacy Policy and the Terms and Conditions. The launch checks in "Legal pages - launch decisions and actions" (Project doc) still apply before they go live.
 - **9 Dec 2026, Ian (P0.82, About us):** Ryan Smith's portrait is the one Ian supplied; his bio is still to confirm.
 - **9 Dec 2026, Ian (P0.81, Research evidence):** no "reviewed by" line, and the related article pictures and summaries stand as they are; both placeholders removed.
 - **9 Dec 2026, Ian (P0.80, Homepage):** the teacher support section is simplified: its job is to say what the training is and send teachers to the Teacher training page with one button. Replaces the P0.70 two-kinds-of-support tabs (Imogen's active learning points are no longer on the homepage).

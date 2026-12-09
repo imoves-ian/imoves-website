@@ -22,7 +22,7 @@ from legal_markup import md
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UPDATED = 'Last updated December 2026'
-DRAFT = '<p><strong>Draft for approval.</strong> Not yet in force.</p>'
+DRAFT = ''   # removed: Ian, 9 Dec 2026
 EMAIL = '{ian@imoves.com>>mailto:ian@imoves.com}'
 INFO = '{info@imoves.com>>mailto:info@imoves.com}'
 ACCOUNTS = '{annette@imoves.com>>mailto:annette@imoves.com}'

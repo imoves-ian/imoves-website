@@ -21,8 +21,8 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | About us | /about-us/ | Desktop V3, Mobile V3 (2 Dec) | make-about.py | Built (P0.60; Ryan's photo, P0.82) | 12 |
 | Davies Sports partnership | /partnership-davies-sports/ | v1 canvas + 2027 offer (2 Dec) | make-davies.py | Built (P0.62); Christine Wheatcroft (Davies Sports) to approve before staging | 1 |
 | Contact us | /contact-us/ | Contact v1 (15 Nov) brought up to date (2 Dec) | make-contact.py | Built (P0.63) | 0 |
-| Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |
-| Terms and Conditions (draft) | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); includes Schedule 1 (Article 28); notice blocks staging | 1 |
+| Privacy Policy | /privacy-policy/ | review 2 Dec | make-legal.py | Built (P0.52); draft notice removed, Ian (P0.83) | 0 |
+| Terms and Conditions | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built (P0.52); includes Schedule 1 (Article 28); draft notice removed, Ian (P0.83) | 0 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 5 |
 
 Run `python3 playground/check.py` for the current placeholder list.
