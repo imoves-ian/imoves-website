@@ -18,7 +18,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Homepage | / | v6 | make-homepage.py | Built (P0.57; Active Advent removed, Start where you are, P0.68; showreel and play zones picture, P0.69; feedback, P0.70; six cards without links, P0.71; no placeholders, P0.72; one hero button, P0.73; card wording, P0.75; simpler training section, P0.80) | 0 |
 | Working across schools | /mats/ | Desktop V3, Mobile V2 (2 Dec) | make-mats.py | Built (P0.58) | 2 |
 | Teacher training | /cpd-for-primary-school-teachers/ | Ian's CPD review (9 Dec) | make-training.py | Built (P0.79) | 0 |
-| About us | /about-us/ | Desktop V3, Mobile V3 (2 Dec) | make-about.py | Built (P0.60) | 13 |
+| About us | /about-us/ | Desktop V3, Mobile V3 (2 Dec) | make-about.py | Built (P0.60; Ryan's photo, P0.82) | 12 |
 | Davies Sports partnership | /partnership-davies-sports/ | v1 canvas + 2027 offer (2 Dec) | make-davies.py | Built (P0.62); Christine Wheatcroft (Davies Sports) to approve before staging | 1 |
 | Contact us | /contact-us/ | Contact v1 (15 Nov) brought up to date (2 Dec) | make-contact.py | Built (P0.63) | 0 |
 | Privacy Policy (draft) | /privacy-policy/ | review 2 Dec | make-legal.py | Built: clean draft for Ian's approval (P0.52); "Draft for approval" notice blocks staging | 1 |

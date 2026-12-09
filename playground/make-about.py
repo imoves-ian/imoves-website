@@ -115,7 +115,7 @@ journey = f'''<section class="au-journey" aria-labelledby="journey-h"><div class
 # ---- 4. meet the team ---------------------------------------------------------------------------------
 CORE = [('imogen', 'Imogen Buxton-Pickles', 'Founder', 'Leads our educational content and teacher training.', 'Office nickname: ‘boss lady’.', '', 'pink25'),
         ('ian', 'Ian Pickles', "[Ian's title to confirm]", 'Leads the business, operations and work with schools.', 'Calls himself the ‘tea boy’.', '', 'pale'),
-        ('ryan', 'Ryan Smith', 'Senior presenter', 'Qualified primary teacher and PE coordinator.', 'Former CBBC presenter.', '[Photo and bio to confirm]', 'peach'),
+        ('ryan', 'Ryan Smith', 'Senior presenter', 'Qualified primary teacher and PE coordinator.', 'Former CBBC presenter.', '[Bio to confirm]', 'peach'),
         ('rachel', 'Rachel [surname to confirm]', 'Dance presenter', 'Trained in dance and theatre performance at Bird College.', 'Known on screen as ‘Twinkle Toes’.', '', 'blue25'),
         ('chloe', 'Chloe [surname to confirm]', 'Active Learning presenter', 'Experienced classroom teacher.', 'Has presented on BBC Teach.', '', 'lilac'),
         ('kirsty', 'Kirsty Davis', 'Platform Manager', 'Makes sure every resource is where teachers expect it.', 'Taught swimming for nine years.', '', 'red25')]
