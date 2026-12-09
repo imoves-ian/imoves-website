@@ -10,6 +10,7 @@ Three distinct offers, never blurred:
   - the Primary Dance CPD course, online, purchased separately;
   - professional development beyond the workshop, built into the subscriptions.
 
+P0.79 (9 Dec, Ian): the six movement principles on one line under their label; the small hero photo moves to the bottom-left so it no longer covers a face.
 P0.78 (9 Dec, Ian): one hero button; the subscription section is about the online CPD in every subscription.
 P0.77 (9 Dec, Ian): hero line without "and school leaders"; Ian's online course picture; the Dance workshop photo approved; no links under the final band's buttons.
 P0.76 (9 Dec, Ian): shorter hero copy; four workshops (Pilates removed), four across, one enquiry button under
@@ -205,7 +206,7 @@ blocks = ''.join(f'<li class="blk c-{c}"><span class="nums">{counts(i == 0)}</sp
 dance_visual = (f'<figure class="phrase">{pic("phrase-32-count", "The imoves 32-count phrase: four blocks of eight counts, with ‘the big one’ marking the start", cls="phrase-img")}'
                 f'<ol class="blocks" aria-hidden="true">{blocks}</ol>'
                 f'<figcaption>From our dance training: four blocks of eight counts make a 32-count phrase. <span class="phone-only">The circled count is ‘the 1’, where every phrase starts.</span></figcaption></figure>'
-                f'<p class="princ"><strong>Six movement principles:</strong>{"".join(f"<span>{esc(p)}</span>" for p in PRINCIPLES)}</p>')
+                f'<div class="princ"><p><strong>Six movement principles</strong></p><p class="princ-row">{"".join(f"<span>{esc(p)}</span>" for p in PRINCIPLES)}</p></div>')
 now = ''.join(f'<li><strong>{esc(k)}</strong><span class="chips">{"".join(f"<span>{esc(v)}</span>" for v in vs)}</span></li>' for k, vs in NOW)
 school_visual = (f'<div class="now"><p class="now-q">“What can I do now?”</p><p>The practical question every member of staff asks. We help them answer it.</p><ul>{now}</ul></div>')
 tabs, panels = [], []

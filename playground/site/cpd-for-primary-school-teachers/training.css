@@ -26,7 +26,7 @@ figure{margin:0}
 .tt-hero-main{position:relative;z-index:1;transform:rotate(-1.5deg)}
 .tt-hero-main img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 0 0 7px #fff,0 18px 40px rgba(35,31,32,.22)}
 .tt-hero-main figcaption{left:18px;top:16px;background:var(--purple);color:#fff}
-.tt-hero-small{position:absolute;z-index:2;right:-10px;bottom:0;width:42%;transform:rotate(3deg)}
+.tt-hero-small{position:absolute;z-index:2;left:-24px;bottom:0;width:40%;transform:rotate(-3deg)}
 .tt-hero-small img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;border-radius:14px;box-shadow:0 0 0 6px #fff,0 10px 24px rgba(35,31,32,.2)}
 .tt-hero-small figcaption{left:12px;bottom:12px;background:var(--orange);color:var(--ink)}
 
@@ -109,7 +109,10 @@ figure{margin:0}
 .phrase-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 0 0 2px var(--lilac)}
 .phrase figcaption{font-size:.95rem}
 .blocks,.phone-only{display:none}
-.princ{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;font-size:.95rem}
+.princ{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.princ p{margin:0}
+.princ-row{display:flex;flex-wrap:nowrap;gap:6px}
+.princ-row span{white-space:nowrap}
 .princ strong{color:var(--purple)}
 .princ span{background:var(--pale);border-radius:999px;padding:1px 12px;font-weight:600}
 .now{background:var(--purple);color:#fff;border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:12px}
@@ -162,7 +165,7 @@ figure{margin:0}
   .tt-hero-grid{gap:24px}
   .tt-hero .btn-row{flex-direction:column;align-items:stretch}
   .tt-hero-visual{padding:0 0 24px}
-  .tt-hero-small{width:38%;right:-4px;bottom:-4px}
+  .tt-hero-small{width:38%;left:-4px;bottom:-4px}
   .tt-hero-small img{aspect-ratio:1/1}
   .tt-hero-small figcaption{display:none}
   .subline{font-size:1.25rem}
@@ -181,6 +184,7 @@ figure{margin:0}
   .k-tab{border:0;border-radius:16px;font-size:.95rem;padding:6px 8px}
   .k-panel{padding:16px;border-radius:22px;gap:16px}
   .phrase-img{display:none}
+  .princ-row{flex-wrap:wrap}
   .phone-only{display:inline}
   .blocks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .blk{background:var(--c);color:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:700}
