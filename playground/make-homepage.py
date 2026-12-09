@@ -159,7 +159,7 @@ GUIDE = '/teacher-knowledge-hub/creating-an-active-school/'
 PLAY_GUIDE = '/structured-active-play/'
 STARTS = [  # what the school wants to change, one line, colour
     ('More movement in my classroom', 'Short breaks to energise, refocus or settle your class, ready in seconds.', 'red'),
-    ('Make a lesson active', 'Bring movement into maths, English, science and PSHE, with learning still the goal.', 'purple'),
+    ('Make a lesson active', 'Bring movement into maths, English and science, with learning still the goal.', 'purple'),
     ('Better PE and more confident staff', "A progressive curriculum, and support for teachers who aren't PE specialists.", 'orange'),
     ('Confident, creative dance', 'Dance any teacher can lead, and clubs and performances more children want to join.', 'blue'),
     ('Help with a school priority', 'Behaviour, engagement or wellbeing: where movement can help, and what else it needs.', 'green'),
