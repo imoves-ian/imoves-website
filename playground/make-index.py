@@ -27,7 +27,7 @@ PAGES = [
     ('/pricing/', 'Pricing', 'P0.53', 'From the Pricing v3 design, with Ian\'s answers of 2 Dec. Choose Infant, Junior or Primary to switch every price. Placeholders are highlighted.'),
     ('/privacy-policy/', 'Privacy Policy (draft)', 'P0.52', 'New policy written for imoves on Cloudflare and Supabase. Clean draft for Ian\'s approval; open decisions are in the Project doc.'),
     ('/terms-and-conditions/', 'Terms and Conditions (draft)', 'P0.52', 'New terms for schools, trusts and teachers, with the data processing terms built in as Schedule 1. Clean draft for Ian\'s approval.'),
-    ('/active-learning-research/', 'Research evidence (Sheffield Hallam)', 'P0.39', 'A new Knowledge Hub page from the research evidence v1 design. Address, title and description are drafts for the SEO Manager. Placeholders are highlighted.'),
+    ('/active-learning-research/', 'Research evidence (Sheffield Hallam)', 'P0.81', 'A new Knowledge Hub page from the research evidence v1 design. Address, title and description are drafts for the SEO Manager. Placeholders are highlighted.'),
     ('/primary-pe/', 'Primary PE', 'P0.28', 'Laid out as the Primary PE v5 boards, with Imogen\'s recommendations (1 Dec). Placeholders are highlighted.'),
     ('/dance/', 'Dance', 'P0.26', 'Laid out as the Dance V4 boards. Placeholders are highlighted.'),
     ('/active-learning/', 'Active Learning', 'P0.35', 'From the Active Learning v2 design and Ian\'s changes (2 Dec). Placeholders are highlighted.'),

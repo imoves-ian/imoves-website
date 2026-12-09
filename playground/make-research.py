@@ -113,7 +113,7 @@ hero = S.band('lilac', f'''
     <h1>Active learning research: what happened when children moved more in lessons</h1>
     <span class="underline" aria-hidden="true"></span>
     <p class="lede">Researchers from Sheffield Hallam University evaluated imoves physically active lessons and classroom movement breaks with Year 4 classes in two Sheffield primary schools. This page explains what they measured, what teachers and pupils told them, and what it means for schools.</p>
-    <p class="byline">Dr Gareth Jones, Dr Helen Quirk and Dr Anna Myers, Centre for Sport and Exercise Science · Data collected March to June 2018 · <a href="#sources">Sources</a> · {ph('[Page reviewed by name, date]')}</p>
+    <p class="byline">Dr Gareth Jones, Dr Helen Quirk and Dr Anna Myers, Centre for Sport and Exercise Science · Data collected March to June 2018 · <a href="#sources">Sources</a></p>
   </div>
   <p class="hero-stat"><strong>13</strong><span>more minutes of physical activity in a one-hour lesson than comparison classes</span></p>
 </div>''', cls='r-hero')
@@ -248,7 +248,6 @@ related = f'''<section class="r-read" aria-labelledby="read-h"><div class="wrap"
 <p class="intro">Practical guides from the imoves Knowledge Hub on bringing movement into lessons and the school day.</p></div>
 <a class="browse" href="{LIVE}/teacher-knowledge-hub">Browse the Knowledge Hub{CHEV}</a></div>
 <ul class="reads">{reads}</ul>
-<p class="note">{ph('[Article images and one-line summaries to confirm against each article]')}</p>
 </div></section>'''
 
 # ---- structured data (drafts for the SEO Manager) ------------------------------------------------------------------------

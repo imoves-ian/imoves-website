@@ -12,7 +12,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Active Learning | /active-learning/ | v2 | make-active-learning.py | Built | 17 |
 | Dance | /dance/ | V4 | make-dance.py | Built | 10 |
 | Primary PE | /primary-pe/ | v5 | make-pe.py | Built | 27 |
-| Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address) | 3 |
+| Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address); two notes removed, P0.81 | 1 |
 | Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 2 |
 | Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55; strategic alignment P0.68) | 5 |
 | Homepage | / | v6 | make-homepage.py | Built (P0.57; Active Advent removed, Start where you are, P0.68; showreel and play zones picture, P0.69; feedback, P0.70; six cards without links, P0.71; no placeholders, P0.72; one hero button, P0.73; card wording, P0.75; simpler training section, P0.80) | 0 |
