@@ -58,9 +58,6 @@
   // Which is right for your school? (phones): one subscription at a time.
   tabset('.hm-chip');
 
-  // Teacher support: the two kinds of support.
-  tabset('.hm-stab');
-
   // Reviews: one at a time on phones, with previous / next (all three show without JavaScript).
   var wrap = document.querySelector('.hm-quotes'), step = document.querySelector('.hm-q-step');
   if (wrap && step) {

@@ -291,26 +291,11 @@ moments = S.band('pink25', f'''
 <div class="hm-mpanels">{"".join(mpanels)}</div>
 <p class="hm-tool">Movement is a tool, not another task to fit in.</p>''', cls='hm-moments', id='day', label='Right moment. Right movement.')
 
-# ---- 6. teacher support ------------------------------------------------------------------------------------
-# Imogen (9 Dec 2026): two kinds of support, general (active learning across the school day) and subject
-# specific (dance), shown as two examples. "Before you teach / During the lesson" and the online dance CPD
-# link are gone (Ian), so the section says one thing and has one link.
-SUPPORT = [
-    ('al', 'Active learning', "For example, in active learning you'll be able to:", 'purple', [
-        'Build a mindset and culture where movement is part of learning',
-        'Set up your classroom so moving is safe and easy',
-        'Roll out in phases, from movement breaks to active lessons',
-        'Use tried and tested active learning methods',
-        'Use the moments already there to find 30 extra active minutes']),
-    ('dance', 'Dance', "For example, in dance you'll be able to:", 'orange', [
-        'Lead a whole-class dance lesson', 'Understand how to teach effectively using music',
-        'Build themed sequences, from the Romans to the Jive!', 'Create a performance children are proud of']),
-]
-stabs = ''.join(f'<button type="button" role="tab" class="hm-stab" id="sp-tab{i}" aria-controls="sp-panel{i}" aria-selected="{str(i == 0).lower()}"'
-                f'{"" if i == 0 else " tabindex=\"-1\""}>{esc(name)}</button>' for i, (k, name, h, c, items) in enumerate(SUPPORT))
-spanels = ''.join(f'''<div class="hm-spanel" role="tabpanel" id="sp-panel{i}" aria-labelledby="sp-tab{i}"{"" if i == 0 else " hidden"}>
-<p class="hm-dance-h">{esc(h)}</p><ol>{''.join(f'<li>{S.num(n, c)}<span>{esc(t)}</span></li>' for n, t in enumerate(items, 1))}</ol></div>'''
-                  for i, (k, name, h, c, items) in enumerate(SUPPORT))
+# ---- 6. teacher training ----------------------------------------------------------------------------------
+# Ian (9 Dec 2026): keep this section simple. Its job is to say what the training is and send teachers who
+# want it to the Teacher training page, with one button. The four workshops are named as on that page.
+WORKSHOPS = [('Teaching primary dance with confidence', 'blue'), ('Teaching primary PE with confidence', 'orange'),
+             ('Creating a truly active school', 'red'), ('Supporting children’s mental health and wellbeing', 'green')]
 import json as _json
 VMAP = _json.load(open(os.path.join(ROOT, 'tools', 'video-stream-map.json'), encoding='utf-8'))
 cpd_video = S.video(VMAP['8a7j0ty1kx']['uid'], 'a short CPD video for teachers',
@@ -320,12 +305,12 @@ teach = f'''<section class="hm-teach wrap" aria-labelledby="teach-h">
   <span class="hm-teach-photo">{pic('teacher-cpd.png', 'Teachers moving together and laughing at an imoves training session')}</span>
   <div class="hm-teach-video">{cpd_video}</div>{deco(brush('Swirl', 'orange'), 'hm-teach-swirl')}</div>
 <div class="hm-teach-copy">
-  <p class="eyebrow">Teacher support</p>
+  <p class="eyebrow">Teacher training</p>
   <h2 id="teach-h">Teach with confidence, even outside your specialism</h2>
-  <p class="intro">You get more than resources. We support you before and during every lesson, from people who teach this every day.</p>
-  <p class="hm-two">Support comes in two kinds: help to bring movement into the whole school day, and help to teach a subject well.</p>
-  <div class="hm-dance-box"><div class="hm-stabs" role="tablist" aria-label="Examples of teacher support">{stabs}</div>{spanels}</div>
-  <div class="btn-row"><a class="btn btn-secondary" href="/cpd-for-primary-school-teachers/">Explore teacher training</a></div>
+  <p class="intro">Practical, hands-on CPD from people who teach this every day.</p>
+  <ul class="hm-workshops">{''.join(f'<li><span class="dot" style="background:var(--{c})" aria-hidden="true"></span>{esc(t)}</li>' for t, c in WORKSHOPS)}</ul>
+  <p>For INSET days, PE conferences, cluster meetings and subject leader training, with online CPD in every subscription.</p>
+  <div class="btn-row">{S.btn_trial('Explore teacher training', href='/cpd-for-primary-school-teachers/')}</div>
 </div>
 </section>'''
 

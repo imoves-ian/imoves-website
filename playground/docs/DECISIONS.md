@@ -4,6 +4,7 @@ One dated line per material decision, newest first, with who decided. Earlier pa
 
 ## Decided
 
+- **9 Dec 2026, Ian (P0.80, Homepage):** the teacher support section is simplified: its job is to say what the training is and send teachers to the Teacher training page with one button. Replaces the P0.70 two-kinds-of-support tabs (Imogen's active learning points are no longer on the homepage).
 - **9 Dec 2026, Ian (P0.78, Teacher training):** the hero has one button, "Enquire about a workshop". The subscription section is now "Online CPD in every subscription": the online training every subscription includes (short CPD videos and teaching guidance beside the lessons), replacing "Professional development beyond the workshop".
 - **9 Dec 2026, Ian (P0.77, Teacher training):** the Dance workshop photo is approved as it is; Ian's "Online Dance CPD Course" picture is used for the online course; no text links under the final band's buttons; the hero line drops "and school leaders".
 - **9 Dec 2026, Ian (P0.76, Teacher training):** Pilates is removed: four workshops, four across, with one "Enquire about a workshop" button under them. The Active School workshop card no longer links to the active-school guide (this replaces the P0.68 link from Teacher training). Ian's photos: IMG_0299 on PE, Fenstanton on Active School, the old Active School photo on Wellbeing, and Ryan's round photo. Shorter hero copy.

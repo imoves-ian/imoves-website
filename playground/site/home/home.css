@@ -135,11 +135,6 @@
 .hm-teach-swirl{position:absolute;z-index:3;left:6px;bottom:-6px;width:110px;height:auto}
 .hm-teach-copy{flex:1 1 540px;display:flex;flex-direction:column;gap:18px}
 .hm-teach-copy h2{margin:0;font-size:var(--fs-h2);line-height:1.06}
-.hm-dance-box{background:var(--blue25);border-radius:22px;padding:20px 22px}
-.hm-dance-h{margin:0 0 10px;font-size:1.125rem;font-weight:700;color:var(--purple)}
-.hm-dance-box ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
-.hm-dance-box li{display:flex;gap:10px;align-items:center;font-weight:600}
-.hm-dance-box .brush-num{flex:none}
 .hm-teach .btn-row{gap:22px}
 
 /* 7. why primary schools trust imoves */
@@ -273,9 +268,7 @@
   .hm-m-step{display:flex}
   .hm-tool{font-size:1.31rem}
   .hm-teach{gap:24px;padding-top:40px;padding-bottom:24px}
-  .hm-dance-box{padding:16px;border-radius:20px}
-  .hm-dance-box ol{grid-template-columns:1fr;gap:8px}
-  .hm-teach .btn-row{flex-direction:column;align-items:stretch;gap:10px}
+      .hm-teach .btn-row{flex-direction:column;align-items:stretch;gap:10px}
   .hm-trust{padding:40px 0 24px}
   .hm-trust h2{margin-bottom:14px}
   .hm-research{flex-direction:column;gap:10px;padding:18px;border-radius:20px;align-items:flex-start}
@@ -302,9 +295,8 @@
   .hm-more-h{font-size:1.125rem}
 }
 
-/* teacher support: two kinds of support (Imogen, 9 Dec 2026) */
-.hm-two{margin:0;font-size:1.06rem;font-weight:600;color:var(--purple)}
-.hm-stabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.hm-stab{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font:700 1rem var(--font);cursor:pointer}
-.hm-stab[aria-selected="true"]{background:var(--purple);color:#fff}
-.hm-spanel[hidden]{display:none}
+/* teacher training (Ian, 9 Dec 2026): the four workshops */
+.hm-workshops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.hm-workshops li{display:flex;align-items:center;gap:10px;background:var(--pale);border-radius:14px;padding:10px 14px;font-weight:700;color:var(--purple);line-height:1.25}
+.hm-teach-copy > p:not(.eyebrow):not(.intro){margin:0;font-size:1.06rem}
+@media (max-width:640px){.hm-workshops{grid-template-columns:1fr}}

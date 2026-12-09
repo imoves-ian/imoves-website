@@ -22,7 +22,7 @@ PAGES = [
     ('/mats/', 'Working across schools', 'P0.58', 'From the Working Across Schools v3 design (Desktop V3, Mobile V2). Placeholders are highlighted.'),
     ('/cpd-for-primary-school-teachers/', 'Teacher training', 'P0.79', 'Rebuilt to Ian’s CPD review (9 Dec): four workshops, trainers, online course, support beyond the workshop.'),
     ('/about-us/', 'About us', 'P0.60', 'From the About Us v3 design (Desktop V3, Mobile V3). Placeholders are highlighted.'),
-    ('/', 'Homepage', 'P0.75', 'From the Homepage v6 design (desktop and phone boards). Placeholders are highlighted.'),
+    ('/', 'Homepage', 'P0.80', 'From the Homepage v6 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/active-school/', 'Active School', 'P0.55', 'From the Active School V2 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/pricing/', 'Pricing', 'P0.53', 'From the Pricing v3 design, with Ian\'s answers of 2 Dec. Choose Infant, Junior or Primary to switch every price. Placeholders are highlighted.'),
     ('/privacy-policy/', 'Privacy Policy (draft)', 'P0.52', 'New policy written for imoves on Cloudflare and Supabase. Clean draft for Ian\'s approval; open decisions are in the Project doc.'),
