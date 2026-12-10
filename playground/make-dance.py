@@ -95,8 +95,8 @@ JOURNEYS = [
     ('style', 'Teach a style', 'Disco', [
         ('Find the beat', 'Hear and feel the beat, and the big one at the start of every 8 counts, through our specially created music.', ('beats',)),
         ('Explore movements', 'Introduce and explore movements using the inspiration videos and the six movement principles.', ('clip', 'disco', 'The disco video demonstrating a movement')),
-        ('Create and combine', 'Develop original movement ideas and combine them into sequences.', ('ph', '[Photo: children creating their own sequence — to supply]')),
-        ('Perform and reflect', 'Share, refine and reflect on their dances.', ('img', 'two-girls', 'Two girls performing a dance in the school hall'))]),
+        ('Create and combine', 'Develop original movement ideas and combine them into sequences.', ('img', 'imogen-dance-class', 'Imogen leading a dance class, with children reaching their arms up high')),
+        ('Perform and reflect', 'Share, refine and reflect on their dances.', ('img', 'children-dancing-hall', 'Children performing their dance together in the school hall'))]),
     ('topic', 'Teach a topic', 'Fairytales', [
         ('Set the scene', 'Build interest in the story. Listen to the music and unveil part one of the story.', ('img', 'elf-letter', 'A letter from the elf asking the children for help, beside a wizard and a castle')),
         ('Explore the moves', 'Use the videos for inspiration. The music leads each part of the story, with sound effects prompting the next stage.', ('img', 'enchanted-forest', 'An imoves presenter demonstrating a move in the enchanted forest')),
@@ -121,7 +121,7 @@ for i, (k, label, eg, steps) in enumerate(JOURNEYS):
         elif kind == 'ph':
             m = empty(media[1])
         else:
-            w, h = (1400, 933) if media[1].startswith('ribbons') else (388, 291) if media[1] == 'two-girls' else (419, 236) if media[1] == 'elf-letter' else (876, 492)
+            w, h = (1400, 933) if media[1].startswith('ribbons') else (800, 450) if media[1] == 'imogen-dance-class' else (1400, 933) if media[1] == 'children-dancing-hall' else (419, 236) if media[1] == 'elf-letter' else (876, 492)
             m = img(media[1], media[2], w=w, h=h)
         items.append(f'<li><div class="j-media" style="--tilt:{TILT[n]}deg">{m}</div>{S.num(n + 1, STEP_COL[n])}'
                      f'<h3>{esc(title)}</h3><p>{esc(text)}</p></li>')
@@ -182,18 +182,18 @@ theory = S.band('blue25', f'''
 ''', cls='d-theory', label="You don't need to be a dance expert to teach great dance")
 
 # ---- 4. styles and themes ---------------------------------------------------------------------------------
-# (name, key stage, still, video key or None, tilt, splash behind it - as the canvas)
-STYLES = [('Flamenco', '[Key stage to confirm]', 'flamenco', None, -1.5, B + 'fly-red.svg'),
-          ('Disco', '[Key stage to confirm]', 'disco-lasso', 'disco', 1.2, B + 'fly-purple.svg'),
-          ('Salsa', '[Key stage to confirm]', 'salsa-mambo-cha-cha', None, -1, D + 'fly-orange.svg'),
-          ('Jive', '[Key stage to confirm]', 'jive-clap-combo', None, 1.5, D + 'fly-blue.svg'),
-          ('Bollywood', '[Key stage to confirm]', 'bollywood-chop', None, -1.2, D + 'fly-pink.svg'),
-          ('Hip-hop', 'KS1', 'hip-hop', 'hiphop', 1, B + 'fly-red.svg')]
+# (name, still, video key or None, tilt, splash behind it - as the canvas)
+STYLES = [('Flamenco', 'flamenco', None, -1.5, B + 'fly-red.svg'),
+          ('Disco', 'disco-lasso', 'disco', 1.2, B + 'fly-purple.svg'),
+          ('Salsa', 'salsa-mambo-cha-cha', None, -1, D + 'fly-orange.svg'),
+          ('Jive', 'jive-clap-combo', None, 1.5, D + 'fly-blue.svg'),
+          ('Bollywood', 'bollywood-chop', None, -1.2, D + 'fly-pink.svg'),
+          ('Hip-hop', 'hip-hop', 'hiphop', 1, B + 'fly-red.svg')]
 styles = ''.join(
     f'<article class="style"><div class="s-media" style="--tilt:{t}deg"><img class="s-splash" src="{sp}" alt="" aria-hidden="true">'
     + (clip(v, f'{n} preview', 'pink', still=i) if v else img(i, f'{n}: an imoves presenter demonstrating a move'))
-    + f'</div><p class="s-tag">{ph(tag)}</p><h3>{esc(n)}</h3></article>'
-    for n, tag, i, v, t, sp in STYLES)
+    + f'</div><h3>{esc(n)}</h3></article>'
+    for n, i, v, t, sp in STYLES)
 THEMES = [('Romans', 'KS2 · History', 'roman-statues', 'romans', 'imoves dancers posing as Roman statues'),
           ('Space', '[Key stage] · Science', 'moon-dance', None, 'An imoves presenter performing the moon dance'),
           ('Under the sea', '[Key stage] · Science and imagination', 'bob-the-fish', None, 'Bob the fish, from the under the sea unit')]
@@ -222,7 +222,6 @@ cpd = S.band('lilac', f'''<div class="cpd">
     <h2 id="cpd-h">The resources, and the know-how to use them</h2>
     <p class="small-eyebrow">Included in your Dance subscription</p>
     <ul class="ticks">{"".join(f"<li>{esc(x)}</li>" for x in INCL)}</ul>
-    <p class="cpd-ph">{ph('[Online dance CPD inclusions — to verify]')}</p>
     <div class="cpd-links">
       <a href="/teaching-primary-dance-with-confidence/"><span><span class="cl-tag">Online course, purchased separately</span><span class="cl-t">Want to go deeper? The Primary Dance CPD course</span></span>{CHEV}</a>
       <a href="/cpd-for-primary-school-teachers/"><span><span class="cl-tag">In-school workshop: enquire</span><span class="cl-t">Training for your whole staff</span></span>{CHEV}</a>
