@@ -344,11 +344,11 @@ trust = S.band('lilac', f'''
 # ---- 9. more from imoves -------------------------------------------------------------------------------------
 more = f'''<section class="hm-more wrap" aria-label="More from imoves">
 <a class="hm-more-card" href="/mats/">{pic('cpd-workshop.png', 'School staff practising movements together at an imoves workshop')}
-  <span><span class="hm-more-k">Working across schools</span><span class="hm-more-h">Supporting a trust or group of schools?</span>
-  <span class="hm-more-p">Shared purpose, momentum and consistent practice. <strong>Find out how →</strong></span></span></a>
+  <span><span class="hm-more-k">Working across schools</span><span class="hm-more-h">Supporting schools, together</span>
+  <span class="hm-more-p">We work with trusts, Active Partnerships and school sport partnerships to build consistent practice across schools. <strong>Explore working with imoves →</strong></span></span></a>
 <a class="hm-more-card hm-peach" href="/about-us/">{thumb('w55rcc61to', 'Imogen, founder of imoves, introducing a dance CPD video')}
-  <span><span class="hm-more-k">About us</span><span class="hm-more-h">The teachers and specialists behind imoves</span>
-  <span class="hm-more-p">Our story, our people and our expertise. <strong>Meet the team →</strong></span></span></a>
+  <span><span class="hm-more-k">The people behind imoves</span><span class="hm-more-h">Built by educators, for educators</span>
+  <span class="hm-more-p">Experienced teachers, school leaders and subject specialists who understand the realities of school life. <strong>Meet the imoves team →</strong></span></span></a>
 </section>'''
 
 # ---- 10. final band (shared), straight into the footer, and the phone trial bar (shared) ----------------------
