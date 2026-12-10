@@ -194,9 +194,9 @@ styles = ''.join(
     + (clip(v, f'{n} preview', 'pink', still=i) if v else img(i, f'{n}: an imoves presenter demonstrating a move'))
     + f'</div><h3>{esc(n)}</h3></article>'
     for n, i, v, t, sp in STYLES)
-THEMES = [('Romans', 'KS2 · History', 'roman-statues', 'romans', 'imoves dancers posing as Roman statues'),
-          ('Space', '[Key stage] · Science', 'moon-dance', None, 'An imoves presenter performing the moon dance'),
-          ('Under the sea', '[Key stage] · Science and imagination', 'bob-the-fish', None, 'Bob the fish, from the under the sea unit')]
+THEMES = [('Romans', 'History', 'roman-statues', 'romans', 'imoves dancers posing as Roman statues'),
+          ('Space', 'Science', 'moon-dance', None, 'An imoves presenter performing the moon dance'),
+          ('Under the sea', 'Science and imagination', 'bob-the-fish', None, 'Bob the fish, from the under the sea unit')]
 themes = ''.join(
     f'<article class="theme"><div class="t-media">' + (clip(v, f'{n}: {alt}', 'pink', still=i) if v else img(i, alt)) + '</div>'
     f'<div class="t-text"><h3>{esc(n)}</h3><p>{ph(tag)}</p></div></article>'
