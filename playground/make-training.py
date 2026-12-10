@@ -10,6 +10,9 @@ Three distinct offers, never blurred:
   - the Primary Dance CPD course, online, purchased separately;
   - professional development beyond the workshop, built into the subscriptions.
 
+P0.85 (10 Dec, Imogen's brief): the teaching-approaches section has four tabs (Dance, PE, Active everywhere,
+Wellbeing), each a flow diagram in HTML beside the teacher-facing explanation; the feedback section is
+"Taking confidence back into the classroom", with the teachers' film (Ian, 10 Dec).
 P0.79 (9 Dec, Ian): the six movement principles on one line under their label; the small hero photo moves to the bottom-left so it no longer covers a face.
 P0.78 (9 Dec, Ian): one hero button; the subscription section is about the online CPD in every subscription.
 P0.77 (9 Dec, Ian): hero line without "and school leaders"; Ian's online course picture; the Dance workshop photo approved; no links under the final band's buttons.
@@ -182,50 +185,83 @@ beyond = S.band('peach', f'''
   <div class="by-visual">{pic('resources-devices', 'imoves teaching resources on a computer, tablet and phone', 1000, 991, 'by-img', ext='png')}</div>
 </div>''', cls='tt-beyond', id='online-cpd', label='Online CPD in every subscription')
 
-# ---- 7. the knowledge behind the confidence (tabs kept from P0.59) ------------------------------------------
-STEP_C = [('purple', 1), ('orange', 2), ('pink', 3)]
+# ---- 7. the teaching approaches behind our training: four tabs (Imogen's brief, 10 Dec) ---------------------
+# Each tab: a flow diagram in HTML on the left (the brief's concept, drawn with the site's colours), and the
+# teacher-facing explanation on the right. Copy is the brief's, word for word, except tab label case.
 TABS = [
-    ('dance', 'Dance: finding the beat', [
-        ('The worry', '“I have two left feet.” Many teachers fear they can’t hear the beat, or that they’ll have to perform in front of their class.'),
-        ('What teachers learn', 'How dance music is built: a steady beat counted in eights, with ‘the 1’ starting each phrase. Four eights make a 32-count phrase, the frame for a whole dance. Then the six movement principles children use to create.'),
-        ('How it works in the lesson', 'Purpose-made music makes the beat and ‘the 1’ easy to hear. Professional dancers model the moves, so the teacher can watch, guide and help children create and perform.')],
+    ('dance', 'Dance', 'pink',
+     [('Musicality', 'Beat • Phrase • Musical structure'),
+      ('Actions: six movement principles', 'Travel • Turn • Jump • Stillness • Level • Gesture'),
+      ('Develop the Actions', 'Dynamics • Space • Relationships'),
+      ('Creative dance', 'Create • Develop • Express • Perform')],
+     'How can I teach great dance lessons when I’m not a dancer?',
+     'You don’t need to be a dancer to teach engaging, creative dance lessons. Understand music, movement and how to bring them together.',
+     ['Work effectively with the beat and phrase of the music.',
+      'Use the six movement principles (Actions) to create and develop movement sequences and performances.',
+      'Develop Actions using Dynamics, Space and Relationships to express ideas and tell stories through dance.'],
+     'Combine music, a theme and the elements of dance to help children explore movement, develop choreography and create meaningful performances.',
      ['The teacher guides the learning.', 'The children do the dancing.']),
-    ('school', 'Whole school: the right movement for the moment', [
-        ('The worry', '“There just isn’t time to fit anything else in.”'),
-        ('What staff learn', 'To treat movement as a tool with a purpose (to learn, focus, regulate or build a skill) and match it to the moment, from a two-minute reset to a full active lesson.'),
-        ('How it works in school', 'PE leads and champions help colleagues answer one practical question: “What can I do now?” Ready-to-use activities mean any member of staff can act straight away.')],
-     ['Movement is a tool, not another task to fit in.'])]
-PRINCIPLES = ['Travel', 'Turn', 'Jump', 'Stillness', 'Levels', 'Gesture']
-NOW = [('Who?', ['Teacher', 'TA', 'Lunchtime staff', 'Club leader']), ('Where?', ['Classroom', 'Hall', 'Playground']),
-       ('How long?', ['2 mins', '5 mins', '20 mins', 'Full lesson']), ('What for?', ['Learn', 'Focus', 'Regulate', 'Move', 'Build a skill'])]
-BLOCKS = [('purple', 'Block 1'), ('red', 'Block 2'), ('pink', 'Block 3'), ('blue', 'Block 4')]
-def counts(first):
-    """Eight counts; in the first block, count 1 ('the 1', where every phrase starts) is circled."""
-    return ''.join(f'<span class="one">{n}</span>' if first and n == 1 else f'<span>{n}</span>' for n in range(1, 9))
-blocks = ''.join(f'<li class="blk c-{c}"><span class="nums">{counts(i == 0)}</span>{esc(lab)}</li>' for i, (c, lab) in enumerate(BLOCKS))
-dance_visual = (f'<figure class="phrase">{pic("phrase-32-count", "The imoves 32-count phrase: four blocks of eight counts, with ‘the big one’ marking the start", cls="phrase-img")}'
-                f'<ol class="blocks" aria-hidden="true">{blocks}</ol>'
-                f'<figcaption>From our dance training: four blocks of eight counts make a 32-count phrase. <span class="phone-only">The circled count is ‘the 1’, where every phrase starts.</span></figcaption></figure>'
-                f'<div class="princ"><p><strong>Six movement principles</strong></p><p class="princ-row">{"".join(f"<span>{esc(p)}</span>" for p in PRINCIPLES)}</p></div>')
-now = ''.join(f'<li><strong>{esc(k)}</strong><span class="chips">{"".join(f"<span>{esc(v)}</span>" for v in vs)}</span></li>' for k, vs in NOW)
-school_visual = (f'<div class="now"><p class="now-q">“What can I do now?”</p><p>The practical question every member of staff asks. We help them answer it.</p><ul>{now}</ul></div>')
+    ('pe', 'PE', 'orange',
+     [('The whole child', 'At the heart of PE'),
+      ('Physical learning', 'Movement competence • Skills'),
+      ('Personal learning', 'Confidence • Resilience • Cooperation'),
+      ('Physical literacy', 'Confidence • Joy in movement and sport')],
+     'How can I deliver high-quality PE that develops every child?',
+     'The holistic, whole-child approach is at the heart of imoves PE. We build personal learning objectives around physical skills to develop physical literacy, confidence and joy in physical activity and sport.',
+     ['Develop physical skills alongside personal learning objectives.',
+      'Adapt activities to engage, support and challenge children of different abilities.',
+      'Support non-specialist teachers to deliver engaging, high-quality PE lessons.'],
+     'For example, a paired throwing and catching activity can develop movement competence while children practise communication, encouragement and perseverance. Make both the physical and personal learning objectives explicit.',
+     ['Developing physical skills.', 'Developing the whole child.', 'Inspiring a love of movement.']),
+    ('active', 'Active everywhere', 'purple',
+     [('What does my class need?', 'Choose the purpose'),
+      ('Energise / Settle / Refocus', 'Short movement breaks'),
+      ('Practise learning', 'Active maths, English and other subjects'),
+      ('Use the moments already there', 'Classroom • Transitions • Play')],
+     'How can I get children moving without losing teaching time?',
+     'Movement can help teachers achieve what they are already trying to do, without having to find extra time in the school day.',
+     ['Choose the right movement for the right moment: energise, settle, refocus or practise learning.',
+      'Use movement breaks, active learning, transitions and active play in the moments already there.',
+      'Help staff across the school use movement with a clear purpose.'],
+     'After lunch, use a short settling activity before teaching; when practising multiplication, use movement to rehearse number facts. Choose an activity that supports the learning or classroom need.',
+     ['Movement is a teaching tool, not another task to fit in.']),
+    ('wellbeing', 'Wellbeing', 'blue',
+     [('Emotional wellbeing', 'Recognise feelings • Manage emotions'),
+      ('Social wellbeing', 'Friendships • Cooperation'),
+      ('Physical wellbeing', 'Movement • Healthy habits'),
+      ('Everyday practice', 'Notice • Move • Reflect')],
+     'How can I help children manage their emotions and build confidence?',
+     'Support children’s emotional, social and physical wellbeing through practical activities that fit everyday primary school life.',
+     ['Help children recognise emotions and develop self-regulation skills.',
+      'Build confidence, resilience and positive relationships.',
+      'Explore movement, breathing and reflection as practical tools for wellbeing.'],
+     'For example, guide children through a short breathing and gentle movement activity, then invite them to notice how they feel. Explore cooperative activities that build positive friendships.',
+     ['Give children practical tools to support their own wellbeing.']),
+]
 tabs, panels = [], []
-for i, (k, label, stps, phil) in enumerate(TABS):
+for i, (k, label, colour, flow, q, intro, learn, practice, line) in enumerate(TABS):
     sel = i == 0
     tabs.append(f'<button type="button" role="tab" class="k-tab" id="kt-{k}" aria-controls="kp-{k}" aria-selected="{str(sel).lower()}"'
                 f'{"" if sel else " tabindex=\"-1\""}>{esc(label)}</button>')
-    st = ''.join(f'<li>{S.num(n, c)}<span><strong>{esc(t)}</strong>{esc(d)}</span></li>' for (t, d), (c, n) in zip(stps, STEP_C))
+    steps = ''.join(f'<li class="fl-step{" fl-top" if j == 0 else ""}"><strong>{esc(t)}</strong><span>{esc(d)}</span></li>' for j, (t, d) in enumerate(flow))
+    visual = f'<ol class="flow c-{colour}" aria-label="{esc(label)}: how the learning builds">{steps}</ol>'
     panels.append(f'<div role="tabpanel" class="k-panel" id="kp-{k}" aria-labelledby="kt-{k}"{"" if sel else " hidden"}>'
-                  f'<div class="k-visual">{dance_visual if k == "dance" else school_visual}</div>'
-                  f'<div class="k-text"><ol class="k-steps">{st}</ol><p class="phil">{"".join(f"<span>{esc(x)}</span>" for x in phil)}</p></div></div>')
+                  f'<div class="k-visual">{visual}</div>'
+                  f'<div class="k-text"><h3>{esc(q)}</h3><p>{esc(intro)}</p>'
+                  f'<h4>What you’ll learn</h4><ul class="k-learn">{"".join(f"<li>{esc(x)}</li>" for x in learn)}</ul>'
+                  f'<h4>Putting it into practice</h4><p>{esc(practice)}</p>'
+                  f'<p class="phil">{"".join(f"<span>{esc(x)}</span>" for x in line)}</p></div></div>')
 inside = f'''<section class="tt-inside" id="inside" aria-labelledby="in-h"><div class="wrap">
-<div class="in-head"><div><p class="eyebrow"><span class="dot c-pink" aria-hidden="true"></span>Inside our training</p>
-<h2 id="in-h">The knowledge behind the confidence</h2></div>
-<div class="k-tabs" role="tablist" aria-label="Teaching examples">{"".join(tabs)}</div></div>
+<div class="in-head"><p class="eyebrow"><span class="dot c-pink" aria-hidden="true"></span>Inside our training</p>
+<h2 id="in-h">Practical training. Meaningful learning.</h2>
+<p class="intro">Discover the teaching approaches behind our training and how they can help you make a real difference in your lessons.</p></div>
+<div class="k-tabs" role="tablist" aria-label="Teaching approaches">{"".join(tabs)}</div>
 {"".join(panels)}
 </div></section>'''
 
-# ---- 8. teacher feedback ------------------------------------------------------------------------------------
+# ---- 8. taking confidence back into the classroom: the teachers' film, then the quotes ----------------------
+# The film is self-hosted on the Playground (720p, under 25 MiB) until it is on Cloudflare Stream; then it
+# moves to S.video() like every other film on the site. No captions yet.
 QUOTES = [('“A fantastic, engaging and inspirational Dance Workshop!”', 'Alex Young', 'PE Lead', 'pink25'),
           ('“All teachers agreed it was the best PE CPD we’ve ever had.”', 'Mr Rodgers', 'PE Lead, Sheffield', 'peach'),
           ('“This has increased my confidence as a primary dance teacher and provided me with practical strategies that I can apply directly in my classroom.”',
@@ -236,15 +272,20 @@ PHOTOS = [('champions-practising', 'Teachers practising a routine together at an
           ('workshop-practising', 'Teachers practising movements at an imoves dance workshop'),
           ('staff-joining-in', 'School staff joining in during an imoves training session')]
 photos = ''.join(f'<li>{pic(n, a, cls="fb-photo")}</li>' for n, a in PHOTOS)
+film = (f'<figure class="fb-film"><video controls preload="none" playsinline width="1280" height="720" '
+        f'poster="{IMG}teacher-testimonials-pe.jpg" aria-label="Video: teachers talk about imoves PE">'
+        f'<source src="/{SLUG}/video/teacher-testimonials-pe.mp4" type="video/mp4"></video>'
+        f'<figcaption>Teachers from Madley Brook and Devonshire Road primary schools · 1 min 50 sec</figcaption></figure>')
 feedback = f'''<section class="tt-feedback wrap" id="feedback" aria-labelledby="fb-h">
-<h2 id="fb-h">What teachers say about our training</h2>
+<h2 id="fb-h">Taking confidence back into the classroom</h2>
 <div class="fb-grid2">
+  {film}
   <figure class="burns"><span class="burns-mark" aria-hidden="true">“</span>
     <blockquote><p>The staff and I thoroughly enjoyed the twilight session you delivered Tuesday evening.</p></blockquote>
     <p><strong>What happened next:</strong> she ran a lunchtime dance session with pupils, who loved it.</p>
     <figcaption><strong>Miss Burns</strong>, PE Co-ordinator</figcaption></figure>
-  <div class="fq-list">{quotes}</div>
 </div>
+<div class="fq-list">{quotes}</div>
 <ul class="fb-photos">{photos}</ul>
 </section>'''
 
