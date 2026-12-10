@@ -20,7 +20,7 @@ PAGES = [
     ('/contact-us/', 'Contact us', 'P0.63', 'From the Contact v1 design (15 Nov), brought up to date with the decisions since. No form.'),
     ('/partnership-davies-sports/', 'Davies Sports partnership', 'P0.62', 'From the Davies Sports v1 design, with Davies Sports\' 2027 offer and copy (Christine Wheatcroft, 1 Dec). Placeholders are highlighted.'),
     ('/mats/', 'Working across schools', 'P0.58', 'From the Working Across Schools v3 design (Desktop V3, Mobile V2). Placeholders are highlighted.'),
-    ('/cpd-for-primary-school-teachers/', 'Teacher training', 'P0.85', 'Rebuilt to Ian’s CPD review (9 Dec): four workshops, trainers, online course, support beyond the workshop.'),
+    ('/cpd-for-primary-school-teachers/', 'Teacher training', 'P0.86', 'Rebuilt to Ian’s CPD review (9 Dec): four workshops, trainers, online course, support beyond the workshop.'),
     ('/about-us/', 'About us', 'P0.82', 'From the About Us v3 design (Desktop V3, Mobile V3). Placeholders are highlighted.'),
     ('/', 'Homepage', 'P0.84', 'From the Homepage v6 design (desktop and phone boards). Placeholders are highlighted.'),
     ('/active-school/', 'Active School', 'P0.55', 'From the Active School V2 design (desktop and phone boards). Placeholders are highlighted.'),

@@ -10,6 +10,8 @@ Three distinct offers, never blurred:
   - the Primary Dance CPD course, online, purchased separately;
   - professional development beyond the workshop, built into the subscriptions.
 
+P0.86 (10 Dec, Ian): intro copy runs the full width; the feedback section is simplified to the film beside one
+column of quotes (no coloured cards, no photo strip).
 P0.85 (10 Dec, Imogen's brief): the teaching-approaches section has four tabs (Dance, PE, Active everywhere,
 Wellbeing), each a flow diagram in HTML beside the teacher-facing explanation; the feedback section is
 "Taking confidence back into the classroom", with the teachers' film (Ian, 10 Dec).
@@ -259,19 +261,16 @@ inside = f'''<section class="tt-inside" id="inside" aria-labelledby="in-h"><div 
 {"".join(panels)}
 </div></section>'''
 
-# ---- 8. taking confidence back into the classroom: the teachers' film, then the quotes ----------------------
+# ---- 8. taking confidence back into the classroom: the teachers' film beside one column of quotes ------------
+# Simplified on 10 Dec (Ian): no coloured quote cards and no photo strip; the workshop photos are higher up.
 # The film is self-hosted on the Playground (720p, under 25 MiB) until it is on Cloudflare Stream; then it
 # moves to S.video() like every other film on the site. No captions yet.
-QUOTES = [('“A fantastic, engaging and inspirational Dance Workshop!”', 'Alex Young', 'PE Lead', 'pink25'),
-          ('“All teachers agreed it was the best PE CPD we’ve ever had.”', 'Mr Rodgers', 'PE Lead, Sheffield', 'peach'),
+QUOTES = [('“A fantastic, engaging and inspirational Dance Workshop!”', 'Alex Young', 'PE Lead'),
+          ('“All teachers agreed it was the best PE CPD we’ve ever had.”', 'Mr Rodgers', 'PE Lead, Sheffield'),
           ('“This has increased my confidence as a primary dance teacher and provided me with practical strategies that I can apply directly in my classroom.”',
-           'Nithya N', 'Trustpilot, September 2026', 'blue25')]
-quotes = ''.join(f'<figure class="fq bg-{bg}"><blockquote><p>{esc(q)}</p></blockquote><figcaption><strong>{esc(n)}</strong>, {esc(r)}</figcaption></figure>'
-                 for q, n, r, bg in QUOTES)
-PHOTOS = [('champions-practising', 'Teachers practising a routine together at an imoves workshop'),
-          ('workshop-practising', 'Teachers practising movements at an imoves dance workshop'),
-          ('staff-joining-in', 'School staff joining in during an imoves training session')]
-photos = ''.join(f'<li>{pic(n, a, cls="fb-photo")}</li>' for n, a in PHOTOS)
+           'Nithya N', 'Trustpilot, September 2026')]
+quotes = ''.join(f'<figure><blockquote><p>{esc(q)}</p></blockquote><figcaption><strong>{esc(n)}</strong>, {esc(r)}</figcaption></figure>'
+                 for q, n, r in QUOTES)
 film = (f'<figure class="fb-film"><video controls preload="none" playsinline width="1280" height="720" '
         f'poster="{IMG}teacher-testimonials-pe.jpg" aria-label="Video: teachers talk about imoves PE">'
         f'<source src="/{SLUG}/video/teacher-testimonials-pe.mp4" type="video/mp4"></video>'
@@ -280,13 +279,13 @@ feedback = f'''<section class="tt-feedback wrap" id="feedback" aria-labelledby="
 <h2 id="fb-h">Taking confidence back into the classroom</h2>
 <div class="fb-grid2">
   {film}
-  <figure class="burns"><span class="burns-mark" aria-hidden="true">“</span>
-    <blockquote><p>The staff and I thoroughly enjoyed the twilight session you delivered Tuesday evening.</p></blockquote>
-    <p><strong>What happened next:</strong> she ran a lunchtime dance session with pupils, who loved it.</p>
-    <figcaption><strong>Miss Burns</strong>, PE Co-ordinator</figcaption></figure>
+  <div class="fb-quotes">
+    <figure class="fb-lead"><blockquote><p>“The staff and I thoroughly enjoyed the twilight session you delivered Tuesday evening.”</p></blockquote>
+      <p class="fb-next"><strong>What happened next:</strong> she ran a lunchtime dance session with pupils, who loved it.</p>
+      <figcaption><strong>Miss Burns</strong>, PE Co-ordinator</figcaption></figure>
+    {quotes}
+  </div>
 </div>
-<div class="fq-list">{quotes}</div>
-<ul class="fb-photos">{photos}</ul>
 </section>'''
 
 # ---- 9. discuss your training requirements: the shared final band --------------------------------------------
