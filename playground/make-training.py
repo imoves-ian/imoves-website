@@ -177,7 +177,7 @@ beyond = S.band('peach', f'''
   <div class="by-copy">
     <p class="eyebrow"><span class="dot c-purple" aria-hidden="true"></span>Online training</p>
     <h2 id="by-h">Online CPD in every subscription</h2>
-    <p class="by-big"><span>We can’t train every member of staff for every moment.</span><span>We can support them in every moment.</span></p>
+    <p class="by-big"><span>You can’t train every member of staff for every moment.</span><span>You can support them in every moment.</span></p>
     <p>Every imoves subscription includes online CPD for every teacher in your school: short CPD videos and practical teaching guidance that sit beside the lessons, ready whenever staff need them.</p>
     <ol class="by-steps" aria-label="Learn, prepare, teach, review">{steps}</ol>
     <p>Teachers learn at their own pace, then prepare, teach and review with clear lesson structures and demonstrations, building their skills and confidence through teaching itself.</p>
