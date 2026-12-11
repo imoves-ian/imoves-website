@@ -613,8 +613,8 @@ def active_school():
         + K.section('Getting started',
             P('Two steps come before any big plan:')
             + K.steps([
-                ('Look honestly at what happens now', P(f'Across the whole day and for every child. See {asl("how")}.')),
-                ('Choose one change you can sustain', P(f'Get it working, then build from there. See {asl("start")}.')),
+                ('Look honestly at what happens now', P(f'Across the whole day and for every child. See {asl("how")}')),
+                ('Choose one change you can sustain', P(f'Get it working, then build from there. See {asl("start")}')),
             ], colour='pink')
             + P(f'Getting colleagues behind the change matters as much as the change itself. See {asl("onboard")}'))
         + K.section('What the research says',
@@ -808,8 +808,8 @@ PL_OFSTED = 'https://www.gov.uk/government/publications/research-review-series-p
 def physical_literacy():
     path = PL_PATH
     title = 'What is physical literacy? A guide for primary PE | imoves'
-    desc = ('What physical literacy means, how it differs from fundamental movement skills, and why practising and applying '
-            'skills, confidence and enjoyment belong at the heart of primary PE.')
+    desc = ('What physical literacy means, how it differs from fundamental movement skills, and why skills, confidence '
+            'and enjoyment belong at the heart of primary PE.')
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",'
           '"headline":"What is physical literacy, and why should it be at the heart of primary PE?",'
           '"about":["Physical literacy","Fundamental movement skills","Primary physical education"],'
@@ -977,8 +977,8 @@ def curriculum_2028():
     path = NC_PATH
     h1 = 'The proposed 2028 primary PE curriculum: five things PE leads can start doing now'
     title = 'The 2028 primary PE curriculum: 5 things to do now | imoves'
-    desc = ('What the proposed national PE curriculum for 2028 says, what it means for primary schools, and five practical ways PE leads '
-            'can strengthen progression, confidence and learning now.')
+    desc = ('What the proposed 2028 national PE curriculum says for primary schools, and five practical ways PE leads '
+            'can strengthen progression and confidence now.')
     ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",'
           f'"headline":"{h1}",'
           '"about":["Proposed national curriculum for physical education","Primary PE","Fundamental movement skills"],'
