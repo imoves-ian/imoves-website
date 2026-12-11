@@ -293,7 +293,7 @@ EXTRAS = [  # Imogen's eight (11 Dec 2026): name, image, width, height, ext, alt
     ('Progression of skills', 'res-progression', 1123, 791, 'jpg', 'The imoves PE progression of skills for KS1, at a readable size', ''),
     ('Curriculum maps', 'res-curriculum-map', 881, 569, 'jpg', 'An imoves PE curriculum map showing the units for each term and age group, at a readable size', ''),
     ('Staff training resources', 'res-staff-training', 1400, 755, 'jpg', 'A still from an imoves staff training video on the logical and sequential progression of skills', ''),
-    ('Useful templates', None, 0, 0, '', '', '[Useful templates: preview image to supply]')]
+    ('Useful templates', 'res-templates', 1400, 787, 'jpg', 'An illustration of a laptop showing an editable checklist template', '')]
 ex_items = []  # plain pictures, no click-to-enlarge (Ian, 11 Dec 2026)
 for n, key, w, h, ext, alt, note in EXTRAS:
     if key:
