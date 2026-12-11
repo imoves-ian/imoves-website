@@ -529,7 +529,6 @@ dict(path='how-can-i-use-standing-in-line-activities-in-a-primary-school', area=
      h1='How can I make lining up and transitions active?', crumb='Lining up and transitions',
      answer=P('Lining up is often when behaviour slips, because waiting is boring. Give children something to do: march to the beat, follow '
               'a short action rhyme, or move to music as they go. Once they know it, you can use it anywhere, even without music.'),
-     sections=[('Try it: the marching rhyme', '<blockquote>“Oh, we’re marching in a line,<br>We’re waiting to move,<br>We can touch our toes,<br>We can touch the sky,<br>We can do a funky groove!”</blockquote>')],
      main=dict(heading='Video and transcript', transcript=True),
      review=[PROV, VIDEO, ('AS2', 'The audit proposed widening this page to transitions generally; the preview widens the question only, with no new activities added.')],
      changed=['Question widened to transitions; the marching rhyme pulled out so it works without the video.'],

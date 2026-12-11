@@ -308,8 +308,7 @@ def tidy(blocks, cut=None):
             if len(txt) > 140:
                 b = ('p', b[2])
             else:
-                if skipping is not None and b[1] <= skipping:
-                    skipping = None
+                skipping = None      # a cut section ends at the next heading of any level
                 if any(re.search(c, txt, re.I) for c in CUT + (cut or [])):
                     if not re.search(r'^transcript', txt, re.I):
                         skipping = b[1]

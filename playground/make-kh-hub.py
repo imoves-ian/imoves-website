@@ -18,13 +18,14 @@ relevant route into imoves, and (Playground only) the preview notes.
 Claims the Knowledge Hub review found unsupported, and every Group B item, are left in place but
 highlighted, each with its review marker, so they can be judged in context.
 """
-import re
+import html, re
 
 import knowledge as K
 import legacy as L
 import shared as S
 from shared import esc, ph
 from kh_pages import PAGES, href, SAFEGUARDING, BOUNDARY
+from kh_video import GUIDES
 
 DECISION = {'retain': 'Retained', 'improve': 'Improved', 'consolidate': 'Consolidated', 'review': 'Under review'}
 
@@ -46,6 +47,39 @@ def status_chip(p):
 
 def collapsed(summary, inner):
     return f'<details class="kh-more"><summary>{summary}</summary><div class="kh-legacy">{inner}</div></details>'
+
+
+def split(blocks, pat):
+    """(introduction, transcript): the transcript starts at the first heading or paragraph matching pat."""
+    if not pat:
+        return [], blocks
+    for i, b in enumerate(blocks):
+        if b[0] in ('h', 'p') and re.search(pat, html.unescape(re.sub(r'<[^>]+>', '', b[-1])).strip()):
+            return blocks[:i], blocks[i:]
+    raise SystemExit(f'transcript start not found: {pat}')
+
+
+def fix(html_, fixes):
+    """Light corrections of obvious transcription errors, marked on the page (the source on main is unchanged)."""
+    for old, new in fixes or ():
+        html_ = html_.replace(html.escape(old, quote=False), f'<span class="kh-fix" title="Transcription corrected; the original reads: {esc(old)}">{esc(new)}</span>')
+    return html_
+
+
+def guide_html(g):
+    """The teacher summary under the video: learning points, tips, ideas, then the Knowledge Centre's additions apart."""
+    out = ''
+    li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
+    if g.get('learn'):
+        out += K.section('Key learning points', '<p class="kh-from">From the video</p>' + li(g['learn']), cls='kh-guide')
+    if g.get('tips'):
+        out += K.section('Hints and tips', '<p class="kh-from">From the video</p>' + li(g['tips']), cls='kh-guide')
+    if g.get('ideas'):
+        out += K.section('Ideas to try', '<p class="kh-from">From the video</p>' + li(g['ideas']), cls='kh-guide')
+    if g.get('kc'):
+        items = ''.join(f'<li>{t} <span class="kh-kc-src">({esc(src)})</span></li>' for t, src in g['kc'])
+        out += K.callout('From the imoves Knowledge Centre (not said in the video)', f'<ul>{items}</ul>', 'purple')
+    return out
 
 
 def dedupe(blocks, others):
@@ -77,11 +111,14 @@ def build(p):
         blocks = blocks[:first] + blocks[first + 1:]
 
     hero = K.article_hero(area, esc(p['h1']), p['answer'], p['crumb'], meta=status_chip(p), aside=aside)
+    g = GUIDES.get(path)
 
     body = ''
     if p.get('safeguarding') and p.get('safeguarding_first'):
         body += K.callout(ph('[Review B1]') + ' Before you start', SAFEGUARDING, 'green')
-    if p.get('points'):
+    if g:
+        body += guide_html(g)
+    elif p.get('points'):
         title = p.get('points_title', 'In short')
         body += f'<section class="kh-points"><h2>{esc(title)}</h2>{"<ul>" + "".join(f"<li>{x}</li>" for x in p["points"]) + "</ul>"}</section>'
     for h2, inner in p.get('sections', []):
@@ -92,7 +129,23 @@ def build(p):
     legacy = L.render(blocks, flags=flags, youtube_colour=vcolour)
     heading = m.get('heading', 'From the original page')
     words = len(L.text_of(blocks).split())
-    if m.get('transcript') or (not m.get('article') and words > 900):
+    if g:
+        if g.get('note'):
+            body += K.section('The original page text',
+                              f'<p class="kh-source">{esc(g["note"])} {ph("[Review: no transcript]")}</p>'
+                              + collapsed(f'Read the original page text ({words:,} words)', legacy))
+        else:
+            intro, tr = split(blocks, g.get('starts'))
+            tw = len(L.text_of(tr).split())
+            note = ('<p class="kh-source">The complete transcript, as published on the live page. Obvious transcription errors are corrected '
+                    'and marked; nothing else is changed.</p>' if g.get('fixes') else
+                    '<p class="kh-source">The complete transcript, as published on the live page.</p>')
+            sec = note + collapsed(f'Read the full transcript ({tw:,} words)', fix(L.render(tr, flags=flags, youtube_colour=vcolour), g.get('fixes')))
+            iw = len(L.text_of(intro).split())
+            if iw > 40:
+                sec += collapsed(f'Other text from the original page ({iw:,} words)', fix(L.render(intro, flags=flags, youtube_colour=vcolour), g.get('fixes')))
+            body += K.section('Full video transcript', sec)
+    elif m.get('transcript') or (not m.get('article') and words > 900):
         inner = collapsed(f'Read the full text ({words:,} words)', legacy)
         intro = '<p class="kh-source">This is the original page’s text, kept in full. The answer above is the short version.</p>'
         body += K.section(esc(heading), intro + inner)
@@ -105,7 +158,7 @@ def build(p):
         title = L.h1(a['src']) or a['heading']
         note = (f'<p class="kh-source">Brought in from <a href="/{a["src"]}/">{esc(title)}</a>, '
                 f'which is proposed to redirect here later. Nothing has been redirected. {ph("[Consolidation: check what to keep]")}</p>')
-        body += K.section(esc(a['heading']), note + collapsed(f'Show this material ({n:,} words)', L.render(ab, flags=flags, youtube_colour=vcolour)))
+        body += K.section(esc(a['heading']), note + collapsed(f'Show this material ({n:,} words)', fix(L.render(ab, flags=flags, youtube_colour=vcolour), (g or {}).get('fixes'))))
 
     if p.get('safeguarding') and not p.get('safeguarding_first'):
         body += K.callout(ph('[Review B1]') + ' Safeguarding', SAFEGUARDING + f'<p>{BOUNDARY}</p>', 'green')
@@ -123,7 +176,15 @@ def build(p):
         kept.append('Every download, at its existing address.')
     kept.append('The original text, in full' + (' (folded away)' if m.get('transcript') else '') + '.')
     changed = list(p.get('changed', [])) + ['Old “free trial” adverts in the middle of the text are left out; one next step at the end instead.']
-    notes = K.review_panel(p['review'], kept, changed)
+    review = list(p['review'])
+    if g:
+        review.insert(0, ('Teacher summary', 'Key learning points, hints and tips and ideas are written for this preview from the transcript '
+                          '(or the page text where there is none). The Knowledge Centre box is kept apart and names its sources. Not yet reviewed by imoves.'))
+        if g.get('fixes'):
+            review.append(('Transcript corrections', 'Corrected in the displayed transcript only: '
+                           + '; '.join(f'“{esc(a)}” to “{esc(b)}”' for a, b in g['fixes']) + '.'))
+        changed.insert(0, 'A teacher summary under the video; the full transcript kept in an expandable section.')
+    notes = K.review_panel(review, kept, changed)
     K.write(path, K.page(path, K.article(hero, body, notes, strip_status(p))))
 
 

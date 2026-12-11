@@ -174,3 +174,10 @@
 .kh-hub-index{margin:0}
 .kh-hub-index .kh-status{margin-left:6px;font-size:.8rem;padding:2px 9px;background:var(--pale)}
 .kh-hub-index .kh-status.s-review{background:var(--orange50)}
+
+/* ---- P0.103: teacher summaries on video-led pages ---- */
+.kh-from{font-size:.95rem!important;font-weight:700;color:var(--orange-text);text-transform:uppercase;letter-spacing:.04em;margin:-6px 0 8px!important}
+.kh-guide ul{padding-left:1.3em}
+.kh-guide li+li{margin-top:.45em}
+.kh-kc-src{font-size:.92rem;color:var(--purple)}
+.kh-fix{background:var(--lilac);border-radius:4px;padding:0 3px;text-decoration:underline dotted var(--purple);cursor:help}
