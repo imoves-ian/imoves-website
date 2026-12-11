@@ -305,7 +305,8 @@ GUIDES = {
           '<strong>Gather local evidence:</strong> Use your own class, with children colleagues know.',
           '<strong>Don’t try to be superhuman:</strong> Change your class first, then help change the school.'],
     kc=[KC('<strong>Figures not used:</strong> The video’s research figures (an “additional year” of attainment, “15 minutes” more focus) are not used by the Knowledge Centre.', 'Active School; EV-011, COR-028'),
-        KC('<strong>Where to start:</strong> The Active School Review’s seven questions can help a school decide where to start.', 'Active School, section 8.3')],
+        KC('<strong>Plain roles:</strong> Senior leaders, the PE or active school lead, a few ambassador teachers, teaching assistants, lunchtime staff and pupils each have a part to play.', 'Active School, section 8.2'),
+        KC('<strong>Confidence is a need, not a judgement:</strong> Staff confidence should not become a reason for mandatory training or for judging teachers.', 'Active School, section 8.6')],
 ),
 
 # --------------------------------------------------------------------------------------------- Wellbeing

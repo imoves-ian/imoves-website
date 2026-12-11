@@ -207,3 +207,5 @@
 .kh-year-key .k1 i{background:#fff;border-top:4px solid var(--purple)}.kh-year-key .k2 i{background:var(--peach)}
 /* P0.108 a cross-link to a page that lives in another area */
 .kh-also{margin-left:6px;font-size:.8rem;color:var(--ink);opacity:.75;white-space:nowrap}
+/* P0.109: a second, quieter route in the closing panel */
+.kh-next-also{margin:14px 0 0!important;font-size:.95rem}

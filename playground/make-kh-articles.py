@@ -531,81 +531,264 @@ def active_classrooms():
 # =====================================================================================================
 # 6. Creating an Active School (Active Schools example) - /teacher-knowledge-hub/creating-an-active-school
 # =====================================================================================================
+# P0.109 (Ian, 11 Dec 2026, "Complete the Playground Experience"): the four Active School articles, from the four drafts in
+# the Knowledge Hub plan (written from the approved Active School document, 11 Dec 2026). The Active School Review is not
+# mentioned on any page and nothing implies it is available: none of its questions, response options, recommendation logic,
+# action library or school-specific process is reproduced. The four pages link to one another.
+AS_PATH = 'teacher-knowledge-hub/creating-an-active-school'
+HOW_PATH = 'teacher-knowledge-hub/how-active-is-our-school'
+START_PATH = 'teacher-knowledge-hub/making-your-primary-school-more-active'
+ONBOARD_PATH = 'how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school'
+AS_LINKS = {
+    'create': ('Creating an Active School', f'/{AS_PATH}/'),
+    'how': ('How active is our school? A simple way to find out', f'/{HOW_PATH}/'),
+    'start': ('Where should we start making our school more active?', f'/{START_PATH}/'),
+    'onboard': ('How can I get my head teacher and colleagues on board?', f'/{ONBOARD_PATH}/'),
+}
+def asl(key, text=None):
+    t, h = AS_LINKS[key]
+    return f'<a href="{h}">{text or t}</a>'
+
+
+def new_head(path, h1, title, desc, about):
+    """The head for a new page at a new address: no live page to copy. No dates, authors or ratings are claimed."""
+    about_j = ','.join(f'"{a}"' for a in about)
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",'
+          f'"headline":"{h1}","about":[{about_j}],'
+          '"author":{"@type":"Organization","name":"imoves"},"publisher":{"@type":"Organization","name":"imoves"},'
+          f'"mainEntityOfPage":"https://imoves.com/{path}"' '}</script>')
+    return dict(title=title, desc=desc, meta='', ld=ld, canonical=f'https://imoves.com/{path}')
+
+
+def as_review_common():
+    return ('AS-R', 'The Active School Review is not mentioned, as the plan proposed, pending Ian’s decision. Nothing on this page lists or paraphrases its questions, '
+                    'response options, recommendation logic, action library or school-specific process, and nothing says it is available or included in a subscription.')
+
+
 def active_school():
-    path = 'teacher-knowledge-hub/creating-an-active-school'
+    path = AS_PATH
     hero = K.article_hero('active-schools', 'Creating an Active School',
-        P('An Active School makes physical activity a normal, enjoyable part of the whole school day for every child: in lessons, PE, play, clubs and events. '
-          'It is built gradually, from what the school already does, rather than as another initiative.')
-        + P('This guide sets out the five areas of an Active School, ideas for each part of the day, and seven questions to help you decide where to start.'),
+        P('An Active School makes physical activity a normal, enjoyable part of every child’s school day: in lessons, PE, play, clubs and events. '
+          'It is built gradually from what the school already does, not launched as another initiative.')
+        + P('Most primary schools already have plenty of moments when children could move: the start of the day, lessons, lining up, breaktimes, lunchtimes and clubs. '
+            'Becoming an Active School is about using those moments well, for every child. Our short version: <strong>use the moments already there</strong>.'),
         'Creating an Active School')
     body = (
-        K.section('The five areas of an Active School',
+        K.section('More than a school with lots of activities',
+            P('A school can run many clubs and a big Sports Day and still not be an Active School. The difference is less about what is offered and more about what actually happens, and for whom.')
+            + K.table(['A school that offers lots of activities', 'An Active School'], [
+                ['Activity happens mostly in PE, clubs and events', 'Activity is part of <strong>every day</strong>, in lessons, between lessons and at break as well'],
+                ['Success is judged by what is on offer', 'Success is judged by <strong>who takes part and what children experience</strong>'],
+                ['Keen, confident children do most of it', 'Activities are chosen so that <strong>every child can and wants to join in</strong>'],
+                ['A few enthusiasts run it', '<strong>Leaders and staff share it</strong>'],
+                ['Activity is done to children', '<strong>Children have a say</strong>, and the school acts on what it hears'],
+            ]))
+        + K.section('The five areas of an Active School',
             P('These are connected parts of one school day, not five separate projects. Leadership, staff confidence and listening to children support every other area.')
             + K.cards([
                 ('Active Classrooms', P('Movement within learning, short movement breaks and active transitions, in every class.') + P('<em>Ideas:</em> Active Blasts; Choose Between and circuits in lessons; a marching rhyme while lining up.')),
-                ('High-quality PE', P('The PE time children actually receive, with progression, breadth and confident teaching.') + P('<em>Ideas:</em> small-sided games and mini-games to cut waiting; start simple and give lots of practice.')),
-                ('Active Play', P('Breaktimes and lunchtimes with varied choices, child-led play and support for less confident children.') + P('<em>Ideas:</em> activity zones such as ball games, creative play and dance; supervisors who facilitate play; children suggesting new zones.')),
-                ('Wider Experiences', P('Clubs, events and inspiring experiences through the year, with fair access, and active travel as an option.') + P('<em>Ideas:</em> a wheelie club with bikes and scooters; Pilates for kids; walking buses; Sports Day.')),
-                ('Making It Happen', P('Leaders making movement a shared priority, and listening to children and acting on their views.') + P('<em>Ideas:</em> a lead and a few ambassador teachers who try things first and share them; a children’s activity forum.')),
+                ('High-quality PE', P('The PE children actually receive, taught progressively and confidently. Everyday activity adds to PE; it never replaces it.') + P('<em>Ideas:</em> small-sided games and mini-games to cut waiting; start simple and give lots of practice.')),
+                ('Active Play', P('Breaktimes and lunchtimes with varied choices and room for children’s own play, with adults helping children who hold back.') + P('<em>Ideas:</em> activity zones such as ball games, creative play and dance; supervisors who facilitate play; children suggesting new zones.')),
+                ('Wider Experiences', P('Clubs, events and inspiring experiences through the year, with fair access. Active travel can be part of this.') + P('<em>Ideas:</em> a wheelie club with bikes and scooters; Pilates for kids; walking buses; Sports Day.')),
+                ('Making It Happen', P('Leaders who make movement a shared priority, and a school that listens to children.') + P('<em>Ideas:</em> a lead and a few ambassador teachers who try things first and share them; a children’s activity forum.')),
             ]))
-        + K.section('Across the school day', K.table(['Part of the day', 'What it is for', 'Ideas'], [
-            ['Before school', 'A gentle start, play and social time', '“Start your day” Active Blasts; a breakfast wheelie club'],
-            ['Lessons', 'Learning the lesson’s content through movement', 'Active learning methods'],
-            ['Short movement moments', 'Energising, settling and refocusing', 'Active Blasts between tasks'],
-            ['Transitions', 'Turning waiting time into short, structured activity', 'Line activities in corridors and queues'],
-            ['PE and dance', 'Progressive teaching of movement, personal and social skills', 'A broad, progressive PE curriculum'],
-            ['Break and lunch', 'Play, choice and friendship', 'Activity zones and trained supervisors'],
-            ['After school', 'Trying new things, belonging, competition', 'A range of clubs children want to join'],
-            ['Events', 'Celebration and new activities', 'Sports Day, themed weeks, Active Advent'],
-        ]) + K.callout('Active 30', P('Aim for every child to be active for at least 30 minutes across the school day, through PE, active lessons and breaks, active play and clubs. This is part of the 60 minutes a day children need, not instead of good PE.'), 'pink'))
-        + K.section('Who does what', K.table(['Who', 'How they help'], [
-            ['Senior leaders', 'Make physical activity part of the school’s priorities; protect PE and breaktime; give staff time'],
-            ['PE or active school lead', 'Understand current provision, coordinate, support colleagues and review'],
-            ['Class teachers', 'Active lessons, movement breaks and routines; noticing children who miss out'],
-            ['Teaching assistants', 'Helping individual children join in, including at break'],
-            ['Lunchtime supervisors', 'Facilitating zones and games; noticing who is left out'],
-            ['Pupils', 'Ideas and feedback; leading games; being role models'],
-            ['Parents and carers', 'Active travel; supporting clubs and events'],
-        ]))
-        + K.section('Seven questions to decide where to start',
-            P('They can be answered informally, in one staff meeting or over a term.')
+        + K.section('Across the school day', K.table(['Part of the day', 'What it is for', 'Example'], [
+            ['<strong>Before school</strong>', 'A gentle start, play, social time', 'A morning Active Blast; a breakfast wheelie club'],
+            ['<strong>Lessons</strong>', 'Learning the lesson’s content through movement', 'Choose Between: children stand for one answer, crouch for another'],
+            ['<strong>Between tasks</strong>', 'Energising, settling or refocusing a class', 'A two to five minute movement break behind chairs'],
+            ['<strong>Transitions</strong>', 'Turning waiting time into short, calm activity', 'A marching rhyme while lining up'],
+            ['<strong>PE and dance</strong>', 'Progressive teaching of movement and personal and social skills', 'Small-sided games so fewer children wait'],
+            ['<strong>Break and lunch</strong>', 'Play, choice, friendship', 'Simple zones: ball games, dance, a quieter movement space'],
+            ['<strong>After school</strong>', 'Trying new things, belonging, competition', 'A range of clubs, not only team sports'],
+            ['<strong>Events</strong>', 'Celebration and trying something new', 'A Sports Day carousel that introduces a new lunchtime game'],
+        ]) + P('<strong>A useful test for any event:</strong> what will children do differently next week because of it?')
+           + K.callout('Active 30', P('Aim for every child to be active for at least 30 minutes across the school day, through PE, active lessons and breaks, active play and clubs. This is part of the 60 minutes a day children need, not instead of good PE.'), 'pink'))
+        + K.section('Who does what', UL([
+            '<strong>Senior leaders</strong> make physical activity part of the school’s priorities, protect PE and breaktime, and give staff time.',
+            '<strong>The PE or active school lead</strong> coordinates, supports colleagues and keeps an eye on what is working.',
+            '<strong>Class teachers</strong> use active lessons, movement breaks and routines, and notice who misses out.',
+            '<strong>Teaching assistants and lunchtime staff</strong> help children join in. Lunchtime staff don’t need to lead a workout; they set up, explain simple rules and draw in children at the edge.',
+            '<strong>Pupils</strong> share ideas, lead games and tell you what would help them join in.',
+            '<strong>Parents and carers</strong> support active travel, clubs and events.']))
+        + K.section('Getting started',
+            P('Two steps come before any big plan:')
             + K.steps([
-                ('What happens now?', P('Look at the whole week across the five areas: before school, lessons, breaktimes and after school.')),
-                ('What is working, and for whom?', P('Strengths to build on, and children who seem to miss out.')),
-                ('What do we most want to address first?', P('The school chooses its focus. A few changes staff believe in matter more than a long list, for example daily Active Blasts in every class, or supervisor training and two new zones.')),
-                ('What might make it difficult?', P('Time, staff confidence, space or equipment, engaging staff, children’s participation, or finding suitable activities. Naming the barrier shapes the first action.')),
-                ('What will help staff feel confident?', P('Short practical training, a colleague who tries it first, and time to share successes at staff meetings.')),
-                ('How will we start?', P('Start small, with something that can happen every day. Plan, launch, embed and review is a useful rhythm, not a set of compulsory stages.')),
-                ('How will we know it is working?', P('Look at simple signs, without new paperwork: do more staff use movement routinely? Do more children join in at break, and who still doesn’t? What do children say?')),
-            ], colour='pink'))
+                ('Look honestly at what happens now', P(f'Across the whole day and for every child. See {asl("how")}.')),
+                ('Choose one change you can sustain', P(f'Get it working, then build from there. See {asl("start")}.')),
+            ], colour='pink')
+            + P(f'Getting colleagues behind the change matters as much as the change itself. See {asl("onboard")}'))
         + K.section('What the research says',
-            P('Children need regular physical activity, and fewer than half of children in England get enough. Schools can provide many of the opportunities, through PE, active lessons and breaks, play, clubs and events. '
-              'Research shows that adding activity to the school day is possible and that children often enjoy it, but evidence that it improves attainment, attendance, behaviour or wellbeing is mixed or modest. '
-              'imoves helps schools make movement a normal, enjoyable part of every day for every child, because that is good for children in itself, not because it guarantees particular results.'))
+            P('Children need regular physical activity, and fewer than half of children in England get enough. Schools can provide many of the opportunities, and children often enjoy them. '
+              'But school programmes have found it hard to raise children’s overall activity by much, and evidence that activity improves attainment, attendance, behaviour or wellbeing is mixed or modest. '
+              'We help schools make movement a normal, enjoyable part of every day because that is good for children in itself, not because it guarantees particular results.'))
         + K.download('Active Schools Guide', '/files/downloads/active-schools-guide.pdf', 'The printable guide (PDF).', 'Download the guide',
                      note=f'{rv("AS2")} The current download, unchanged.')
         + P('For more support, email Imogen at <a href="mailto:imogen@imoves.com">imogen@imoves.com</a>.')
         + K.next_step('school', 'Whole-school support from imoves',
-            P('imoves Active School brings together Active Blasts, active lessons, PE, breaktime supervisor training and roll-out support for leaders, so the whole school can move more every day.'),
+            P(f'imoves Active School brings together Active Blasts, active lessons, PE, breaktime supervisor training and roll-out support for leaders, so the whole school can move more every day {rv("AS4")}.'),
             'active-school-guide')
-        + K.read_next([('How do I plan a Sports Day every child enjoys?', '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/'),
-                       ('How do I build an active school without another initiative?', '/blog-how-to-build-an-active-school-without-creating-another-initiative/'),
-                       ('What teaching methods can I use in active learning?', '/what-teaching-methods-can-i-use-in-active-learning/'),
-                       ('How can I use structured play in my primary school?', '/structured-active-play/'),
-                       ('How can I use standing-in-line activities?', '/how-can-i-use-standing-in-line-activities-in-a-primary-school/')])
+        + K.read_next([AS_LINKS['how'], AS_LINKS['start'], AS_LINKS['onboard'],
+                       ('How do I plan a Sports Day every child enjoys?', '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/'),
+                       ('How can structured active play get more children active at breaktime?', '/structured-active-play/'),
+                       ('How can I fit more activity into the school day? (Active 30)', '/how-can-i-fit-more-activity-into-the-primary-school-day/')])
     )
     notes = K.review_panel([
-        ('Provisional', 'Imogen and Ian: a provisional editorial preview, not an approved publication. The page is rewritten as a guide from the approved Active School document (11 Dec 2026), as planned in the Playground decisions (P0.68); Imogen to write or review before staging.'),
-        ('AS1', 'The five areas are the current ones (Active Classrooms, High-quality PE, Active Play, Wider Experiences, Making It Happen), replacing the 2024 guide’s (Mindset, Active Learning, Structured Active Play, High-quality PE, Active Clubs and Travel). The fixed four-step programme (Ignition, Blast Off, Flight, Touchdown) is replaced by the optional seven questions.'),
+        ('Provisional', 'Imogen and Ian: draft 1 of the Active School articles (Knowledge Hub plan, P0.109), written from the approved Active School document (11 Dec 2026). Not yet reviewed by Imogen.'),
+        as_review_common(),
+        ('AS1', 'The five areas are the current ones (Active Classrooms, High-quality PE, Active Play, Wider Experiences, Making It Happen), replacing the 2024 guide’s. The fixed four-step programme is not used. '
+                'The earlier preview’s “seven questions” section is gone: the first two steps now link to their own articles, so the three pages don’t repeat each other, and the six barriers it listed are no longer on this page.'),
         ('AS2', 'The Active Schools Guide PDF is kept unchanged as the download, but it still contains the historical claims this page no longer makes (“an additional year”, “15 minutes”, brain and hormone claims). Decide whether to keep linking it until a corrected edition exists.'),
         ('AS3', 'Inclusion and SEND across the day need specialist review before any detailed guidance is added (Active School document, section 7).'),
         ('AS4', 'Confirm the Active School product description in the closing panel against the current package.'),
-    ], kept=['The address, title and description', 'The PDF download and the contact for Imogen', 'The ideas from the existing guide: activity zones, line activities, small-sided games, wheelie club, Pilates, walking buses, ambassadors', 'The reading links'],
-       changed=['The 2017 “additional year” and “15 minutes” claims and the four-month claim removed; approved evidence wording instead (this also covers correction A7 for this page)',
-                'The five areas updated to the agreed model', '“Two hours+ of PE per week is essential” and the “7 to 12 minutes of activity” figure removed (not supported)',
-                '“The happiest, healthiest schools are also the most successful” removed', 'Active 30 explained with the approved wording'])
-    strip = K.preview_strip('Example article (Active Schools): a provisional editorial preview rewritten from the approved Knowledge Centre document.')
+    ], kept=['The address, title and description', 'The PDF download and the contact for Imogen', 'The five areas, the school-day table, Active 30 and the research summary'],
+       changed=['A new opening comparison: a school with lots of activities and an Active School (Active School document, 1.5)',
+                'The school-day table now gives one concrete example for each part of the day; the event test added',
+                '“Getting started” replaces the seven questions, linking to the three companion articles'])
+    strip = K.preview_strip('Active Schools article 1 of 4: a provisional editorial preview rewritten from the approved Knowledge Centre document.')
     K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+def how_active():
+    path = HOW_PATH
+    h1 = 'How active is our school? A simple way to find out'
+    title = 'How active is our school? A simple way to find out | imoves'
+    desc = ('Look beyond the timetable: a simple way for primary school leaders to see what really happens in a normal week, '
+            'and for whom, without new forms.')
+    head = new_head(path, h1, title, desc, ['Active schools', 'Physical activity in primary schools'])
+    hero = K.article_hero('active-schools', h1,
+        P('To find out how active your school really is, look beyond what is on the timetable. Ask what actually happens across a normal week, which children take part, and what they experience.')
+        + P('You can do this in a few weeks, using information you already have, without new forms or tracking.'),
+        'How active is our school?')
+    body = (
+        K.section('Why the timetable isn’t enough',
+            P('Most schools can list what they offer: two PE lessons, a set of clubs, a playground with equipment. That tells you what is offered. It doesn’t tell you what children actually get. Four questions help separate the two:')
+            + K.table(['Look at', 'Ask', 'What it can reveal'], [
+                ['<strong>What is offered</strong>', 'What is planned or available?', 'Movement breaks are available to every class'],
+                ['<strong>What actually happens</strong>', 'How often, and in how many classes?', 'Daily in two classes, rarely in the rest'],
+                ['<strong>Who takes part</strong>', 'Who joins in, and who usually doesn’t?', 'Clubs are full of children who already love sport'],
+                ['<strong>What children experience</strong>', 'What do they enjoy, find hard or avoid?', 'Some children spend every lunchtime at the edge of the playground'],
+            ])
+            + P('Daily movement in a few classes is not the same as occasional movement across the whole school. Both are useful to know, and they lead to different next steps.'))
+        + K.section('Walk through a normal week',
+            P('Pick an ordinary week, not one with Sports Day or a residential in it. With one or two colleagues, go through the day in order: before school, lessons, the moments between lessons, '
+              'lining up and moving around school, PE, breaktimes, lunchtimes, after school, and the events that happen across the year. For each part, note what is offered, what actually happens, and anything you’re unsure about.')
+            + P('Two things often surprise schools:')
+            + UL(['<strong>PE time.</strong> The timetable may show two hours, but lessons can be lost to assemblies, rehearsals, hall bookings or wet weather. Asking teachers how many PE lessons were missed last half term gives a truer picture than the timetable.',
+                  '<strong>Breaktimes.</strong> A busy playground can hide children who rarely move. Being busy is not the same as every child being active.']))
+        + K.section('Use what you already have',
+            P('You don’t need a survey or a spreadsheet. Most of the information is already in school:')
+            + UL(['<strong>Club registers</strong> you keep for safety. Once a term, look at which year groups and groups of children are under-represented.',
+                  '<strong>Staff knowledge.</strong> Class teachers and lunchtime staff usually know which children rarely join in. Ten minutes at a staff meeting can tell you more than a form.',
+                  '<strong>The playground itself.</strong> Walk round at one lunchtime. Which areas are busy? Who isn’t in any of them?',
+                  '<strong>Children’s views.</strong> A class discussion or a school council meeting. Ask what they enjoy, what they avoid and what would help them join in. Listen to quieter and less active children, not just the keenest.',
+                  '<strong>A quick word with teachers</strong> about how often their class moves during lessons and between them.'])
+            + K.callout('No individual tracking',
+                P('imoves never asks schools to track individual children. The aim is to notice patterns and act on them, for example “few girls in upper Key Stage 2 come to after-school clubs”, not to build records on individual pupils.'), 'pink'))
+        + K.section('Be honest about what you don’t know',
+            P('“We’re not sure” is a useful finding, not a failure. If nobody knows what happens at lunchtime for the least active children, that is where to look next. A weaker area is an opportunity to choose, not a judgement on staff.'))
+        + K.section('What to avoid', UL([
+            '<strong>Scores and ratings.</strong> A single number hides the differences that matter.',
+            '<strong>Judging success by attainment or attendance data.</strong> Too many other things affect them.',
+            '<strong>Collecting data nobody will use.</strong>',
+            '<strong>Making the review a project in itself.</strong> It should lead quickly to a decision.']))
+        + K.section('What you end up with',
+            P('A short note, one side of A4 at most:')
+            + UL(['what is working well, and for whom', 'where what is offered and what happens don’t match', 'which children seem to miss out', 'what you’re still unsure about'])
+            + P(f'That note is your starting point. The next step is choosing what to change first: see {asl("start")}'))
+        + K.section('Other frameworks you may meet',
+            P('Some local areas offer the Creating Active Schools framework, which includes a school profile. The DfE’s enrichment resources include a self-assessment tool, and Public Health England’s '
+              '<em>What works in schools and colleges to increase physical activity</em> (2019) sets out eight principles for a whole-school approach. '
+              f'If your school already uses one of these, use what it tells you; you don’t need to start again {rv("HA2")}.'))
+        + K.next_step('school', 'See how imoves supports the whole school day',
+            P('imoves Active School brings Active Blasts, active lessons, PE and breaktime support together, so a school can act on what it finds.'),
+            'how-active-is-our-school')
+        + K.read_next([AS_LINKS['create'], AS_LINKS['start'], AS_LINKS['onboard'],
+                       ('How can structured active play get more children active at breaktime?', '/structured-active-play/'),
+                       ('Back to the Knowledge Hub', K.HUB + '#active-schools')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'A new article (Active Schools draft 2 in the Knowledge Hub plan), Playground only, for Imogen and Ian. Written from the approved Active School document, sections 1.4, 7.5, 8.5 and 9.'),
+        as_review_common(),
+        ('HA1', 'Ian: the plan left a placeholder here for a possible mention of the Active School Review. Nothing is said about it on this page until you decide. If it is mentioned, describe it only as optional support that helps a leader choose practical improvements.'),
+        ('HA2', 'The other frameworks are named without links or detail: the DfE self-assessment tool and the Creating Active Schools profile are not reproduced. Check the names before publication.'),
+        ('HA3', 'The closing panel’s description of imoves Active School needs the same confirmation as AS4.'),
+    ], kept=['Nothing: a new page'],
+       changed=['New page at a new address in Active Schools', f'Proposed title: “{title}” ({len(title)} characters); description as in the page head. For the SEO Manager'])
+    strip = K.preview_strip('Active Schools article 2 of 4 (new): a provisional draft for educational review.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
+
+
+def where_to_start():
+    path = START_PATH
+    h1 = 'Where should we start making our school more active?'
+    title = 'Where to start making your school more active | imoves'
+    desc = ('Start with one daily change that staff believe in. Practical first steps for primary schools, an example half term '
+            'and how to know it’s working.')
+    head = new_head(path, h1, title, desc, ['Active schools', 'Physical activity in primary schools'])
+    hero = K.article_hero('active-schools', h1,
+        P('Start with one change that can happen every day, that staff believe in, and that fits what you found when you looked at your school. '
+          'For many schools that is a short movement break in every class.')
+        + P('Get one thing working well before adding the next.'),
+        'Where to start')
+    body = (
+        K.section('What makes a good first change', UL([
+            '<strong>It happens often.</strong> Something every day builds a habit faster than a termly event.',
+            '<strong>Any member of staff can do it.</strong> No specialist knowledge, no new equipment, no extra planning.',
+            '<strong>It reaches everyone.</strong> Every class, or the children who currently miss out, rather than the children who are already keen.',
+            '<strong>It uses time you already have.</strong> The start of the day, the moments between lessons, lining up, breaktime.',
+            '<strong>You can see whether it’s happening.</strong> A walk down the corridor or a word at a staff meeting will tell you.'])
+            + K.callout('Tip', P('Avoid launching everything at once. Doing too much too soon is one of the most common reasons good ideas fade.'), 'pink'))
+        + K.section('Match the first step to your starting point',
+            P(f'If you’ve looked at what happens now (see {asl("how", "How active is our school?")}), use what you found. These are examples, not a menu you must follow.')
+            + K.table(['If you found that…', 'A sensible first step might be…'], [
+                ['Movement happens in a few classes but not most', 'A short daily movement break in every class. Show it at an existing staff meeting, then try it for two weeks and talk about how it went'],
+                ['The playground is busy but some children rarely join in', 'Two or three simple zones, such as ball games, dance and a quieter movement space. Help lunchtime staff draw in children at the edge, and ask children what would help'],
+                ['PE is timetabled but often lost', 'Agree as a staff that PE time is protected, and what happens when the hall is unavailable or it rains'],
+                ['Clubs mostly attract the same keen children', 'One lunchtime club, or a non-competitive option, for children who don’t stay after school. Check cost, timing and kit'],
+                ['Staff feel unsure about leading activity', 'Follow-along video movement breaks, which need no expertise. Ask one confident colleague to try first and share what happened'],
+                ['Lots is already working', 'Don’t add more for the sake of it. Keep it going, share it with new staff, and look at who still misses out'],
+            ]))
+        + K.section('Name what might get in the way',
+            P('Before you start, ask what is most likely to stop it happening. It might be time, staff confidence, space or equipment, getting colleagues on side, or children not wanting to join in. '
+              'The answer shapes the first step. If time is the problem, choose something that takes two minutes. If confidence is the problem, choose something that comes with a video or a model to copy.'))
+        + K.section('An example first half term',
+            P('This is one illustrative way a school might start with movement breaks. Adapt it freely.')
+            + K.steps([
+                ('At a staff meeting', P('Spend five minutes doing a movement break together, so staff experience it rather than hear about it.')),
+                ('For two weeks', P('Every class tries one short break a day, at a time that suits the class: after register, after a long stretch of sitting, or before a calm task.')),
+                ('At the next staff meeting', P('Ask three questions. Did it happen? How did children respond? What got in the way?')),
+                ('By half term', P('Decide whether to keep it as it is, adjust it, or add a second change, such as an active transition when lining up.')),
+            ], colour='pink')
+            + K.callout('Right moment, right movement', P('Choose the movement to suit the moment: something calm before quiet work, something energetic after long sitting.'), 'pink'))
+        + K.section('Things to keep in mind', UL([
+            '<strong>PE stays PE.</strong> Everyday activity adds to curriculum PE; it never replaces it.',
+            '<strong>Encourage, don’t compel.</strong> Participation should be encouraged, and the activity adapted so every child can join in. Don’t withdraw activity as a routine sanction.',
+            '<strong>No new paperwork.</strong> You don’t need a separate plan or individual records. If your school already uses a development plan, add your physical activity priority there.',
+            '<strong>Plan, launch, embed, review</strong> is a useful rhythm, not a set of compulsory stages. Start wherever makes sense.']))
+        + K.section('How you’ll know it’s working',
+            UL(['<strong>Is it happening</strong> in most classes, most days?',
+                '<strong>Do more children join in</strong> at break, and who still doesn’t?',
+                '<strong>What do children say</strong> about it?',
+                '<strong>Do staff feel more confident?</strong>'])
+            + P('Then decide what to keep, change or get help with.')
+            + P(f'As the first change becomes routine, getting colleagues behind the next one matters. See {asl("onboard")}'))
+        + K.next_step('blasts', 'A first change that needs no planning',
+            P('Active Blasts are short, follow-along movement breaks for every class, chosen to energise, settle or refocus. Try them free with your staff for a few weeks.'),
+            'where-to-start-active-school',
+            extra=f'<p class="kh-next-also">For the whole school day, see <a href="/active-school/">imoves Active School</a>.</p>')
+        + K.read_next([AS_LINKS['how'], AS_LINKS['onboard'], AS_LINKS['create'],
+                       ('How can I make lining up and transitions active?', '/how-can-i-use-standing-in-line-activities-in-a-primary-school/'),
+                       ('Back to the Knowledge Hub', K.HUB + '#active-schools')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'A new article (Active Schools draft 3 in the Knowledge Hub plan), Playground only, for Imogen and Ian. Written from the approved Active School document, sections 2, 3, 8.3 to 8.6.'),
+        as_review_common(),
+        ('WS1', 'The starting points are illustrative examples (“not a menu”), and common barriers are mentioned in ordinary words as advice, not as a list of options to choose from.'),
+        ('WS2', 'The two-week classroom trial with a demonstration at a staff meeting is the agreed illustrative approach (Active School, 8.3), not a required programme.'),
+    ], kept=['Nothing: a new page'],
+       changed=['New page at a new address in Active Schools', f'Proposed title: “{title}” ({len(title)} characters); description as in the page head. For the SEO Manager'])
+    strip = K.preview_strip('Active Schools article 3 of 4 (new): a provisional draft for educational review.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
 
 
 
@@ -958,5 +1141,128 @@ def curriculum_2028():
     K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
 
 
-for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school, physical_literacy, curriculum_2028):
+# =====================================================================================================
+# 9. Assessing progress in primary PE (new article, P0.109) - /teacher-knowledge-hub/how-to-assess-primary-pe
+# =====================================================================================================
+# Ian's brief "Complete the Playground Experience" (11 Dec 2026), item 2, with his refinement: "How do I actually assess children
+# in a primary PE lesson?" One worked example from the approved Holistic PE document (10 and 11 Dec 2026), sections 3 to 8:
+# Year 3 Autumn 2, ipractise. Emerging, Secure and Advanced are verified there as the imoves scale ("One scale", section 8), and
+# the PLO descriptors are quoted from lesson 3 (section 5). The skill examples are illustrative and flagged for Imogen.
+# The Assessment Snapshot sheet, the toolkit and any template are not reproduced; no new framework is created.
+PA_PATH = 'teacher-knowledge-hub/how-to-assess-primary-pe'
+
+
+def assessment():
+    path = PA_PATH
+    h1 = 'How do I assess progress in primary PE? A practical guide for teachers'
+    title = 'Assessing progress in primary PE: a practical guide | imoves'
+    desc = ('How to assess children in a primary PE lesson without stopping the class or adding paperwork, with a worked '
+            'example from a Year 3 unit.')
+    head = new_head(path, h1, title, desc, ['Assessment in primary physical education', 'Primary PE'])
+    hero = K.article_hero('leading-pe', h1,
+        P('Assess PE by watching children while they play. Choose one physical skill and one personal learning objective for the unit, '
+          'see where the class starts, notice and ask questions in every lesson, and look again at the end of the unit.')
+        + P('You don’t need to stop the class, test children one at a time or fill in a form every lesson. '
+            'Here is how it works in a real unit, step by step.'),
+        'Assessing progress in PE')
+    what = K.table(['', 'What it is', 'In the example below'], [
+        ['<strong>The physical skill</strong>', 'What children are learning to do with their bodies. imoves PE calls it the lesson’s Skill Outcome ' + rv('PA1'), 'Footwork, and balancing on one leg'],
+        ['<strong>The personal learning</strong>', 'The Personal Learning Objective (PLO): an “I can…” statement about the personal, social or thinking side of the unit', '“I can set a PB and try to beat it”'],
+    ])
+    levels = K.table(['', 'Personal learning: “I can set a PB and try to beat it” (from the lesson)', 'Footwork and balance: what you might see ' + rv('PA2')], [
+        ['<strong>Emerging</strong>', '“Set a PB and attempt to better that score”', 'Moves to the ball, but is often flat-footed or loses balance when passing'],
+        ['<strong>Secure</strong>', '“Set a PB, analyse how they might be able to improve it - and try it”', 'Takes quick, light steps to get into position and stays balanced to pass'],
+        ['<strong>Advanced</strong>', '“Set a PB, analyse their strengths and weaknesses, adapt their style accordingly and react positively through adversity”', 'Adjusts footwork smoothly as the pace rises, stays balanced, and can say what helps'],
+    ])
+    steps = K.steps([
+        ('Choose what you’re assessing', P('One physical skill and one PLO for the whole unit, not a long list. In this Year 3 unit (ages 7 to 8, the ipractise unit in the second half of the autumn term), '
+            'the physical focus is <strong>footwork and one-leg balance</strong>, and the personal focus is <strong>perseverance and resilience</strong>, through the PLO “I can set a PB and try to beat it”.')),
+        ('Decide what you’ll watch for', P('Before the lesson, picture what Emerging, Secure and Advanced look like for each (see the table below). Two or three things to look for are enough: '
+            'here, how quickly and lightly children move their feet, whether they stay balanced, and how they respond to their own score.')),
+        ('Find the starting point', P('In the first lesson, set up one activity that shows the skill. In this unit it is “Score Doors”: pairs pass a ball through cone doors for 30 seconds while you watch their footwork, '
+            'their balance and their motivation to beat a personal best. Judge where each child is for the skill and for the PLO. Another adult can help you watch.')),
+        ('Assess while they play', P('The activity is the assessment, so nobody waits for a turn in front of you. Stand where you can see the whole space, watch a few pairs at a time, and run the activity more than once so you see every child. '
+            'You’re forming a picture of the class, not marking a test.')),
+        ('Ask questions and give feedback', P('Use a key question and a short Tactical Timeout between games: “What helped you beat your score?” “What will you change for your next go?” '
+            'In imoves PE, lessons 2 and 3 end with Head, Hands, Heart (what children learned in their thinking, their skills and their character), and lessons 4 and 5 with Then and Now, a quick confidence check.')),
+        ('Notice progress across the lessons', P('Over lessons 2 to 5, look out for children who have moved on and children who are stuck. Make the activity easier or harder for them there and then: '
+            'more space or a slower pace for some, a smaller door or a tighter time for others.')),
+        ('Make the end-of-unit judgement', P('In the last lesson, run the same kind of activity as the first and look again. How many children are now Emerging, Secure and Advanced, compared with the start? '
+            'That difference is the progress the class has made.')),
+        ('Use it for what comes next', P('Decide what to reteach or revisit, which children need more support or more challenge next time, and what to tell the PE lead. '
+            'The same skills come back in later units with more challenge, so the judgement shapes your next unit, not just a record.')),
+    ], colour='orange')
+    body = (
+        K.section('What you are assessing',
+            P('In a good PE lesson children are learning two things at once: a physical skill and something personal or social. Assess both, side by side.')
+            + what
+            + P('Keep it to these two for the unit. Trying to assess everything at once is the quickest way for assessment not to happen at all.'))
+        + K.section('A worked example: footwork, balance and personal bests in Year 3',
+            P(f'This example follows a real imoves PE unit for Year 3 {rv("PA3")}. You can use the same steps with any unit or scheme.')
+            + steps)
+        + K.section('What Emerging, Secure and Advanced look like',
+            P('imoves PE uses one scale for both kinds of learning: <strong>Emerging</strong> (a basic standard), <strong>Secure</strong> (a good standard) and <strong>Advanced</strong> (a high standard). '
+              'By the end of a unit, expect almost all children to reach Emerging, most to be Secure, and some to be Advanced.')
+            + levels
+            + P('The personal learning descriptors are quoted from the unit’s lesson. Use your scheme’s own criteria for the skill where it has them.'))
+        + K.section('How to observe without stopping the class', UL([
+            '<strong>Watch the class, not one child:</strong> scan the whole space first, then zoom in on a few pairs at a time.',
+            '<strong>Keep everyone moving:</strong> choose an activity in pairs or small groups, so nobody queues to be assessed.',
+            '<strong>See children more than once:</strong> repeat a short activity two or three times rather than trying to catch everyone in one go.',
+            '<strong>Ask while they play:</strong> a quick question to a pair (“What helped you then?”) tells you about their thinking without stopping the game.',
+            '<strong>Share the watching:</strong> a teaching assistant or another adult can watch one half of the hall.',
+            '<strong>Count, don’t grade:</strong> at the start and end of the unit, note roughly how many children are at each level. Jot down the names of only the few who need more support or more challenge.']))
+        + K.section('Confidence and enjoyment: notice them, don’t score them',
+            P('Confidence and enjoyment matter enormously in PE, and they are part of physical literacy. But they are not attainment, and they shouldn’t be scored or graded.')
+            + UL(['<strong>Assess:</strong> what children can do and show you, in the skill and in the PLO, such as setting a PB and trying to beat it.',
+                  '<strong>Notice, but don’t score:</strong> how confident children feel and how much they enjoy the lesson. Use them to adjust your teaching.'])
+            + P('A quick check like Then and Now, where children stand by red, amber or green to show how confident they feel, measures confidence, not attainment. '
+                'Use it to see who needs encouragement or a different level of challenge, not as a grade.'))
+        + K.section('What would I actually do tomorrow?', OL([
+            '<strong>Pick your next PE unit</strong> and write down its one physical skill and one personal objective.',
+            '<strong>Picture three children:</strong> what would Emerging, Secure and Advanced look like for each?',
+            '<strong>Plan one activity</strong> in the first lesson that shows the skill, in pairs or small groups.',
+            '<strong>Watch, and count</strong> roughly how many children are at each level. Note the names of the few who need more support or challenge.',
+            '<strong>Plan one key question</strong> for each lesson, and ask it during play or in a short timeout.',
+            '<strong>Run the same activity</strong> in the last lesson, count again, and decide what comes next.']))
+        + K.section('Hints and tips', UL([
+            '<strong>Assess the learning you taught:</strong> if the lesson focused on footwork, don’t judge throwing.',
+            '<strong>Use the same activity</strong> at the start and end of the unit, so the comparison is fair.',
+            '<strong>Keep judgements quick:</strong> a confident first impression, checked on a second look, is enough.',
+            '<strong>Tell children what you’re looking for:</strong> they can judge themselves against an “I can…” statement too.',
+            '<strong>Don’t let one moment decide:</strong> a child who struggles in one game may be Secure in another. Look across the unit.',
+            '<strong>Personal bests make progress visible:</strong> children can see their own scores improve, whatever their starting point.']))
+        + K.section('Why this is enough',
+            P('imoves’ view is that the right questions in each lesson, and an assessment at the beginning and end of the topic, are enough for high-quality assessment. '
+              'Starting from a baseline measures progress from where each class actually starts. Assessing personal learning beside the skill keeps the whole child in view. '
+              'Counting rather than grading every child keeps the workload light, so assessment actually happens.')
+            + P('Neither the current national curriculum nor the proposed 2028 draft prescribes how PE should be assessed. Ofsted’s research review for PE describes three kinds of knowledge '
+                '(motor competence; rules, strategies and tactics; and healthy participation), which is a useful check that your assessment covers more than one kind of learning.'))
+        + K.next_step('pe', 'Progression and assessment, planned for you',
+            P('imoves PE plans the progression for every unit and year group, with a starting-point and end-of-unit assessment activity, Emerging, Secure and Advanced descriptors in every lesson, '
+              'and a simple class snapshot to record progress.'),
+            'pe-assessment')
+        + K.read_next([('Primary PE planning: how to plan a progressive curriculum', '/teacher-knowledge-hub/primary-pe-planning-guide/'),
+                       ('The proposed 2028 primary PE curriculum: five things PE leads can start doing now', f'/{NC_PATH}/'),
+                       ('What is physical literacy, and why should it be at the heart of primary PE?', f'/{PL_PATH}/'),
+                       ('How do I choose a primary PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/'),
+                       ('Back to the Knowledge Hub', K.HUB + '#leading-pe')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'A new article, Playground only, for Imogen and Ian. The Hub was checked first: no page answers how to assess a PE lesson (the plan names assessment as the one new article worth writing). Written from the approved Holistic PE document, sections 3 to 8.'),
+        ('PA1', 'Imogen: the brief says “Physical Learning Objective”. The approved Holistic PE document uses Skill Objective (progression documents) and Skill Outcome (lessons); this page uses Skill Outcome. Confirm the public wording (also NC2).'),
+        ('PA2', 'Imogen: the skill examples for Emerging, Secure and Advanced (footwork and balance) are illustrative and written for this page. The Knowledge Centre does not record the lesson’s own skill criteria. Replace them with the unit’s criteria, or confirm them.'),
+        ('PA3', 'Verified against the approved Holistic PE document: the scale and what each level means; the unit’s physical and PLO focus; “Score Doors” as the baseline activity; the PLO descriptors (lesson 3, quoted); Head, Hands, Heart in lessons 2 and 3 and Then and Now in lessons 4 and 5; '
+                'Then and Now measuring confidence, not attainment; the expectation of almost all, most and some; no individual record required; imoves’ view that questions and a start and end assessment are enough (SRC-002). The two Tactical Timeout questions are written for this page.'),
+        ('PA4', 'Not reproduced: the Assessment Snapshot sheet and its layout, the Excel version, the observation assessment toolkit and the individual templates. The closing panel mentions the snapshot by name only. The “online assessment tracker” wording (a correction candidate) is not used.'),
+        ('PA5', 'Inclusion: no SEND assessment guidance is given; that needs specialist review (Holistic PE, section 10).'),
+    ], kept=['Nothing: a new page'],
+       changed=['New page at a new address in Leading PE', f'Proposed title: “{title}” ({len(title)} characters); description as in the page head. For the SEO Manager'])
+    strip = K.preview_strip('New article (Leading PE): a provisional draft for educational review.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
+
+
+
+for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school, how_active, where_to_start,
+              physical_literacy, curriculum_2028, assessment):
     build()

@@ -116,13 +116,17 @@ def build(p):
     body = ''
     if p.get('safeguarding') and p.get('safeguarding_first'):
         body += K.callout(ph('[Review B1]') + ' Before you start', SAFEGUARDING, 'green')
+    secs = ''.join(K.section(esc(h2), inner) for h2, inner in p.get('sections', []))
+    if p.get('sections_first'):
+        # P0.109: an article page with a video (X7): the article comes first, the video's summary and transcript after it.
+        body += secs
     if g:
         body += guide_html(g)
     elif p.get('points'):
         title = p.get('points_title', 'In short')
         body += f'<section class="kh-points"><h2>{esc(title)}</h2>{"<ul>" + "".join(f"<li>{x}</li>" for x in p["points"]) + "</ul>"}</section>'
-    for h2, inner in p.get('sections', []):
-        body += K.section(esc(h2), inner)
+    if not p.get('sections_first'):
+        body += secs
     for t, h, what in p.get('downloads', []):
         body += K.download(t, h, what)
 
@@ -167,7 +171,7 @@ def build(p):
 
     body += K.read_next(p['related'] + [('Back to the Knowledge Hub', K.HUB + '#' + area)])
     nh, nb = p['next']
-    body += K.next_step(p['package'], esc(nh), f'<p>{esc(nb)}</p>', campaign=path.split('/')[-1][:60])
+    body += K.next_step(p['package'], esc(nh), f'<p>{esc(nb)}</p>', campaign=path.split('/')[-1][:60], extra=p.get('next_extra', ''))
 
     kept = ['The address, page title, description and social tags.']
     if vids:

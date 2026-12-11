@@ -41,7 +41,9 @@ def _sections():
         qs = [(p['h1'], KP.href(p), p['decision']) for p in pages if p is not feat]
         pkg = {'active-classrooms': 'learning', 'wellbeing': 'learning', 'leading-pe': 'pe', 'teaching-pe': 'pe',
                'dance': 'dance', 'active-schools': 'school'}[area]
-        out[area] = (main, qs, KP.RESOURCES[area], pkg)
+        # P0.109: a free resource that is already a question in the same area is not listed twice.
+        listed = {main[1]} | {q[1] for q in qs} | {a[1] for a in KP.ALSO.get(area, [])}
+        out[area] = (main, qs, [r for r in KP.RESOURCES[area] if r[2] not in listed], pkg)
     return out
 
 SECTIONS = _sections()
@@ -115,7 +117,7 @@ def area_section(key):
     {feature}
     <div class="kh-area-lists">
       <div><h3>Questions teachers ask</h3><ul class="kh-links">{ql}</ul></div>
-      <div><h3>Free resources</h3><ul class="kh-res">{rl}</ul></div>
+      {f'<div><h3>Free resources</h3><ul class="kh-res">{rl}</ul></div>' if rl else ''}
     </div>
   </div>
   <p class="kh-area-product">{esc(line)} <a href="{p["page"]}">Explore {esc(p["name"])}</a>{extra}</p>

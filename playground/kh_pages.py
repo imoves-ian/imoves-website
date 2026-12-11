@@ -148,6 +148,10 @@ dict(path='teacher-knowledge-hub/proposed-2028-primary-pe-curriculum', area='lea
      h1='The proposed 2028 primary PE curriculum: five things PE leads can start doing now',
      summary='What the draft national PE curriculum says, and five practical ways to strengthen progression, confidence and learning now.'),
 
+dict(path='teacher-knowledge-hub/how-to-assess-primary-pe', area='leading-pe', decision='new', built='article', from_=['New (P0.109)'],
+     h1='How do I assess progress in primary PE? A practical guide for teachers',
+     summary='What to watch, when to judge and how to use it, without stopping the class or adding paperwork, with a worked Year 3 example.'),
+
 dict(path='teacher-knowledge-hub/primary-pe-planning-guide', area='leading-pe', decision='improve', built='example', from_=['P7'],
      h1='Primary PE planning: how to plan a progressive curriculum', feature=True,
      summary='What a good PE plan includes, a sample year, and how to plan progression across the school.'),
@@ -462,7 +466,15 @@ dict(path='unlock-the-power-of-brain-breaks', area='active-classrooms', decision
 # =====================================================================================================
 dict(path='teacher-knowledge-hub/creating-an-active-school', area='active-schools', decision='improve', built='example', from_=['A1'], feature=True,
      h1='Creating an Active School',
-     summary='Five connected areas, from active classrooms to play and clubs, and seven questions to help a school decide where to start.'),
+     summary='What makes an Active School, the five connected areas across the school day, who does what, and how to get started.'),
+
+dict(path='teacher-knowledge-hub/how-active-is-our-school', area='active-schools', decision='new', built='article', from_=['New (P0.109)'],
+     h1='How active is our school? A simple way to find out',
+     summary='Look beyond the timetable at what happens in a normal week, who takes part and what children experience, using what you already have.'),
+
+dict(path='teacher-knowledge-hub/making-your-primary-school-more-active', area='active-schools', decision='new', built='article', from_=['New (P0.109)'],
+     h1='Where should we start making our school more active?',
+     summary='Choose one change that happens every day and that staff believe in, with first steps matched to your starting point.'),
 
 dict(path='resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day', area='active-schools', decision='consolidate', built='pilot', from_=['R2', 'X18'], seasonal='Spring and summer',
      h1='Planning the perfect Sports Day', summary='A two-part day, a planning checklist and ideas for making it inclusive.'),
@@ -478,7 +490,7 @@ dict(path='blog-how-to-build-an-active-school-without-creating-another-initiativ
      changed=['A question-style heading and short answer added; the blog itself is unchanged.'],
      related=[('Creating an Active School', '/teacher-knowledge-hub/creating-an-active-school/'),
               ('How can I get my head teacher on board?', '/how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school/')],
-     package='school', next=('A whole-school approach', 'imoves Active School helps you review, plan and embed activity across the day.')),
+     package='school', next=('A whole-school approach', 'imoves Active School brings Active Blasts, active lessons, PE and breaktime support together across the school day.')),
 
 dict(path='how-can-i-fit-more-activity-into-the-primary-school-day', area='active-schools', decision='improve', from_=['X4', 'Active 30 PDF'],
      h1='How can I fit more activity into the school day? (What is Active 30?)', crumb='Active 30',
@@ -525,16 +537,56 @@ dict(path='how-can-i-use-standing-in-line-activities-in-a-primary-school', area=
      package='blasts', next=('Ready-made movement for any moment', 'Active Blasts include short routines for transitions and moments in between.')),
 
 dict(path='how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school', area='active-schools', decision='improve', from_=['X7'],
-     h1='How can I get my head teacher on board with becoming a more active school?', crumb='Getting your head teacher on board',
-     answer=P('Start in your own classroom and show the difference, rather than asking for a new initiative. Link activity to what leaders '
-              'already care about (behaviour, wellbeing and learning), share what you see with colleagues, and let it spread.'),
+     h1='How can I get my head teacher and colleagues on board with becoming a more active school?', crumb='Getting colleagues on board',
+     answer=P('Show colleagues what movement looks like in a real classroom, rather than asking them to sign up to a new initiative. Start small, make it easy, '
+              'involve the staff who shape children’s day, and give it time. Most schools change gradually, one teacher at a time.'),
      main=dict(heading='Ryan’s advice: video and transcript', transcript=True),
+     sections_first=True,
+     sections=[
+        ('Why colleagues hesitate', P('It helps to understand the reasons before trying to answer them. Common ones are:')
+            + UL(['<strong>Too much on already.</strong> It sounds like one more initiative.',
+                  '<strong>Worries about behaviour.</strong> Will the class ever settle again?',
+                  '<strong>Confidence.</strong> Some staff had poor experiences of PE themselves, or don’t see themselves as “sporty”.',
+                  '<strong>Doubt.</strong> They’ve heard big claims before and seen them come to nothing.'])
+            + P('None of these is unreasonable. Each points to a different response.')),
+        ('Show, don’t tell', P('Statistics rarely change practice. Seeing it work with children colleagues know does. Start in your own classroom, where you can try things and adjust. '
+                                'When it’s working, invite a colleague in, or share what happened at a staff meeting: what you did, how long it took, and how the class responded.')
+            + P('Even better, let colleagues experience it. Five minutes of a movement break at the start of a staff meeting does more than a presentation.')),
+        ('Make it easy to say yes', UL(['<strong>Start with the smallest version.</strong> A two-minute, follow-along movement break needs no planning, no equipment and no expertise.',
+                                        '<strong>Fit it into time that already exists,</strong> not new time.',
+                                        '<strong>Offer a model to copy.</strong> A video, a colleague to watch, or a simple routine to repeat.',
+                                        '<strong>Don’t make it compulsory</strong> for staff or children. Encourage, support and share success.'])),
+        ('Take behaviour worries seriously', P('Some initial excitement is possible, but it isn’t inevitable. Establish a clear routine first: how the movement starts, a stop signal, and how the class returns to work. '
+                                               'Choose calmer movement for calmer moments. If it isn’t working, adapt the activity rather than abandoning it, and don’t use taking activity away as the default response.')
+            + P('<a href="/how-can-i-manage-behaviour-during-active-lessons/">How can I manage behaviour during active lessons?</a>')),
+        ('Build a small team, not a mandate', P('A few willing teachers who try ideas first and share what works (we call them ambassadors) are usually more persuasive than an instruction from the front. '
+                                                'Others follow when they’ve seen it work in a classroom like theirs.')
+            + UL(['<strong>Teaching assistants</strong> help children who hold back to join in.',
+                  '<strong>Lunchtime staff</strong> have a big influence on breaktimes. Their role isn’t to lead a workout; it’s to feel confident setting up simple activities, explaining the rules and drawing in children at the edge. Involve them early and give them support.',
+                  '<strong>Children</strong> can be advocates too. Ask them what they enjoy and what would help them join in, and tell them what changed as a result.'])),
+        ('Bringing your head teacher on board', P('Leaders weigh many priorities, so make your case short and practical. It might cover:')
+            + UL(['<strong>What you’ve tried,</strong> and what you and the children noticed.',
+                  '<strong>One change you’d like to extend,</strong> and the time it needs (usually very little).',
+                  '<strong>How you’ll know whether it’s working,</strong> without new paperwork.',
+                  '<strong>What you need from them:</strong> a slot at a staff meeting, a clear message that movement is part of the school day, and protection for PE and breaktime.'])
+            + P('Connect it to what the school already cares about, such as children’s enjoyment, readiness to learn and wellbeing. Be honest about the evidence. Activity is good for children in itself, '
+                'and many find it helps a class settle or refocus, but it is not a guaranteed route to better test results or attendance. Overpromising is the quickest way to lose a sceptical colleague.')),
+        ('Give it time', P('A whole-school culture can take two or three years to establish. That’s normal. Keep the first change going, share small successes regularly, and add the next change when the first has become routine.')
+            + P('For where to begin, see <a href="/teacher-knowledge-hub/making-your-primary-school-more-active/">Where should we start making our school more active?</a>')),
+     ],
      flags=[(r'additional year', 'Evidence'), (r'meta study|10,000 children', 'Evidence')],
-     review=[PROV, ADD_YEAR, VIDEO],
-     changed=['Brought into the hub from an unlinked page; short answer added.'],
-     related=[('Creating an Active School', '/teacher-knowledge-hub/creating-an-active-school/'),
+     review=[('Provisional', 'Active Schools article 4 of 4 (draft 4 in the Knowledge Hub plan), written from the approved Active School document (sections 2.3, 8.2, 8.3, 8.6 and 9) and the video. Not yet reviewed by Imogen.'),
+             ('AS-R', 'The Active School Review is not mentioned. The Knowledge Centre box no longer says the Review’s “seven questions” help a school decide where to start (those questions come from the Knowledge Centre, not the Review), '
+                      'and the closing panel no longer says imoves Active School “gives leaders a review, an action plan and support to embed it”.'),
+             ADD_YEAR, VIDEO],
+     changed=['Widened from the head teacher to colleagues, lunchtime staff and children; the article sections come first, with the video’s summary and full transcript kept below.',
+              'The closing panel is now an Active Blasts trial with a link to Active School.'],
+     related=[('Where should we start making our school more active?', '/teacher-knowledge-hub/making-your-primary-school-more-active/'),
+              ('How active is our school? A simple way to find out', '/teacher-knowledge-hub/how-active-is-our-school/'),
+              ('Creating an Active School', '/teacher-knowledge-hub/creating-an-active-school/'),
               ('How do we build an active school without another initiative?', '/blog-how-to-build-an-active-school-without-creating-another-initiative/')],
-     package='school', next=('Evidence and planning for leaders', 'imoves Active School gives leaders a review, an action plan and support to embed it.')),
+     package='blasts', next=('Start with a two-minute movement break', 'Active Blasts are follow-along movement breaks that need no planning, equipment or expertise, so any colleague can try one tomorrow.'),
+     next_extra='<p class="kh-next-also">For the whole school day, see <a href="/active-school/">imoves Active School</a>.</p>'),
 
 dict(path='resource-hub/active-advent', area='active-schools', decision='review', from_=['E2'], seasonal='December',
      h1='The story behind Active Advent', crumb='Active Advent',
@@ -748,9 +800,14 @@ def href(p):
 # P0.108 (Ian, 11 Dec 2026): the order of the Leading PE questions, so the area leads with guidance on improving
 # PE (the proposed curriculum, getting started, choosing and building a curriculum) before pages under review.
 AREA_ORDER_PAGES = {
-    'leading-pe': ['teacher-knowledge-hub/primary-pe-planning-guide', 'teacher-knowledge-hub/proposed-2028-primary-pe-curriculum',
+    'leading-pe': ['teacher-knowledge-hub/primary-pe-planning-guide', 'teacher-knowledge-hub/how-to-assess-primary-pe', 'teacher-knowledge-hub/proposed-2028-primary-pe-curriculum',
                    'getting-started-as-a-pe-lead', 'teacher-knowledge-hub/pe-scheme-of-work', 'physical-education-curriculum-builder-workbook',
-                   'teacher-knowledge-hub/choosing-an-ofsted-appropriate-pe-programme', 'where-did-our-pe-teachers-go'],
+                   'teacher-knowledge-hub/choosing-an-ofsted-appropriate-pe-programme', 'where-did-our-pe-teachers-go'],    # P0.109: the four Active School articles first, in reading order, then the practical guides.
+    'active-schools': ['teacher-knowledge-hub/creating-an-active-school', 'teacher-knowledge-hub/how-active-is-our-school',
+                       'teacher-knowledge-hub/making-your-primary-school-more-active', 'how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school',
+                       'resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day', 'how-can-i-fit-more-activity-into-the-primary-school-day',
+                       'structured-active-play', 'how-can-i-use-standing-in-line-activities-in-a-primary-school',
+                       'blog-how-to-build-an-active-school-without-creating-another-initiative', 'resource-hub/active-advent'],
 }
 
 # Cross-links shown in an area's question list: pages that live in another area (each page stays in one area
@@ -759,7 +816,8 @@ ALSO = {
     'leading-pe': [('How can I support teachers who aren’t PE specialists?', '/how-can-i-build-my-confidence-in-teaching-physical-education/', 'teaching-pe'),
                    ('What is physical literacy, and why does it matter?', '/teacher-knowledge-hub/what-is-physical-literacy/', 'teaching-pe'),
                    ('How do we create an Active School?', '/teacher-knowledge-hub/creating-an-active-school/', 'active-schools')],
-    'teaching-pe': [('What does the proposed 2028 PE curriculum mean for my school?', '/teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/', 'leading-pe')],
+    'teaching-pe': [('How do I assess progress in a PE lesson?', '/teacher-knowledge-hub/how-to-assess-primary-pe/', 'leading-pe'),
+                    ('What does the proposed 2028 PE curriculum mean for my school?', '/teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/', 'leading-pe')],
 }
 
 

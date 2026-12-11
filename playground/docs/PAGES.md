@@ -31,7 +31,11 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | KH new article: What is physical literacy? | /teacher-knowledge-hub/what-is-physical-literacy/ | Draft for review | make-kh-articles.py | Built (P0.106) | 7 |
 | KH new article: Proposed 2028 PE curriculum | /teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/ | Draft for review | make-kh-articles.py | Built (P0.107) | 7 |
 | KH example: Active learning methods | /what-teaching-methods-can-i-use-in-active-learning/ | Provisional | make-kh-articles.py | Built (P0.101) | 6 |
-| KH example: Creating an Active School | /teacher-knowledge-hub/creating-an-active-school/ | Provisional | make-kh-articles.py | Built (P0.101); Imogen to review | 7 |
+| KH Active Schools 1: Creating an Active School | /teacher-knowledge-hub/creating-an-active-school/ | Provisional | make-kh-articles.py | Built (P0.101), rewritten from draft 1 (P0.109); Imogen to review | 7 |
+| KH Active Schools 2 (new): How active is our school? | /teacher-knowledge-hub/how-active-is-our-school/ | Draft for review | make-kh-articles.py | Built (P0.109) | 7 |
+| KH Active Schools 3 (new): Where should we start? | /teacher-knowledge-hub/making-your-primary-school-more-active/ | Draft for review | make-kh-articles.py | Built (P0.109) | 7 |
+| KH Active Schools 4: Head teacher and colleagues on board | /how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school/ | Provisional | make-kh-hub.py (kh_pages, kh_video) | Built (P0.102), improved from draft 4 (P0.109) | 7 |
+| KH new article: Assessing progress in primary PE | /teacher-knowledge-hub/how-to-assess-primary-pe/ | Draft for review | make-kh-articles.py | Built (P0.109) | 7 |
 | KH complete hub: 39 further pages (list in kh_pages.py) | at their existing addresses | Ian's brief (11 Dec, complete hub) | make-kh-hub.py | Built (P0.102): provisional, not approved | see check.py |
 | KH review index | /teacher-knowledge-hub/preview-index/ | Playground only | make-knowledge-hub.py | Built (P0.102) | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 5 |
