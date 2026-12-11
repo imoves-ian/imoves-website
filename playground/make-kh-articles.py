@@ -768,5 +768,195 @@ def physical_literacy():
     K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
 
 
-for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school, physical_literacy):
+
+# =====================================================================================================
+# 8. The proposed 2028 PE curriculum (new article, P0.107) - /teacher-knowledge-hub/proposed-2028-primary-pe-curriculum
+# =====================================================================================================
+# Ian's brief "Proposed 2028 primary PE curriculum" (11 Dec 2026). New page at a new address, Playground only.
+# Proposed curriculum: DfE digital prototype (nationalcurriculum.uk, SRC-011) and consultation CP 1711 (SRC-010),
+# as summarised in the Knowledge Centre's comparison document; current curriculum: DfE 2013 (SRC-009).
+# imoves content: approved Holistic PE (sections 1 to 11) and Dance (sections 1, 2 and 5). The alignment
+# wording follows Holistic PE section 11; no claim of readiness or compliance (comparison doc, section 6).
+NC_PATH = 'teacher-knowledge-hub/proposed-2028-primary-pe-curriculum'
+NC_PROTO = 'https://nationalcurriculum.uk/subjects/physical-education/by-strand/overview'
+NC_CONSULT = 'https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child'
+NC_2013 = 'https://www.gov.uk/government/publications/national-curriculum-in-england-physical-education-programmes-of-study'
+
+
+def _prio(n, title, means, why, look, try_):
+    return K.section(f'{n}. {title}',
+        f'<h3>What it means</h3>{means}<h3>Why it matters to children</h3>{why}'
+        f'<h3>What to look for in your school</h3>{look}'
+        + K.callout('Something to try now', try_, 'purple'), cls='kh-prio')
+
+
+def curriculum_2028():
+    path = NC_PATH
+    h1 = 'The proposed 2028 primary PE curriculum: five things PE leads can start doing now'
+    title = 'The 2028 primary PE curriculum: 5 things to do now | imoves'
+    desc = ('What the proposed national PE curriculum for 2028 says, what it means for primary schools, and five practical ways PE leads '
+            'can strengthen progression, confidence and learning now.')
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",'
+          f'"headline":"{h1}",'
+          '"about":["Proposed national curriculum for physical education","Primary PE","Fundamental movement skills"],'
+          '"author":{"@type":"Organization","name":"imoves"},"publisher":{"@type":"Organization","name":"imoves"},'
+          f'"mainEntityOfPage":"https://imoves.com/{path}"' '}</script>')
+    head = dict(title=title, desc=desc, meta='', ld=ld, canonical=f'https://imoves.com/{path}')
+    hero = K.article_hero('leading-pe', h1,
+        P('The Department for Education has published a draft national curriculum for PE, for first teaching from September 2028. It is a proposal, '
+          'open to consultation until 7 February 2027, and it may change. Until then, the current 2013 curriculum remains the statutory one.')
+        + P('The direction is clear: progressive movement skills, wider personal and social learning, and health and wellbeing, all taught through '
+            'active, practical PE. Children can benefit from that kind of PE now. Schools don’t need to wait until 2028 to strengthen progression, enjoyment, confidence and learning.'),
+        'The proposed 2028 PE curriculum', meta='Draft curriculum status checked on 11 December 2026')
+    status = K.table(['', 'Current statutory curriculum (2013)', 'Proposed curriculum (draft, November 2026)'], [
+        ['Status', 'Statutory now, until the new curriculum takes effect', 'A draft for consultation. Not a requirement, and it may change'],
+        ['Structure', 'Short lists of content for each key stage', 'Three strands, taught through four activity areas: competitive and cooperative; expressive and creative; adventure and water; health and wellbeing'],
+        ['Movement skills', 'KS1: master basic movements, with balance, agility and coordination. KS2: use them in isolation and in combination', 'KS1: develop and link fundamental movement skills. KS2: select, combine and adapt them for different contexts'],
+        ['Wider learning', 'Comparing performances to achieve a personal best (KS2)', 'Communication, cooperation, teamwork and leadership; reflection, feedback and personal bests to improve performance'],
+        ['Health', 'An aim to lead healthy, active lives', 'Understanding the effects and benefits of activity, being active each day, and staying safe'],
+    ])
+    compare = K.table(['', 'Approach A: activity-led', 'Approach B: learning-led'], [
+        ['Starting point', 'Which game the class will play this week', 'What the children need to learn next, and which game will help them learn it'],
+        ['Most of the lesson', 'Practising the rules, then a match', 'Play, learn the skill, then play again using it'],
+        ['What the teacher watches', 'Whether the game runs smoothly', 'How children move to get free, and how they support each other'],
+        ['What children take away', 'They played the game', 'They can say what they got better at, and how they helped their team'],
+    ])
+    lesson_b = K.steps([
+        ('The physical skill', P('Dodging and footwork to get away from a defender. Teaching point: start dodging at a low pace and increase the speed as confidence and ability grow.')),
+        ('The activity', P('A simple tag game to practise dodging, then a small-sided invasion game in which children use it to get free and receive a pass. Make it easier or harder by changing the size of the space.')),
+        ('The Personal Learning Objective', P('From icommunicate: support others by listening carefully and offering useful feedback. Each child has a role to play.')),
+        ('A key question', P('“What makes it easier to avoid your defender?” Ask it after the first game, and again after the second.')),
+        ('Observing and feedback', P('In a Tactical Timeout between games, children talk about the skill and the PLO. The teacher watches footwork and teamwork, and at the start and end of the unit records how many children are Emerging, Secure or Advanced for each.')),
+    ], colour='purple')
+    body = (
+        K.section('What is the proposed curriculum?',
+            P(f'On 30 November 2026 the DfE published <a href="{NC_CONSULT}">Education for all</a>, a consultation on a new national curriculum, with the proposed PE content on its '
+              f'<a href="{NC_PROTO}">digital national curriculum prototype</a>. The consultation closes on 7 February 2027. The final curriculum is due in summer 2027, for first teaching from September 2028, '
+              'and the government has proposed that schools could adopt it early, in 2027 to 2028. It also proposes that academies follow the national curriculum from 2028.')
+            + P('The draft describes PE as developing pupils “physically, cognitively, socially and emotionally”, and organises it in three strands:')
+            + UL(['<strong>Physical competence and confidence:</strong> developing fundamental movement skills, and taking part, performing and competing with growing confidence.',
+                  '<strong>Developing wider skills through physical activity:</strong> creativity and problem-solving, teamwork and leadership.',
+                  '<strong>Physical activity for health and wellbeing:</strong> valuing physical activity and developing active habits.'])
+            + P('For primary schools, the draft keeps PE an active, practical subject: pupils should spend most of each lesson learning through meaningful physical activity. '
+                'Dance stays a core part of PE at every key stage, gymnastics and adventurous activities feature from Key Stage 1, swimming and water safety remain in Key Stage 2, and competition and competitive sport remain '
+                '“central and distinctive” alongside cooperation and performance. The government continues to strongly encourage at least two hours of PE a week, though this is not a legal requirement. '
+                'Inclusion runs throughout, and Paralympic, disability and adapted sports are recognised as sports in their own right.')
+            + P('Here is how the current and proposed curricula compare, in brief. For the full detail, read the draft itself.')
+            + status
+            + K.callout('Current or proposed?',
+                P('Everything above described as proposed is a draft. Keep planning to the current 2013 curriculum, which stays statutory until the new one takes effect. '
+                  f'You can read the <a href="{NC_2013}">current PE programmes of study</a> on GOV.UK.'), 'orange'))
+        + K.section('From sport-led to learning-led PE',
+            P('Many primary schools have organised PE around a sequence of sports and activities: football one half term, netball the next, athletics in the summer. '
+              'There is nothing wrong with children experiencing different sports. But taking part in a sport doesn’t, on its own, mean children are progressively developing their movement skills, '
+              'physical literacy, knowledge, understanding or confidence.')
+            + UL(['<strong>Sport-led delivery:</strong> the main question is which sport or activity children will do next.',
+                  '<strong>Learning-led PE:</strong> the teacher starts from what children need to learn, teaches it progressively, and uses sports and activities as the contexts in which children practise and apply it.'])
+            + P('A well-designed football, netball or athletics unit can be excellent PE when it develops meaningful learning. The difference is about intent, progression and teaching, not whether sport is involved. '
+                'Many teachers and coaches work within schemes they inherited, with little access to PE-specific training, so this is about better tools, not blame.')
+            + P('None of this is new. The current curriculum already asks children to master basic movements and then use and combine them. The proposed curriculum gives schools a good reason to make progression and wider learning more explicit and more consistent.'))
+        + _prio(1, 'Develop fundamental movement skills progressively',
+            P('Fundamental movement skills are the basic patterns of locomotion (such as running and jumping), stabilisation (such as balancing and landing) and manipulation (such as throwing and catching). '
+              'They are a foundation children revisit, refine and apply all through primary school, not a topic taught for a term and then replaced by sports.'),
+            P('They underpin a child’s ability to join in confidently with almost any activity. Children who haven’t learned to dodge, land or catch can find games frustrating rather than fun.'),
+            UL(['<strong>Skills named in every unit:</strong> does each unit say which movement skills it develops, whatever the activity?',
+                '<strong>Skills that come back:</strong> do skills reappear in later units and year groups, with more challenge?',
+                '<strong>Skills used straight away:</strong> do children use a skill in a game or task in the same lesson they learn it?']),
+            P('Pick one skill, such as jumping and landing, and trace where it appears across a year group’s PE. If it appears once, plan where children will meet it again, in gymnastics, dance or athletics. '
+              'Children don’t have to master a skill before they play: in imoves PE each lesson runs from an activity, to the skill, to the activity again using the skill.'))
+        + _prio(2, 'Develop the whole child',
+            P('High-quality PE develops physical, cognitive, social and emotional learning together. Teamwork, communication, problem-solving, decision-making, resilience and confidence '
+              'don’t develop just because children play together; they develop when teachers plan for them, name them and give feedback on them.'),
+            P('PE is the one lesson where a child’s body, feelings and relationships are on show at once. Children can succeed or struggle in front of others, win or lose, lead or follow. Those are moments to learn from.'),
+            UL(['<strong>Two objectives, not one:</strong> does each lesson set a physical skill objective and a personal or social one?',
+                '<strong>Wider learning in the open:</strong> do children know what they are learning about teamwork or resilience, and can they say how they did?',
+                '<strong>Time to reflect:</strong> is there a short pause for children to talk about how they are working together?']),
+            P(f'Add a personal objective to one unit. imoves PE pairs every Skill Objective with a Personal Learning Objective (PLO) written as an “I can…” statement, such as “I can set a PB and try to beat it and I can show perseverance and resilience when trying something new” {rv("NC2")}. '
+              'Give roles real weight (a feeder in a rally game has a “particularly important job”) and use a Tactical Timeout between games to talk about the PLO as well as the skill.'))
+        + _prio(3, 'Make PE inclusive, enjoyable and confidence-building',
+            P('Every child should have meaningful opportunities to take part, improve and experience success, whatever their starting point, confidence or experience of being active. The proposed curriculum puts inclusion at the centre of PE.'),
+            P('A child who leaves PE feeling embarrassed, left out or always losing learns that PE “isn’t for them”. Confidence and enjoyment are part of physical literacy, and they decide whether children keep moving.'),
+            UL(['<strong>Lots of turns:</strong> are groups small enough that nobody waits long?',
+                '<strong>The right challenge:</strong> can activities be made easier or harder, and can children choose a level?',
+                '<strong>Success beyond winning:</strong> do children also measure success against their own personal bests and how well they worked with others?']),
+            P('Try a simple confidence check. In imoves PE’s Then and Now, children stand by red, amber or green to show how confident they feel about a skill at the start and end of the lesson. '
+              'For children with SEND, plan adaptations with your SENCo and follow your school’s SEND, inclusion and safety policies and recognised safe-practice guidance for PE.'))
+        + _prio(4, 'Use a broad range of activities to develop and apply learning',
+            P('Dance, gymnastics, games, athletics, outdoor and adventurous activities and swimming each give children new contexts to use and adapt their skills, alongside creativity, cooperation, competition, performance and personal challenge. '
+              'Breadth works best when it supports progression: each activity builds on what children already know, rather than starting again.'),
+            P('Variety helps every child find something they enjoy, and applying a skill in a new context is how it becomes something a child can really use. Competition teaches children to cope with winning and losing; performance builds confidence.'),
+            UL(['<strong>Breadth with a thread:</strong> can you see the same skills and personal learning running through different activities?',
+                '<strong>Dance taught progressively:</strong> does dance build year on year, or is it a one-off performance unit?',
+                '<strong>Competition in proportion:</strong> is competition used to develop fair play and resilience, with winning not the only measure of success?']),
+            P('Look at dance. imoves Dance always starts with the music: children learn to hear the beat, the block of eight counts and the 32-count phrase starting on “the Big One”, so they can move in time. '
+              'They then create movement with six principles (Travel, Turn, Jump, Stillness, Level and Gesture). Purposeful movement set to music gives every child a structure to create and perform with confidence. '
+              'See <a href="/teacher-knowledge-hub/6-principles-of-dance/">the six principles of dance</a>.'))
+        + _prio(5, 'Support teachers to deliver high-quality PE',
+            P('A well-designed curriculum only helps children when teachers can deliver it. Most primary PE is taught by class teachers who are not PE specialists, and many worry about skills, confidence and time.'),
+            P('Children get consistently good PE all year when every teacher who teaches it knows what the lesson is for, what good looks like and what to say next.'),
+            UL(['<strong>Clear sequencing:</strong> does each lesson follow a structure teachers can rely on?',
+                '<strong>Demonstrations:</strong> can teachers show children the skill, even if they can’t demonstrate it themselves?',
+                '<strong>Light assessment:</strong> is assessment simple enough that it actually happens?']),
+            P('Before a unit, give teachers ten minutes with its key vocabulary and the skill videos, so they know what they are teaching. '
+              'Keep assessment light: imoves’ view is that the right questions in each lesson and an assessment at the start and end of a unit are enough for high-quality assessment.'))
+        + K.section('What the difference looks like in practice',
+            P('Here are two lessons using the same simple invasion game. Both can be good fun. The difference is the intention behind the learning.')
+            + compare
+            + '<h3>Planning Approach B</h3>'
+            + P(f'This example follows the structure of an imoves Holistic PE lesson for ages 7 to 8 {rv("NC3")}:')
+            + lesson_b
+            + P('The game is the same in both lessons. In Approach B, children leave knowing what they got better at and how they helped their team.'))
+        + K.section('Where imoves PE already fits',
+            P('The direction of the draft is close to how imoves Holistic PE is already built. The draft’s sub-strands line up closely with the six i-units:')
+            + K.table(['Proposed sub-strand (draft)', 'imoves i-unit'], [
+                ['Developing movement skills', 'imove'],
+                ['Participation, performance and personal bests', 'ipractise'],
+                ['Creativity and problem-solving', 'icreate and ithink'],
+                ['Teamwork and leadership', 'icommunicate'],
+                ['Valuing physical activity and developing active habits', 'iexercise'],
+            ])
+            + UL(['<strong>Six i-units every year:</strong> from age 4 to 11, each year works through all six, one leading each half term, with a named fundamental movement skills focus in every unit.',
+                  '<strong>Skills applied in many activities:</strong> Holistic PE provides one hour of PE a week; dance, gymnastics, Pilates, athletics, OAA and games programmes provide the second.',
+                  '<strong>Two objectives in every lesson:</strong> a Skill Outcome and a Personal Learning Objective, with Emerging, Secure and Advanced descriptors.',
+                  '<strong>Progression across the years:</strong> the Progression of Physical and Personal Skills sets out Skill Objectives, PLOs and links to sport for every i-unit and age.',
+                  '<strong>Reflection built in:</strong> the Tactical Timeout, Then and Now and Head, Hands, Heart match the draft’s aim about reflection, feedback and self-regulation.',
+                  '<strong>Support for non-specialists:</strong> lesson videos, coaching points, key questions, Prepare to Teach resources and a light assessment snapshot.'])
+            + K.callout('Alignment, not compliance',
+                P('This is a match of direction, not a claim of compliance. The curriculum is a draft, and a detailed mapping of imoves programmes can follow once the final curriculum is published. '
+                  'Holistic PE does not cover dance, gymnastics, OAA or swimming on its own: imoves offers dance, gymnastics, athletics and OAA as separate programmes, and swimming is for the school to provide.'), 'orange'))
+        + K.section('Key points for PE leads',
+            UL(['<strong>Nothing changes yet:</strong> the 2013 curriculum is statutory until the new one takes effect.',
+                '<strong>The direction is clear:</strong> progressive movement skills, wider personal learning, and health and wellbeing.',
+                '<strong>Sport stays:</strong> as a context for learning and applying skills, with competition and performance valued.',
+                '<strong>Start small:</strong> one skill traced across the year, one personal objective added to a unit, one confidence check.',
+                '<strong>Children benefit now:</strong> better progression, enjoyment and confidence don’t need to wait for 2028.']))
+        + K.section('Sources',
+            UL([f'DfE, <a href="{NC_PROTO}">digital national curriculum prototype: physical education</a> (draft, viewed 11 December 2026).',
+                f'DfE, <a href="{NC_CONSULT}">Education for all: a national curriculum with ambition for every child</a>, consultation (30 November 2026, closes 7 February 2027), PE summary pages 129 to 130.',
+                f'DfE, <a href="{NC_2013}">National curriculum in England: physical education programmes of study</a> (2013, statutory).',
+                'imoves Knowledge Centre: Holistic PE (approved 10 December 2026) and Dance (approved 10 December 2026).']), cls='kh-sources')
+        + K.next_step('pe', 'Learning-led PE, ready to teach',
+            P('imoves PE gives every teacher progressive lessons built on fundamental movement skills and personal learning objectives, with videos, coaching points and simple assessment.'),
+            'pe-2028')
+        + K.read_next([('What is physical literacy, and why should it be at the heart of primary PE?', '/teacher-knowledge-hub/what-is-physical-literacy/'),
+                       ('Primary PE planning: how to plan a progressive curriculum', '/teacher-knowledge-hub/primary-pe-planning-guide/'),
+                       ('How do I choose a primary PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/'),
+                       ('imoves PE', '/primary-pe/')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'A new article, Playground only, for Ian and Imogen. The Hub was checked first: no page covers the proposed curriculum.'),
+        ('NC1', 'Ian: every statement about the draft comes from the DfE prototype and consultation as summarised in the Knowledge Centre comparison document, which is a supporting document, not itself approved. Check against the prototype before publication, and again when the final curriculum is published (summer 2027). The afPE National PE Curriculum page currently describes only the 2014 curriculum, so it is not cited.'),
+        ('NC2', 'Imogen: the brief says “Physical Learning Objectives”; the approved Holistic PE document uses Skill Objectives (progression documents) and Skill Outcomes (lessons). This draft uses those terms. Confirm the wording for the public page.'),
+        ('NC3', 'Imogen: the invasion-game lesson is assembled from verified Holistic PE material (the lesson structure, the dodging teaching point, the key question, the Year 3 icommunicate PLO, the Tactical Timeout and the snapshot). The pairing of that skill with that PLO in one lesson is illustrative.'),
+        ('NC4', 'Imogen: the five “Something to try now” suggestions and the “What to look for” prompts are editorial, built from imoves methods. Confirm they are sound advice for PE leads.'),
+        ('NC5', 'Inclusion: no imoves SEND or safe-practice guidance is described, because it is still in development (Holistic PE, section 10). The page points to the school’s SENCo and policies and recognised safe-practice guidance only.'),
+        ('NC6', 'Competition is described in line with the approved competition decision (Holistic PE, decision 3). Parts of the website still describe the programme as non-competitive (correction candidate).'),
+        ('NC7', 'No claim is made that imoves is endorsed by the DfE or afPE, or ready for or compliant with the 2028 curriculum. The afPE accreditation is not mentioned (date and scope unconfirmed).'),
+    ], kept=['Nothing: a new page'],
+       changed=['New page at a new address, proposed for the Leading PE area', f'Proposed title: “{title}” ({len(title)} characters); description as in the page head. For the SEO Manager'])
+    strip = K.preview_strip('New article (Leading PE): a provisional draft for educational review.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
+
+
+for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school, physical_literacy, curriculum_2028):
     build()

@@ -184,7 +184,7 @@ for area in KP.AREA_ORDER:
     for pg in KP.by_area(area):
         dec = _DEC[pg['decision']]
         cls = ' s-review' if pg['decision'] == 'review' else ''
-        built = {'pilot': ' (pilot, P0.101)', 'example': ' (example, P0.101)', 'article': ' (draft for review, P0.106)'}.get(pg.get('built'), '')
+        built = {'pilot': ' (pilot, P0.101)', 'example': ' (example, P0.101)', 'article': ' (draft for review)'}.get(pg.get('built'), '')
         srcs = ', '.join(_src(i) for i in pg['from_'])
         items += (f'<li><a href="{KP.href(pg)}">{esc(pg["h1"])}</a> <span class="kh-status{cls}">{dec}{built}</span>'
                   f'<br><small>Built from: {srcs}</small></li>')

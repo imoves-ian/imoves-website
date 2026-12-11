@@ -29,6 +29,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | KH pilot: Planning the perfect Sports Day | /resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/ | Final draft (11 Dec) | make-kh-articles.py | Built (P0.101): S1 to S3, sponsor | 9 |
 | KH example: Primary PE planning | /teacher-knowledge-hub/primary-pe-planning-guide/ | Provisional | make-kh-articles.py | Built (P0.101) | 7 |
 | KH new article: What is physical literacy? | /teacher-knowledge-hub/what-is-physical-literacy/ | Draft for review | make-kh-articles.py | Built (P0.106) | 7 |
+| KH new article: Proposed 2028 PE curriculum | /teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/ | Draft for review | make-kh-articles.py | Built (P0.107) | 7 |
 | KH example: Active learning methods | /what-teaching-methods-can-i-use-in-active-learning/ | Provisional | make-kh-articles.py | Built (P0.101) | 6 |
 | KH example: Creating an Active School | /teacher-knowledge-hub/creating-an-active-school/ | Provisional | make-kh-articles.py | Built (P0.101); Imogen to review | 7 |
 | KH complete hub: 39 further pages (list in kh_pages.py) | at their existing addresses | Ian's brief (11 Dec, complete hub) | make-kh-hub.py | Built (P0.102): provisional, not approved | see check.py |

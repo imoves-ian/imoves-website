@@ -144,6 +144,10 @@ dict(path='girls-in-sport-are-we-doing-enough', area='teaching-pe', decision='re
 # =====================================================================================================
 # LEADING PE
 # =====================================================================================================
+dict(path='teacher-knowledge-hub/proposed-2028-primary-pe-curriculum', area='leading-pe', decision='new', built='article', from_=['New (P0.107)'],
+     h1='The proposed 2028 primary PE curriculum: five things PE leads can start doing now',
+     summary='What the draft national PE curriculum says, and five practical ways to strengthen progression, confidence and learning now.'),
+
 dict(path='teacher-knowledge-hub/primary-pe-planning-guide', area='leading-pe', decision='improve', built='example', from_=['P7'],
      h1='Primary PE planning: how to plan a progressive curriculum', feature=True,
      summary='What a good PE plan includes, a sample year, and how to plan progression across the school.'),
