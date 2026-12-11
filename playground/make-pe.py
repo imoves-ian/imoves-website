@@ -13,6 +13,8 @@ recommendations" (the version Ian sent on 1 Dec 2026, with her pictures and less
     gymnastics: travelling skills, KS2 i-unit: imove lesson 3), each with its lesson plan page;
   - her pictures for Dance, Games and sport, Athletics, Pilates and yoga, and Outdoor and adventurous;
   - her i-unit photo in the "One activity. Both strands at work." panel.
+Imogen's review of 11 Dec 2026 (P0.90): the 1 in 4 line removed, both pages of each sample lesson plan,
+the new CPD showreel still and CPD wording, her eight subscription resources, and the four trial steps.
 
 Title, meta description, social tags and the Organization data are copied unchanged from the live
 page on `main`; BreadcrumbList and FAQPage data are built from this page's own FAQ.
@@ -80,7 +82,7 @@ hero = S.band('peach', f'''
   </div>
   <div class="hero-visual"><img class="deco-fly" src="{DD}fly-orange.svg" alt="" aria-hidden="true">
     <div class="hero-clip">{clip('pemain', 'the imoves PE film (1 minute 43 seconds)', 'purple')}
-      <p class="clip-note"><strong>Watch the imoves PE film</strong> 1 min 43 sec · {ph('[Thumbnail: a still of real children from PE Main 2025, to supply]')}</p></div>
+      <p class="clip-note"><strong>Watch the imoves PE film</strong> 1 min 43 sec</p></div>
   </div>
 </div>''', cls='p-hero')
 
@@ -127,8 +129,7 @@ skills = f'''<section class="p-skills wrap" aria-labelledby="lit-h">
 <p class="eyebrow">Developing the whole child</p>
 <h2 id="lit-h">Physical, personal and social skills, woven together</h2>
 <p class="intro">Children develop movement competence alongside the confidence, enjoyment, and personal and social skills that help them use it. Together, these build physical literacy: the competence, confidence and motivation to be active for life.</p>
-<p class="intro four">Lessons develop children physically, cognitively, socially and emotionally. Every lesson plan sets outcomes across four areas: physical literacy, cognitive thinking, wellness and engagement. {ph('[Confirm the four areas are on every current lesson plan]')}</p>
-<p class="stat"><strong>1 in 4</strong><span>More than 1 in 4 children do less than 30 active minutes a day. <span class="src">{ph('Sport England Active Lives 2024–25 [definition to check]')}</span></span></p>
+<p class="intro four">Lessons develop children physically, cognitively, socially and emotionally. Every lesson plan sets outcomes across four areas: physical literacy, cognitive thinking, wellness and engagement.</p>
 <div class="weave">
   <div class="weave-main">
     <div class="chips phys"><p>Fundamental movement skills</p><ul>{chips(PHYS, 'orange')}</ul></div>
@@ -149,7 +150,7 @@ skills = f'''<section class="p-skills wrap" aria-labelledby="lit-h">
     <p><a href="{FILES}i-practice-y6.pdf">Download the KS2 physical literacy i-unit sample</a></p>
   </div>
 </div>
-<div class="health"><span class="dot c-green" aria-hidden="true"></span><p><strong>Health and wellbeing, built in.</strong> Children learn how being active helps their body and mind: from linking effort to a healthy body in the iexercise unit, to stretching, breathing and core strength in Pilates and yoga. {ph('[Wording to confirm]')}</p></div>
+<div class="health"><span class="dot c-green" aria-hidden="true"></span><p><strong>Health and wellbeing, built in.</strong> Children learn how being active helps their body and mind: from linking effort to a healthy body in the iexercise unit, to stretching, breathing and core strength in Pilates and yoga.</p></div>
 </section>'''
 
 # ---- 5. a curriculum that builds -------------------------------------------------------------------------
@@ -205,7 +206,7 @@ FLOW = [('Prepare', 'Clear lesson plans, learning outcomes, equipment lists, tea
          img('assessment-snapshot', '', 'fl-img fl-top', 458, 648, 'png'), 'red')]
 LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each plan
     dict(key='eyfs', tab='EYFS dance', sub='Under the sea', title='EYFS dance: Under the sea, lesson 1',
-         img='lesson-eyfs-under-the-sea', w=720, h=507,
+         img='lesson-eyfs-under-the-sea', w=720, h=507, p2=('lesson-eyfs-under-the-sea-p2', 1122, 792),
          alt='The first page of the imoves Under the Sea dance lesson plan for 4 to 5 year olds',
          rows=[('Age and time', '4–5 years, 40 minutes'),
                ('What children learn', 'Create travelling movements inspired by sea creatures, exploring direction, level and safe use of space'),
@@ -216,7 +217,7 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
          platform='https://platform.imoves.com/lesson/944/96',
          film='[Lesson film: add the Under the sea film (Wistia wq88ei5f4d) to Cloudflare Stream]'),
     dict(key='ks1', tab='KS1 gymnastics', sub='Travelling skills', title='KS1 gymnastics: travelling skills',
-         img='lesson-ks1-gym-travelling', w=1120, h=793,
+         img='lesson-ks1-gym-travelling', w=1120, h=793, p2=('lesson-ks1-gym-travelling-p2', 1121, 790),
          alt='The first page of the imoves KS1 gymnastics lesson plan: travelling skills',
          rows=[('Age and time', '6–7 years, 45 minutes'),
                ('Lesson aim', 'Learn and perform the basic stepping actions'),
@@ -227,7 +228,7 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
          platform='https://platform.imoves.com/lesson/1152/338',
          film='[Lesson film: add the KS1 gymnastics film (Wistia 303c2ottwf) to Cloudflare Stream]'),
     dict(key='ks2', tab='KS2 i-unit', sub='imove, lesson 3', title='KS2 i-unit: imove, lesson 3, effective movement',
-         img='lesson-ks2-imove-3', w=594, h=838,
+         img='lesson-ks2-imove-3', w=594, h=838, p2=('lesson-ks2-imove-3-p2', 594, 837),
          alt='The imoves i-unit lesson plan for imove lesson 3, effective movement, ages 8 to 9',
          rows=[('Age and term', 'Ages 8–9, Autumn 1'),
                ('Personal learning objective', 'Choose and use a range of appropriate skills with good control and consistency'),
@@ -244,10 +245,15 @@ for i, L in enumerate(LESSONS):
     lt.append(f'<button type="button" role="tab" id="lt-{L["key"]}" class="l-tab" aria-selected="{str(sel).lower()}" aria-controls="lp-{L["key"]}" '
               f'tabindex="{0 if sel else -1}">{esc(L["tab"])}<span>{esc(L["sub"])}</span></button>')
     rows = ''.join(f'<dt>{esc(a)}</dt><dd>{esc(b)}</dd>' for a, b in L['rows'])
-    big = img(L['img'], L['alt'] + ', shown at a readable size', 'zoom-img', L['w'], L['h'])
+    p2, w2, h2 = L['p2']
+    alt2 = 'The second page of the same lesson plan'
+    big = (f'<div class="zoom-page"><p>Page 1 of 2</p>{img(L["img"], L["alt"] + ", shown at a readable size", "zoom-img" + (" land" if L["w"] > L["h"] else ""), L["w"], L["h"])}</div>'
+           f'<div class="zoom-page"><p>Page 2 of 2</p>{img(p2, alt2 + ", shown at a readable size", "zoom-img" + (" land" if w2 > h2 else ""), w2, h2)}</div>')
+    stack = (f'<span class="l-stack">{img(p2, "", "l-img l-back", w2, h2)}{img(L["img"], L["alt"], "l-img", L["w"], L["h"])}</span>'
+             f'<span class="l-pages" aria-hidden="true">2 pages</span>')
     lp.append(f'''<div class="l-panel" role="tabpanel" id="lp-{L["key"]}" aria-labelledby="lt-{L["key"]}"{"" if sel else " hidden"}>
-  <div class="l-plan"><button type="button" class="zoom-btn" aria-expanded="false" aria-controls="lz-{L["key"]}">{img(L["img"], L["alt"], "l-img", L["w"], L["h"])}<span class="sr-only">View the lesson plan at a readable size</span></button>
-    <button type="button" class="zoom-link" aria-expanded="false" aria-controls="lz-{L["key"]}">View the lesson plan at full size</button></div>
+  <div class="l-plan"><button type="button" class="zoom-btn" aria-expanded="false" aria-controls="lz-{L["key"]}">{stack}<span class="sr-only">View both pages of the lesson plan at a readable size</span></button>
+    <button type="button" class="zoom-link" aria-expanded="false" aria-controls="lz-{L["key"]}">View both pages at full size</button></div>
   <div class="l-facts"><p class="small-eyebrow">Inside a lesson plan</p><h3>{esc(L["title"])}</h3><dl>{rows}</dl>
     <p class="l-links"><a href="{L["platform"]}" target="_blank" rel="noopener">Open this lesson on the imoves platform</a> <span>(log in or start a free trial)</span></p>
     <p class="l-film">{ph(L["film"])}</p></div>
@@ -275,14 +281,14 @@ lesson = f'''<section class="p-lesson wrap" id="lesson" aria-labelledby="lesson-
 # ---- 7. teacher confidence and CPD ----------------------------------------------------------------------------
 CHEV = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L12 9 L6 15" stroke="#702F8A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 cpdcard = wistia_card('cpd', 'Play video: the imoves online CPD showreel (1 minute 38 seconds)',
-                      f'<span class="w-blank">{ph("[Thumbnail: a still from the CPD showreel, to supply]")}</span>',
+                      img('cpd-showreel', '', 'w-img', 972, 543),
                       '[Film on Wistia only: add to Cloudflare Stream so it plays on the page]')
 cpd = S.band('lilac', f'''<div class="cpd">
   <div class="cpd-text">
     <p class="eyebrow">Teacher confidence</p>
     <h2 id="cpd-h">Confident PE, whatever your background</h2>
     <p class="big">Your teachers don't need to be PE specialists. Clear lesson plans, child-facing demonstrations and practical guidance help them prepare and deliver PE with confidence.</p>
-    <p>Short online CPD videos are there whenever a teacher wants to build their knowledge, on their own time. Nobody has to complete training before they start. {ph('[Online CPD inclusions to verify]')}</p>
+    <p>Each subject has a series of short, bite-sized online videos to watch, with tips on delivery, planning and assessment. Nobody has to complete training before they start.</p>
     <div class="cpd-links"><a href="/cpd-for-primary-school-teachers/"><span><span class="cl-tag">Arranged separately: enquire</span><span class="cl-t">Face-to-face training for your staff</span></span>{CHEV}</a></div>
     <figure class="vq c-orange"><span class="dot" aria-hidden="true"></span><blockquote>“imoves has been a life-line for teachers who need support with their P.E lessons.”</blockquote><figcaption><strong>Declan French</strong>, PE Lead</figcaption></figure>
   </div>
@@ -291,11 +297,15 @@ cpd = S.band('lilac', f'''<div class="cpd">
 </div>''', cls='p-cpd', label='Confident PE, whatever your background')
 
 # ---- 8. leading PE across your school -------------------------------------------------------------------------
-EXTRAS = [('Knowledge organisers', 'ko-football', 960, 540, 'jpg', 'The imoves football knowledge organiser at a readable size', ''),
-          ('Teaching posters', 'poster-stretches', 289, 157, 'png', 'The imoves PE stretches poster, shown as a small preview', '[Needs the full-resolution poster file]'),
-          ('Wall displays', None, 0, 0, '', '', '[Wall display image to supply]'),
-          ('Learning journeys', None, 0, 0, '', '', '[Learning journey image to supply]'),
-          ('Curriculum maps and progression documents', None, 0, 0, '', '', '[Preview to supply]')]
+EXTRAS = [  # Imogen's eight (11 Dec 2026): name, image, width, height, ext, alt at a readable size, note
+    ('Knowledge organisers', 'res-knowledge-organiser', 1120, 790, 'jpg', 'An imoves knowledge organiser for Year 1 dance, at a readable size', ''),
+    ('Learning journeys', 'res-learning-journey', 1131, 806, 'jpg', 'The imoves PE learning journey for ages 8 to 9, showing the six i-units, at a readable size', ''),
+    ('Wall displays', 'res-wall-display', 1121, 789, 'jpg', 'An imoves dance vocabulary wall display, at a readable size', ''),
+    ('Vocabulary pyramids', 'res-vocab-pyramid', 1120, 789, 'jpg', 'The imoves icommunicate vocabulary pyramid, from EYFS to Year 6, at a readable size', ''),
+    ('Progression of skills', 'res-progression', 1123, 791, 'jpg', 'The imoves PE progression of skills for KS1, at a readable size', ''),
+    ('Curriculum maps', 'res-curriculum-map', 881, 569, 'jpg', 'An imoves PE curriculum map showing the units for each term and age group, at a readable size', ''),
+    ('Staff training resources', 'res-staff-training', 1400, 755, 'jpg', 'A still from an imoves staff training video on the logical and sequential progression of skills', ''),
+    ('Useful templates', None, 0, 0, '', '', '[Useful templates: preview image to supply]')]
 ex_items, ex_zooms = [], []
 for i, (n, key, w, h, ext, alt, note) in enumerate(EXTRAS):
     if key:
@@ -340,10 +350,11 @@ afpe = f'''<section class="p-afpe wrap" aria-labelledby="afpe-h">
 </section>'''
 
 # ---- 11. getting started and FAQs ---------------------------------------------------------------------------------
-STEPS = [('Start a trial or subscribe', 'Try imoves free for 28 days, or subscribe for your whole school.', '[Trial terms to confirm]', ('Start your free trial', PE_TRIAL), 'orange'),
-         ('Your curriculum is ready', 'The recommended EYFS to Year 6 curriculum is there from the start.', '[Confirm setup needed, e.g. adding staff or classes]', None, 'purple'),
-         ('Introduce it to your staff', 'Your PE lead shows colleagues where to find their lessons and resources.', '[Ten-minute staff-meeting introduction: forthcoming, add when available]', None, 'green'),
-         ('Teachers start teaching', 'Teachers open a lesson, play the demonstrations and teach, with help on hand if they need it.', '', ('Help and support', '/help/'), 'orange')]
+STEPS = [  # Imogen (11 Dec 2026): the steps reflect what schools see in the trial
+    ('Sign up for the 28‑day free trial', 'Try imoves PE free for 28 days.', '[Trial terms to confirm]', ('Start your free trial', PE_TRIAL), 'orange'),
+    ('Explore the resources', 'Look through our Fundamentals, Dance, Gymnastics and sports-specific units, with a short tour and teacher training to get you started.', '', None, 'purple'),
+    ('Try out the resources', 'Teach a lesson with your class: play the demonstrations and see how your children respond.', '', None, 'green'),
+    ('Book a demo to find out more', 'See the full subscription and ask us anything.', '', ('Book a demo', S.DEMO), 'orange')]
 steps = ''.join(f'<li>{num(i + 1, c, "lg")}<span><strong>{esc(t)}</strong><span>{esc(d)}</span>'
                 + (f'<span class="st-ph">{ph(p)}</span>' if p else '') + (f'<a href="{l[1]}">{esc(l[0])}</a>' if l else '') + '</span></li>'
                 for i, (t, d, p, l, c) in enumerate(STEPS))

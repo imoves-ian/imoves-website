@@ -27,7 +27,7 @@
     fig.hidden = !open;
     controls(fig.id).forEach(function (b) {
       b.setAttribute('aria-expanded', String(open));
-      if (b.classList.contains('zoom-link')) b.textContent = open ? 'Close the lesson plan' : 'View the lesson plan at full size';
+      if (b.classList.contains('zoom-link')) b.textContent = open ? 'Close the lesson plan' : 'View both pages at full size';
     });
   }
   [].slice.call(document.querySelectorAll('.zoom-btn, .zoom-link')).forEach(function (b) {
