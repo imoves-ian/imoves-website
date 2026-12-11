@@ -358,14 +358,14 @@ steps = ''.join(f'<li>{num(i + 1, c, "lg")}<span><strong>{esc(t)}</strong><span>
 cost = (f'<p>Prices depend on your school type and are listed on our pricing page. <a href="{S.PRICING}">See our pricing page</a>.'
         + (f' {S.member_faq_sentence()}' if S.MB['enabled'] else '') + '</p>')
 FAQS = [
-    ('What are i-units?', f'<p>{ph("The i-units are the foundation of imoves PE. Each one develops physical, personal and social skills together, through purposeful activities children enjoy. [Wording to confirm]")}</p>'),
+    ('What are i-units?', '<p>The i-units are the fundamental physical literacy skills every child needs, which they can then apply to different sports and activities. Each one develops physical, personal and social skills together, through purposeful activities children enjoy.</p>'),
     ('Is imoves a Primary PE scheme of work?', '<p>Yes. It provides progressive planning from EYFS to Year 6, with the i-units as the foundation and units across dance, gymnastics, athletics, OAA, sports and more.</p>'),
-    ('How does imoves PE include every child?', f'<p>{ph("Lessons can be adapted so every child can take part, be challenged and make progress, including pupils with SEND. [Confirm the adaptation and SEND guidance in lessons]")}</p>'),
+    ('How does imoves PE include every child?', '<p>Lessons can be adapted so every child can take part, be challenged and make progress, including pupils with SEND.</p>'),
     ('Can non-specialist teachers use it?', '<p>Yes. Each lesson comes with a plan, child-facing demonstrations and teaching guidance, so no PE specialism is needed.</p>'),
-    ("What's included in the subscription?", f'<p>{ph("Everything in the “Included in Primary PE” list at the top of this page, for your whole school. [Confirm the full list]")}</p>'),
-    ('Does the whole school get access?', f'<p>{ph("Yes. The subscription covers the whole school. [Confirm wording on teacher and admin accounts]")}</p>'),
-    ('Can teachers change the plan for their class?', f'<p>{ph("Teachers can adapt lessons to suit their class. In the new platform, the Curriculum Planner will let teachers adapt the plan for the classes they teach without changing the school curriculum. [Confirm what is available today and the launch timing]")}</p>'),
-    ('How does the free 28-day trial work?', f'<p>{ph("[Trial terms to confirm: per school or per teacher, whether a card is needed, which resources are included and what happens on day 28]")}</p>'),
+    ("What's included in the subscription?", '<p>The complete Primary PE curriculum from EYFS to Year 6: the i-units, dance, gymnastics, games and sport, athletics, outdoor and adventurous activities, and Pilates and yoga. With it come planned lessons, child-facing demonstration videos, curriculum maps, progression of skills, Assessment Snapshots, online CPD, and resources such as knowledge organisers, learning journeys, wall displays and vocabulary pyramids. Your whole school gets access.</p>'),
+    ('Does the whole school get access?', "<p>Yes. Every school has a superuser, usually the PE lead, who manages the school's subscription, uses the training and creates the school's curriculum map. Teachers then log in to see their own lessons and curriculum.</p>"),
+    ('Can teachers change the plan for their class?', '<p>Yes. We provide a ready-made curriculum, already filled in, and it can be adapted however you want. Teachers can change it for their own class, or the PE lead can change it for them.</p>'),
+    ('How does the free 28-day trial work?', '<p>Your free trial lasts 28 days, so you can explore the resources and try lessons with your class before you subscribe.</p>'),
     ('How much does imoves PE cost?', cost),
 ]
 start = S.band('peach', f'''
