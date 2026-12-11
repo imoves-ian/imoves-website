@@ -323,6 +323,46 @@ def sports_day():
     K.write(path, K.page(path, K.article(hero, body, notes, strip)))
 
 
+
+# The sample year (P0.106, Ian's brief "Fundamental movement skills and physical literacy", 11 Dec 2026).
+# The i-unit order, physical focus and PLO focus for ages 7 to 8 are the approved Holistic PE document's
+# Year 3 table (section 1, verified on the platform). The second-lesson column is an editorial example only.
+YEAR3 = [
+    ('Autumn 1', 'imove', 'Agility and fitness: reaction and response, jumping and landing', 'Control and consistent movements', 'Games'),
+    ('Autumn 2', 'ipractise', 'Coordination: footwork; strength and balance: one-leg balance', 'Perseverance and resilience', 'Dance'),
+    ('Spring 1', 'icommunicate', 'Coordination: send and receive; counter balance with a partner', 'Listening, encouragement and feedback', 'Gymnastics'),
+    ('Spring 2', 'icreate', 'Strength and balance: floorwork; locomotion: balancing along a line', 'Creativity, adaptation and creation', 'Games'),
+    ('Summer 1', 'ithink', 'Ball skills; seated balance', 'Identifying, prioritising and evaluating', 'Athletics'),
+    ('Summer 2', 'iexercise', 'Posture; equipment tracking', 'Knowledge about exercise and lifestyle', 'OAA'),
+]
+
+
+def year_map():
+    """The sample year as a picture: the skills foundation running under the whole year, the leading
+    i-unit and its focus for each half term, the second lesson applying the skills, and the four
+    connected kinds of learning underneath. Stacks on a phone."""
+    terms = ''.join(
+        f'<li><p class="kh-year-term">{h}</p>'
+        f'<div class="kh-year-build"><p class="sr-only">Lesson 1, Holistic PE, leading i-unit:</p>'
+        f'<p class="kh-year-unit">{u}</p><p class="kh-year-focus">{f}</p>'
+        f'<p class="kh-year-plo"><span>Personal focus:</span> {plo}</p></div>'
+        f'<div class="kh-year-apply"><p class="kh-year-act"><span class="sr-only">Lesson 2, for example: </span>{act}</p></div></li>'
+        for h, u, f, plo, act in YEAR3)
+    whole = ''.join(f'<li><strong>{k}</strong> {v}</li>' for k, v in [
+        ('Physical', 'moving with growing control, skill and fitness'),
+        ('Cognitive', 'tactics, decisions, creating and evaluating'),
+        ('Social', 'communicating, teamwork, fairness and leadership'),
+        ('Emotional', 'confidence, perseverance, resilience and enjoyment')])
+    return (f'<figure class="kh-year" aria-labelledby="kh-year-cap">'
+            f'<figcaption id="kh-year-cap"><strong>An example year at ages 7 to 8 (Year 3).</strong> Skills run through the whole year; each half term one i-unit leads, and the second lesson applies the skills. {rv("L4")}</figcaption>'
+            '<div class="kh-year-found"><p class="kh-year-tag">All year, every lesson: the foundation</p>'
+            '<p><strong>Fundamental movement skills</strong> of locomotion (such as running and jumping), stabilisation (such as balancing and landing) and manipulation (such as throwing and catching): '
+            'revisited, practised, refined and applied.</p></div>'
+            '<div class="kh-year-key" aria-hidden="true"><span class="k1"><i></i>Lesson 1: Holistic PE builds the skills, with one i-unit leading</span><span class="k2"><i></i>Lesson 2: other activities apply them (for example)</span></div>'
+            f'<ol class="kh-year-terms">{terms}</ol>'
+            f'<div class="kh-year-whole"><p class="kh-year-tag">Connected in every lesson</p><ul>{whole}</ul></div>'
+            '</figure>')
+
 # =====================================================================================================
 # 4. Primary PE planning (Leading PE example) - /teacher-knowledge-hub/primary-pe-planning-guide
 # =====================================================================================================
@@ -350,12 +390,16 @@ def pe_planning():
             ('Simple assessment', P('Clear learning objectives, practical observation and straightforward tools help teachers see what children can do and what they need next, without unnecessary paperwork.')),
         ], colour='purple'))
         + K.section('A sample year',
-            P('Many primary schools plan two curriculum PE lessons each week, covering different areas of learning. For example:')
-            + K.table(['Term', 'Lesson 1', 'Lesson 2'], [
-                ['Autumn', 'Fundamental movement skills and games', 'Dance'],
-                ['Spring', 'Games and sports-specific activities', 'Gymnastics'],
-                ['Summer', 'Athletics', 'Outdoor and adventurous activities (OAA)']])
-            + P('This is one example. Adapt your timetable to your pupils’ needs, facilities and long-term plans, including swimming and water safety at Key Stage 2. '
+            P('Many primary schools plan two curriculum PE lessons each week. In imoves PE, fundamental movement skills are not a topic that is taught in the autumn and then left behind. '
+              'They are the foundation that runs through the whole year: one lesson builds them, and the other gives children more chances to revisit, practise, refine and apply them in different activities.')
+            + year_map()
+            + UL(['<strong>A foundation, not a phase:</strong> every Holistic PE lesson develops fundamental movement skills, whichever i-unit is leading. '
+                  'Lessons run from an activity, to the skill, to the activity again with the skill, so children use what they learn straight away.',
+                  '<strong>One i-unit leads each half term:</strong> imove, ipractise, icommunicate, icreate, ithink and iexercise each take a turn at the front, with their own physical focus and Personal Learning Objective. The order shifts as children get older; the example shows ages 7 to 8.',
+                  '<strong>The second lesson applies the skills:</strong> dance, gymnastics, games, athletics, outdoor and adventurous activities (OAA) and Pilates all draw on the same movement skills, in new contexts.',
+                  '<strong>Links to sport:</strong> the progression documents show which sports each skill feeds into. At ages 7 to 8, for example, footwork and one-leg balance link to football, rugby, tennis and basketball.',
+                  f'<strong>The whole child, together:</strong> physical, cognitive, social and emotional learning happen in the same lessons, often in the same activity {rv("L5")}.'])
+            + P('This is one example, not a timetable to follow. Adapt it to your pupils’ needs, facilities and long-term plans, including swimming and water safety at Key Stage 2. '
                 'What matters is a broad, progressive curriculum rather than repeating the same activities each year.'))
         + K.section(f'Choosing a scheme of work {rv("L1")}',
             P('A good scheme should do more than provide lesson plans. It should help teachers understand what children need to learn, how their skills develop and how to adapt activities so every child can take part. '
@@ -396,10 +440,12 @@ def pe_planning():
         ('Provisional', 'Ian and Imogen: a provisional editorial preview, not an approved publication. It follows Ian’s decision that /primary-pe targets “primary PE planning” searches and this guide covers how to plan and how to choose a scheme.'),
         ('L1', 'The scheme-of-work questions are condensed from /teacher-knowledge-hub/pe-scheme-of-work, which stays at its own address, unchanged and not redirected. Whether the two pages are later combined is a separate decision.'),
         ('L2', 'Confirm the date and scope of the afPE Approved Curriculum Resource status before publication (Holistic PE document, H10). The wording is the live page’s.'),
-        ('L3', 'Imogen: confirm the activity list (including Pilates and yoga) and the sample year still match the current PE programme.'),
-    ], kept=['The address, title and description', 'The why, the four components, the sample year and the swimming note', 'The product description (afPE status, videos, assessment, CPD)', 'The reading links'],
+        ('L3', 'Imogen: confirm the activity list (including Pilates and yoga) still matches the current PE programme.'),
+        ('L4', 'Imogen: the sample year now shows the six i-units as a continuing foundation (Year 3 order, physical focus and PLO focus from the approved Holistic PE document, section 1). The second-lesson activities are an editorial example: confirm they are a sensible illustration.'),
+        ('L5', 'Imogen: the four connected kinds of learning (physical, cognitive, social, emotional) follow Ian’s brief and the draft 2028 curriculum’s rationale; the approved whole-child model has six dimensions. Confirm this wording for a teacher audience.'),
+    ], kept=['The address, title and description', 'The why, the four components and the swimming note', 'The product description (afPE status, videos, assessment, CPD)', 'The reading links'],
        changed=['An answer-first opening', 'The duplicated “Challenges” section (it repeated the assessment text) removed', 'The four “Linking imoves” sections folded into one next step',
-                'A short “Choosing a scheme of work” section, from the scheme-of-work page', 'The PE and sport premium note removed (outdated funding content, P0.105)', 'Repeated trial links reduced to one'])
+                'A short “Choosing a scheme of work” section, from the scheme-of-work page', 'The sample year redesigned (P0.106): fundamental movement skills shown as a foundation all year, with the six i-units leading in turn and other activities applying the skills', 'The PE and sport premium note removed (outdated funding content, P0.105)', 'Repeated trial links reduced to one'])
     strip = K.preview_strip('Example article (Leading PE): a provisional editorial preview built from the existing page.')
     K.write(path, K.page(path, K.article(hero, body, notes, strip)))
 
@@ -562,5 +608,165 @@ def active_school():
     K.write(path, K.page(path, K.article(hero, body, notes, strip)))
 
 
-for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school):
+
+# =====================================================================================================
+# 7. Physical literacy (new article, P0.106) - /teacher-knowledge-hub/what-is-physical-literacy
+# =====================================================================================================
+# Ian's brief "Fundamental movement skills and physical literacy" (11 Dec 2026). A new page at a new address,
+# Playground only. imoves content comes from the approved Holistic PE document (10 and 11 Dec 2026) and the
+# approved foundation, section 3. External sources: the Physical Literacy Consensus Statement for England
+# (2023; EV-006) and Ofsted's research review for PE (2022; EV-005). No outcome claims for Holistic PE.
+PL_PATH = 'teacher-knowledge-hub/what-is-physical-literacy'
+PL_CONSENSUS = 'https://www.ljmu.ac.uk/research/centres-and-institutes/physical-literacy/consensus-statement'
+PL_CONSENSUS_NEWS = 'https://sportengland.org/news-and-inspiration/physical-literacy-consensus-statement-england-published'
+PL_OFSTED = 'https://www.gov.uk/government/publications/research-review-series-pe/research-review-series-pe'
+
+
+def physical_literacy():
+    path = PL_PATH
+    title = 'What is physical literacy? A guide for primary PE | imoves'
+    desc = ('What physical literacy means, how it differs from fundamental movement skills, and why practising and applying '
+            'skills, confidence and enjoyment belong at the heart of primary PE.')
+    ld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article",'
+          '"headline":"What is physical literacy, and why should it be at the heart of primary PE?",'
+          '"about":["Physical literacy","Fundamental movement skills","Primary physical education"],'
+          '"author":{"@type":"Organization","name":"imoves"},"publisher":{"@type":"Organization","name":"imoves"},'
+          f'"mainEntityOfPage":"https://imoves.com/{path}"' '}</script>')
+    head = dict(title=title, desc=desc, meta='', ld=ld, canonical=f'https://imoves.com/{path}')
+    hero = K.article_hero('teaching-pe', 'What is physical literacy, and why should it be at the heart of primary PE?',
+        P('Physical literacy is a child’s relationship with movement and physical activity. It grows from how well they move, how confident and '
+          f'motivated they feel, what they know and understand, and whether their experiences of being active are positive {rv("PL1")}.')
+        + P('Fundamental movement skills are an important part of it, but not the whole. Primary PE builds physical literacy when children '
+            'practise skills often, use them in many different activities, sport included, and enjoy moving enough to keep going.'),
+        'What is physical literacy?')
+    five = K.table(['Element', 'What it looks like in a child', 'How imoves PE develops it'], [
+        ['Physical competence', 'Moves with growing control, coordination and skill', 'A named fundamental movement skills focus in every unit, built from age 4 to 11, with core strength in iexercise'],
+        ['Confidence', 'Is willing to have a go, and to try again', 'Start simple, plenty of practice, small groups and a chance for everyone to shine; personal bests; Then and Now confidence checks'],
+        ['Motivation', 'Wants to take part, in school and beyond', 'A wide range of activities so every child finds something; designing their own games and sequences in icreate'],
+        ['Knowledge and understanding', 'Knows how to move well, why it matters and how the body works', 'How the body works in iexercise; tactics and evaluation in ithink; knowledge organisers and vocabulary pyramids'],
+        ['Positive experiences', 'Remembers being active as something good', 'Every lesson planned to be fun and positive, teacher included; reflection in the Tactical Timeout'],
+    ])
+    compare = K.table(['', 'Fundamental movement skills', 'Physical literacy'], [
+        ['What it is', 'Basic movement patterns children learn, such as running, jumping, balancing, throwing and catching', 'A child’s whole relationship with movement and physical activity'],
+        ['What it includes', 'Locomotion, stabilisation and manipulation', 'Physical competence, confidence, motivation, knowledge and understanding, and positive experiences'],
+        ['How it grows', 'Through teaching and plenty of practice', 'Throughout life, shaped by experiences and the people around us'],
+        ['How you see it', 'In how a child moves', 'In how a child moves, feels, thinks about and chooses to take part in activity'],
+    ])
+    strands = K.table(['i-unit', 'What it develops'], [
+        ['imove', 'Basic movements of locomotion, stabilisation and manipulation, and increasing motor competence'],
+        ['ipractise', 'Resilience, persistence, improving performance, and personal best targets and goals'],
+        ['icommunicate', 'Talking and listening, feedback, fairness and respect, working with others and leadership'],
+        ['icreate', 'Exploring game ideas, tactics and rule changes, and creating movement sequences'],
+        ['ithink', 'Ordering instructions, understanding tactics, explaining choices and evaluating performance'],
+        ['iexercise', 'How the body works, the benefits of exercise and a healthy active lifestyle, with core strength'],
+    ])
+    body = (
+        K.section('What physical literacy means',
+            P('The Physical Literacy Consensus Statement for England, published with Sport England in 2023, puts it simply: '
+              '“Physical literacy is our relationship with movement and physical activity throughout life.” It describes that relationship through four connected areas: '
+              'how we <strong>move</strong> (physical), <strong>connect</strong> with others (social), <strong>think</strong> (cognitive) and <strong>feel</strong> (affective). '
+              'It is personal, so every child’s physical literacy is different, and it changes over time.')
+            + P(f'imoves describes physical literacy as five things that grow together {rv("PL1")}:')
+            + five
+            + P('Seen this way, a child who can catch a ball well but dreads PE still has work to do on their physical literacy. So does a child who loves PE but hasn’t yet learned to land safely from a jump.'))
+        + K.section('Physical literacy and fundamental movement skills: what’s the difference?',
+            P('Fundamental movement skills are the basic movement patterns that more complex movements are built from. Ofsted’s research review describes them as '
+              '“a set of basic, learned motor patterns that do not occur naturally”: children need to be taught them and to practise them. '
+              'imoves groups them in three families:')
+            + UL(['<strong>Locomotion:</strong> moving from place to place, such as running, jumping, hopping and skipping.',
+                  '<strong>Stabilisation:</strong> controlling the body, such as balancing and landing.',
+                  '<strong>Manipulation:</strong> controlling objects, such as throwing, catching, kicking and striking.'])
+            + P('These skills are part of physical competence, one of the five elements. Physical literacy is the bigger picture.')
+            + compare)
+        + K.section('Why practising skills matters more than rotating through sports',
+            P('A PE curriculum can look busy, with a different sport every half term, and still leave children without the movement skills to enjoy any of them. '
+              'Ofsted’s review warns that short blocks across many activities can leave a curriculum “a mile wide and an inch thick”, and that '
+              '“a focus on fewer sports or physical activities, taught in more depth” can help more pupils develop competence. It also notes a direct link between the time pupils spend practising a skill and what they learn.')
+            + UL(['<strong>Skills need repetition:</strong> in imoves PE, skills are “practised in many different ways to ensure they are embedded before moving on”.',
+                  '<strong>The early years matter:</strong> Ofsted’s review notes that it can be argued fundamental movement skills are best developed between about 3 and 8 years old. That makes Reception to Year 3 a valuable time, but skills keep developing all through primary school.',
+                  '<strong>Plan by skills, not by sports:</strong> a skills-based curriculum map, with sports used to apply those skills, keeps the purpose of each unit clear.'])
+            + K.callout('Sport still matters',
+                P('This isn’t an argument against sport. Games, competition and sport-specific activities are important contexts for learning, applying and enjoying skills, '
+                  'and competition helps children develop personal challenge, cooperation, fair play and resilience. Winning just shouldn’t be the only measure of success.'), 'orange'))
+        + K.section('How skills are developed and applied through different activities',
+            P('Children don’t have to master every fundamental skill before they are allowed to play. In imoves PE, “skills first” is a sequence inside each lesson, not a gate:')
+            + K.steps([
+                ('Play an activity', P('Children start with a game or task that needs the skill.')),
+                ('Learn the skill', P('The teacher teaches the skill, with a short video and key questions such as “What makes it easier to avoid your defender?”')),
+                ('Play again, using the skill', P('Children go back to the activity and use what they have just learned, then review how it went.')),
+            ], colour='orange')
+            + P(f'The same skills then reappear in other activities across the year {rv("PL3")}. For example:')
+            + UL(['<strong>Jumping and landing:</strong> in a Holistic PE agility unit, then in gymnastics, dance and athletics.',
+                  '<strong>Footwork and one-leg balance:</strong> in a Holistic PE coordination unit; the imoves progression documents link these to football, rugby, tennis and basketball.',
+                  '<strong>Sending and receiving:</strong> with a partner in Holistic PE, then in net, wall and invasion games.',
+                  '<strong>Balance and control:</strong> along a line or on the floor in Holistic PE, then in gymnastics sequences and moments of stillness in dance.'])
+            + P('Each new context asks children to adapt the skill: to a partner, an apparatus, a rhythm or a game. That is how a skill becomes something a child can really use.'))
+        + K.section('Why confidence, motivation and enjoyment matter',
+            P('The Consensus Statement points out that positive experiences of movement which meet our needs encourage us to keep being active, and that the people around us shape our physical literacy, for better or worse. '
+              'Skill on its own isn’t enough if a child has decided PE “isn’t for them”.')
+            + UL(['<strong>Confidence:</strong> grows when activities start simple, children get lots of goes and success is possible for everyone.',
+                  '<strong>Motivation:</strong> comes from variety, choice and the chance to create, so every child finds something they enjoy.',
+                  '<strong>Knowledge and understanding:</strong> help children know what good movement looks like and why being active matters to their bodies.',
+                  '<strong>Positive experiences:</strong> are the ones children want to repeat. A lesson that leaves a child embarrassed or left out can undo a lot of good skills teaching.']))
+        + K.section('Developing the whole child',
+            P('PE is the one lesson where a child’s body, feelings and relationships are on show at once. They can succeed or struggle in front of others, win or lose, lead or follow. '
+              'imoves treats those moments as learning to plan for, not side effects to manage.')
+            + P('Every Holistic PE lesson sets a Skill Outcome and a Personal Learning Objective (PLO), an “I can…” statement for the personal, social or thinking learning. For example, at ages 7 to 8: '
+                '“I can set a PB and try to beat it and I can show perseverance and resilience when trying something new.” '
+                'Teamwork, decision-making, communication and resilience are taught and assessed alongside the physical skills, not left to chance.')
+            + P('The six i-units each bring one kind of learning to the front:')
+            + strands
+            + P('Every i-unit is still physical: children move and practise skills in every lesson, whichever unit is leading.'))
+        + K.section('How imoves PE supports physical literacy',
+            UL(['<strong>A continuing foundation:</strong> 36 Holistic PE lessons a year, in six half-term units, each with its own fundamental movement skills focus, from age 4 to 11.',
+                '<strong>Progression for skills and personal learning:</strong> the Progression of Physical and Personal Skills sets out Skill Objectives, PLOs and links to sport for every i-unit and age.',
+                '<strong>Variety to apply the skills:</strong> dance, gymnastics, Pilates, athletics, OAA and games programmes for a second hour of PE.',
+                '<strong>Simple assessment:</strong> a baseline and an end-of-unit observation, recording how many children are Emerging, Secure or Advanced for both the skill and the PLO.',
+                '<strong>Support for non-specialists:</strong> lesson videos, coaching points, key questions and ways to make each activity easier or harder.'])
+            + P('For how this fits into a whole-school plan, see the <a href="/teacher-knowledge-hub/primary-pe-planning-guide/">sample year in the PE planning guide</a>.'))
+        + K.section('Hints and tips for the classroom teacher',
+            UL(['<strong>Play, teach, play again:</strong> start with the activity, teach the skill, then go straight back so children use it.',
+                '<strong>Keep groups small:</strong> more turns, less waiting and more practice for every child.',
+                '<strong>Make it easier or harder:</strong> change the distance, the space or the rules, or let children adapt the game themselves.',
+                '<strong>Ask, don’t just tell:</strong> a key question helps children understand why a movement works.',
+                '<strong>Use personal bests:</strong> children measure progress against themselves, not only against each other.',
+                '<strong>Give every role weight:</strong> a feeder, a scorer or a leader has an important job, and children can learn from each.',
+                '<strong>Take a Tactical Timeout:</strong> pause between games to talk about the skill and the PLO, such as asking for help or persevering.',
+                '<strong>Check confidence, not just skill:</strong> a quick Then and Now check (children stand by red, amber or green) shows how children feel about a skill at the start and end of a lesson.']))
+        + K.section('Common questions',
+            '<h3>Is physical literacy the same as fundamental movement skills?</h3>'
+            + P('No. Fundamental movement skills are part of physical competence, which is one element of physical literacy. Physical literacy also includes confidence, motivation, knowledge and understanding, and positive experiences.')
+            + '<h3>Do children need to master every fundamental skill before they play sport?</h3>'
+            + P('No. Children learn skills best by practising them and using them in games and activities, including sport. Skills come first within each lesson, but they are not a test children must pass before they can play.')
+            + '<h3>Is physical literacy only about PE?</h3>'
+            + P('No. The Consensus Statement includes sport, active recreation, play, exercise, everyday activity and active travel. PE is where it can be taught most deliberately, but breaktimes, active lessons and clubs all contribute.')
+            + '<h3>How can I tell whether a child’s physical literacy is developing?</h3>'
+            + P('Watch how they move, and also how they take part: whether they have a go, keep trying, work with others, talk about what they are doing and choose to be active. In imoves PE, the skill and the PLO are assessed side by side.'))
+        + K.section('Sources',
+            UL([f'<a href="{PL_CONSENSUS}">Physical Literacy Consensus Statement for England</a> (2023), developed with Liverpool John Moores University; <a href="{PL_CONSENSUS_NEWS}">announced by Sport England</a>.',
+                f'<a href="{PL_OFSTED}">Ofsted, Research review series: PE</a> (18 March 2022).',
+                'imoves Knowledge Centre: Holistic PE (approved 10 December 2026) and The imoves educational approach, section 3.']), cls='kh-sources')
+        + K.next_step('pe', 'Build skills all year with imoves PE',
+            P('Holistic PE develops fundamental movement skills in every lesson, with a personal learning objective alongside each one, and programmes for dance, gymnastics, Pilates, athletics, OAA and games to apply them.'),
+            'physical-literacy')
+        + K.read_next([('Primary PE planning: how to plan a progressive curriculum', '/teacher-knowledge-hub/primary-pe-planning-guide/'),
+                       ('How do I choose a primary PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/'),
+                       ('How can I feel more confident teaching PE?', '/how-can-i-build-my-confidence-in-teaching-physical-education/'),
+                       ('Gymnastics for primary schools', '/gymnastics-for-primary-schools/')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'A new article, Playground only, for Ian and Imogen. Nothing at this address exists on imoves.com. The Hub was checked first: no page answers this question (physical literacy appears only in passing on the Pilates pages).'),
+        ('PL1', 'Imogen: the definition. imoves’ five elements are approved (foundation, section 3), but which published definition to cite alongside them is open decision D2. This draft quotes the 2023 Consensus Statement (EV-006) and does not use the older IPLA wording or the “0 to 7 window” (EV-007, COR-004).'),
+        ('PL2', 'Imogen: educational approval of the whole article, including the comparison table, the tips and the common questions.'),
+        ('PL3', 'Imogen: the examples of skills reappearing in gymnastics, dance, athletics and games are editorial illustrations. Only the football, rugby, tennis and basketball links come from the progression documents.'),
+        ('PL4', 'The four guiding principles are paraphrased, not quoted, because their wording is open decision D6.'),
+        ('PL5', 'No impact claim is made for Holistic PE: no independent evaluation of it exists (Holistic PE, sections 9 and 13). Inclusion and SEND are not described, as imoves guidance there is still in development (section 10).'),
+        ('PL6', 'Ofsted’s age range is given as the review frames it (“it can be argued”), not as an established finding. Check both external quotations against the sources before publication; the Consensus Statement was read from its published text, the Ofsted review from gov.uk.'),
+    ], kept=['Nothing: a new page'],
+       changed=['New page at a new address, proposed for the Teaching PE area', 'Proposed title: “What is physical literacy? A guide for primary PE | imoves” (57 characters); description as in the page head. For the SEO Manager'])
+    strip = K.preview_strip('New article (Teaching PE): a provisional draft for educational review.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip), head=head))
+
+
+for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school, physical_literacy):
     build()

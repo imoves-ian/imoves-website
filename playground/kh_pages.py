@@ -60,6 +60,10 @@ PAGES = [
 # =====================================================================================================
 # TEACHING PE
 # =====================================================================================================
+dict(path='teacher-knowledge-hub/what-is-physical-literacy', area='teaching-pe', decision='new', built='article', from_=['New (P0.106)'],
+     h1='What is physical literacy, and why should it be at the heart of primary PE?',
+     summary='What physical literacy means, how it differs from fundamental movement skills, and why practice, confidence and enjoyment matter.'),
+
 dict(path='gymnastics-for-primary-schools', area='teaching-pe', decision='improve', built='pilot', from_=['R11'],
      h1='Gymnastics for primary schools: how to plan and teach a great lesson', feature=True,
      summary='Four guiding principles and a seven-step approach, from warm-up to simple assessment, for teachers who aren’t gymnasts.'),

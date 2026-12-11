@@ -181,3 +181,27 @@
 .kh-guide li+li{margin-top:.45em}
 .kh-kc-src{font-size:.92rem;color:var(--purple)}
 .kh-fix{background:var(--lilac);border-radius:4px;padding:0 3px;text-decoration:underline dotted var(--purple);cursor:help}
+/* P0.106 the sample year: skills foundation under the whole year, i-units leading in turn, lesson 2 applying them */
+.kh-year{margin:20px 0 24px;padding:0}.kh-year>*{margin-top:0!important;margin-bottom:0!important}
+.kh-year figcaption{font-size:.95rem;margin:0 0 12px}
+.kh-year-tag{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 4px}
+.kh-year-found{background:var(--purple);color:#fff;border-radius:14px 14px 0 0;padding:14px 18px}
+.kh-year-found p{margin:0}.kh-year-found .kh-year-tag{color:#fff;opacity:.9;margin-bottom:4px}
+.kh-year-terms{list-style:none;margin:0;padding:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:var(--lilac);border-left:6px solid var(--purple);border-right:6px solid var(--purple)}
+.kh-year-terms li{margin:0!important;display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;margin:0;padding:0;border-top:5px solid var(--purple)}
+.kh-year-term{margin:0;padding:8px 10px 0;font-weight:700;color:var(--purple)}
+.kh-year-build{padding:6px 10px 10px;flex:1}.kh-year-build p{margin:0 0 4px;font-size:.88rem;line-height:1.35}
+.kh-year-build .kh-year-tag{font-size:.68rem;color:var(--ink)}
+.kh-year-unit{font-weight:700;font-size:.9rem!important;color:var(--purple)}
+.kh-year-plo span{font-weight:700}
+.kh-year-apply{background:var(--peach);padding:8px 10px 10px}.kh-year-apply .kh-year-tag{font-size:.68rem}
+.kh-year-act{margin:0;font-weight:700}
+.kh-year-whole{background:var(--purple);color:#fff;border-radius:0 0 14px 14px;padding:12px 18px 14px}
+.kh-year-whole .kh-year-tag{color:#fff;opacity:.9}
+.kh-year-whole ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px}
+.kh-year-whole li{margin:0!important;font-size:.9rem;line-height:1.35}.kh-year-whole li strong{display:block}
+@media (max-width:900px){.kh-year-terms{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-year-whole ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.kh-year-terms{grid-template-columns:1fr}}
+.kh-year-key{display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--lilac);border-left:6px solid var(--purple);border-right:6px solid var(--purple);padding:10px 12px 0;font-size:.85rem;font-weight:700}
+.kh-year-key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--purple)}
+.kh-year-key .k1 i{background:#fff;border-top:4px solid var(--purple)}.kh-year-key .k2 i{background:var(--peach)}
