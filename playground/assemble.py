@@ -60,6 +60,49 @@ def header_css():
             '   do not edit here). */\n' + fonts + '\n' + root + '\n' + reset + '\n'.join(btns) + '\n' + head)
 
 
+# Targeted edits to older pages, Playground only (P0.105, Ian's brief "Targeted removal of PESS funding content",
+# 11 Dec 2026). Each removes outdated PE and sport premium material from a page that is otherwise kept. The source
+# files in the repository are unchanged; the live site is unchanged. Each edit must apply exactly once, or the
+# build stops, so a change to the source page can't silently undo it.
+#   (page, kind, needle, replacement)  kind 'block': remove the whole element that starts with `replacement`
+#   (an opening tag) and contains `needle`; kind 'replace': swap `needle` for `replacement`.
+PESS_EDITS = [
+    # Resource Hub: the "Policy and Funding" card ("opportunities like PESS Premium")
+    ('resource-hub/index.html', 'block', 'href="../resource-hub/policy-funding"><img', '<div class="blog-item"'),
+    # Resource Hub: the Curriculum Builder card's picture linked to the funding hub; point it at its own page, as its title does
+    ('resource-hub/index.html', 'replace', 'href="../resource-hub/policy-funding"><picture><source srcset="../images/blog/7.webp"',
+     'href="../physical-education-curriculum-builder-workbook"><picture><source srcset="../images/blog/7.webp"'),
+    # School Games Organisers: the 2023/24 PE and sport premium evidence template
+    ('sgo/index.html', 'block', 'files/downloads/sports-premium-2024.pdf', '<div class="flex my-30">'),
+]
+
+
+def _element_end(html, start, tag):
+    depth, i = 0, start
+    pat = re.compile(rf'<{tag}\b|</{tag}>')
+    for m in pat.finditer(html, start):
+        depth += 1 if m.group(0) != f'</{tag}>' else -1
+        if depth == 0:
+            return m.end()
+    raise ValueError('unbalanced element')
+
+
+def pess_edit(rel, html):
+    for page, kind, needle, rep in PESS_EDITS:
+        if page != rel:
+            continue
+        if html.count(needle) != 1:
+            sys.exit(f'PESS edit no longer applies to {rel}: {needle[:60]}')
+        if kind == 'replace':
+            html = html.replace(needle, rep)
+        else:
+            at = html.index(needle)
+            start = html.rindex(rep, 0, at)
+            tag = re.match(r'<(\w+)', rep).group(1)
+            html = html[:start] + html[_element_end(html, start, tag):]
+    return html
+
+
 def swap_header(html):
     span = LIVE.find_block(html)
     if not span:
@@ -100,6 +143,7 @@ def main(out):
                     new = html
                 else:
                     swapped += 1
+                new = pess_edit(rel, new)
                 open(dst, 'w', encoding='utf-8', errors='surrogateescape').write(new)
             else:
                 shutil.copy2(src, dst)

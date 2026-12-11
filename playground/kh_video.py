@@ -66,9 +66,8 @@ GUIDES = {
            '<strong>The SOAR principle:</strong> Activities should be Safe, Open (inclusive), Active and Relevant.',
            '<strong>Broaden PE:</strong> Move beyond sport-dominated PE to include more play, exploration and adaptation.'],
     tips=['<strong>Share the role:</strong> Consider splitting the role: one person for competitions, one for curriculum development.',
-          '<strong>Plan the premium:</strong> Before spending the PE and sport premium, audit staff skills and community needs, and prioritise sustainability, support for staff and the right equipment.'],
-    kc=[KC('<strong>Support for PE leads:</strong> imoves offers three steps: the curriculum and suggested timetables; progression and assessment documents; and rolling out to the team, with a staff audit, governors’ report and PE and sport premium report templates.', 'Holistic PE, section 9'),
-        KC('<strong>PPA cover:</strong> The PE and sport premium cannot be used to pay coaches to cover planning, preparation and assessment time.', 'Holistic PE, section 9; EV-004')],
+          '<strong>Audit before you spend:</strong> Before spending on PE, audit staff skills and community needs, and prioritise sustainability, support for staff and the right equipment.'],
+    kc=[KC('<strong>Support for PE leads:</strong> imoves offers three steps: the curriculum and suggested timetables; progression and assessment documents; and rolling out to the team, with staff audit and governors’ report templates.', 'Holistic PE, section 9')],
 ),
 
 # --------------------------------------------------------------------------------------------- Dance
@@ -279,12 +278,11 @@ GUIDES = {
            '<strong>Break-time supervisors are key:</strong> They are in the playground every day.'],
     tips=['<strong>Brief the supervisors:</strong> Explain to supervisors why the zones exist and what each is for, then give them activities to lead, especially for children who are left out or lack confidence.',
           '<strong>Young leaders:</strong> Use older children as sports or activity leaders for younger ones. It builds their leadership too.',
-          '<strong>Funding equipment:</strong> Look at the PE and sport premium, charities or the local council; some councils lend bikes and scooters.'],
+          '<strong>Funding equipment:</strong> Look at charities or the local council; some councils lend bikes and scooters.'],
     ideas=['<strong>Wheelie club:</strong> children bring anything with wheels and use ramps and obstacles, for fun rather than competition.',
            '<strong>Playground zones:</strong> a football zone, a raised dance zone with a music box and props, and a circuit zone with skipping ropes, exercise bands and coaching cards.'],
     kc=[KC('<strong>Child-led play:</strong> imoves supports child-led play alongside adult-facilitated options. Adults don’t need to organise all play; look at who regularly misses out.', 'Active School, section 3.2'),
-        KC('<strong>Don’t withhold breaks:</strong> Withholding break or lunch should not be a default response to behaviour; decisions follow the school’s behaviour policy.', 'Active School, section 3.1'),
-        KC('<strong>Premium limits:</strong> The PE and sport premium can fund equipment and training, but not capital spending above the de minimis limit.', 'Active School, section 3; EV-004')],
+        KC('<strong>Don’t withhold breaks:</strong> Withholding break or lunch should not be a default response to behaviour; decisions follow the school’s behaviour policy.', 'Active School, section 3.1')],
 ),
 
 'how-can-i-use-standing-in-line-activities-in-a-primary-school': dict(

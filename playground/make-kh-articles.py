@@ -381,9 +381,6 @@ def pe_planning():
                   '<strong>Assessment that is too complicated.</strong> If recording progress takes longer than teaching, question the approach.',
                   '<strong>Leaving inclusion until later.</strong> It shouldn’t depend on individual teachers adapting activities after the scheme is bought.'])
             + P('For the full set of questions and answers, read <a href="/teacher-knowledge-hub/pe-scheme-of-work/">Primary PE scheme of work: how to choose the right programme for your school</a>.'))
-        + K.section('Can we use the PE and sport premium?',
-            P('Eligible schools should check the current PE and sport premium conditions of grant and reporting requirements before buying. Spending should contribute to sustainable improvements in PE and school sport; '
-              'buying resources alone does not demonstrate that. Consider how a purchase supports staff development, curriculum quality and pupils’ experience.'))
         + K.next_step('pe', 'A ready-made, progressive PE curriculum',
             P(f'imoves Primary PE is an afPE Approved Curriculum Resource {rv("L2")} with progressive planning from EYFS to Year 6:')
             + UL(['ready-to-teach units covering fundamental movement skills, games, dance, gymnastics, athletics, OAA, Pilates and yoga;',
@@ -402,7 +399,7 @@ def pe_planning():
         ('L3', 'Imogen: confirm the activity list (including Pilates and yoga) and the sample year still match the current PE programme.'),
     ], kept=['The address, title and description', 'The why, the four components, the sample year and the swimming note', 'The product description (afPE status, videos, assessment, CPD)', 'The reading links'],
        changed=['An answer-first opening', 'The duplicated “Challenges” section (it repeated the assessment text) removed', 'The four “Linking imoves” sections folded into one next step',
-                'A short “Choosing a scheme of work” section and the PE and sport premium note, from the scheme-of-work page', 'Repeated trial links reduced to one'])
+                'A short “Choosing a scheme of work” section, from the scheme-of-work page', 'The PE and sport premium note removed (outdated funding content, P0.105)', 'Repeated trial links reduced to one'])
     strip = K.preview_strip('Example article (Leading PE): a provisional editorial preview built from the existing page.')
     K.write(path, K.page(path, K.article(hero, body, notes, strip)))
 
