@@ -243,7 +243,7 @@
 .zoom-btn{position:relative}
 .l-pages{position:absolute;z-index:2;right:6px;bottom:4px;background:var(--purple);color:#fff;font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px}
 .zoom-page{display:flex;flex-direction:column;align-items:center;gap:6px}.zoom-page{width:100%}.zoom-page picture{display:flex;justify-content:center;width:100%}.zoom-page .zoom-img.land{width:min(100%,1000px)}.zoom-page p{margin:0;font-weight:700;color:var(--purple);font-size:.95rem}
-#lp-ks2 .l-plan{flex-basis:300px}
+#lp-ks2 .l-plan{flex-basis:220px}
 .zoom-link{align-self:flex-start;border:0;background:transparent;padding:6px 0;min-height:44px;font:700 1rem var(--font);color:var(--purple);text-decoration:underline;cursor:pointer}
 .l-facts{flex:1 1 460px;display:flex;flex-direction:column;gap:10px}
 .l-facts > *{margin:0}
