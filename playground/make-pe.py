@@ -189,8 +189,7 @@ path = S.band('peach', f'''
 <div class="tier">
   <h3><span class="tag c-purple">Apply</span>Across the wider PE curriculum</h3>
   <div class="apply">{"".join(f'<article><span class="ap-media" style="--tilt:{t}deg"><img class="ap-fly" src="{fly}" alt="" aria-hidden="true">{apply_img(k, alt)}</span><h4>{esc(n)}</h4></article>' for n, k, alt, t, fly in APPLY)}</div>
-  <div class="apply-notes"><p><span class="dot c-red" aria-hidden="true"></span><span><strong>Competing and cooperating.</strong> In games and sport, children compete as well as work together: playing fair, handling winning and losing, and supporting their team.</span></p>
-  <p><span class="soon">Coming soon</span><span><strong>Swimming and water safety</strong></span></p></div>
+  <div class="apply-notes"><p><span class="soon">Coming soon</span><span><strong>Swimming and water safety</strong></span></p></div>
 </div>
 <div class="tier tier-row">
   <h3><span class="tag c-green">Develop</span>Year on year</h3>
@@ -214,7 +213,6 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
                ('Keywords', 'Travel, level, beat, swim, bob, dive, trot, crab, gesture, stillness'),
                ('Resources', 'Under the Sea 10-minute teaching movie, music mix, coloured spots or hoops'),
                ('Key questions', 'Such as “Can you clap or bob to the beat?”')],
-         platform='https://platform.imoves.com/lesson/944/96',
          film='[Lesson film: add the Under the sea film (Wistia wq88ei5f4d) to Cloudflare Stream]'),
     dict(key='ks1', tab='KS1 gymnastics', sub='Travelling skills', title='KS1 gymnastics: travelling skills',
          img='lesson-ks1-gym-travelling', w=1120, h=793, p2=('lesson-ks1-gym-travelling-p2', 1121, 790),
@@ -225,7 +223,6 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
                ('Keywords', 'Pathways, levels, speed, stepping, straight leg, bent leg'),
                ('Equipment', 'A large indoor space, mats, ribbons (optional)'),
                ('Key questions', 'Such as “Which body parts would be best to travel on?”')],
-         platform='https://platform.imoves.com/lesson/1152/338',
          film='[Lesson film: add the KS1 gymnastics film (Wistia 303c2ottwf) to Cloudflare Stream]'),
     dict(key='ks2', tab='KS2 i-unit', sub='imove, lesson 3', title='KS2 i-unit: imove, lesson 3, effective movement',
          img='lesson-ks2-imove-3', w=594, h=838, p2=('lesson-ks2-imove-3-p2', 594, 837),
@@ -236,7 +233,6 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
                ('Activities', 'Cat and mouse tag, then S-C-O-R-E, each with a video to play'),
                ('Equipment', 'Bibs, hoops, mixed balls, spots'),
                ('Links to sport', 'Rugby, football, gymnastics, canoeing')],
-         platform='https://platform.imoves.com/lesson/4073/379',
          film='[Lesson film: add the imove lesson 3 film (Wistia ktd1rwqfhh) to Cloudflare Stream]'),
 ]
 lt, lp = [], []
@@ -255,13 +251,9 @@ for i, L in enumerate(LESSONS):
   <div class="l-plan"><button type="button" class="zoom-btn" aria-expanded="false" aria-controls="lz-{L["key"]}">{stack}<span class="sr-only">View both pages of the lesson plan at a readable size</span></button>
     <button type="button" class="zoom-link" aria-expanded="false" aria-controls="lz-{L["key"]}">View both pages at full size</button></div>
   <div class="l-facts"><p class="small-eyebrow">Inside a lesson plan</p><h3>{esc(L["title"])}</h3><dl>{rows}</dl>
-    <p class="l-links"><a href="{L["platform"]}" target="_blank" rel="noopener">Open this lesson on the imoves platform</a> <span>(log in or start a free trial)</span></p>
     <p class="l-film">{ph(L["film"])}</p></div>
   <figure class="zoom" id="lz-{L["key"]}" hidden><figcaption><strong>{esc(L["title"])}</strong><button type="button" class="zoom-close">Close</button></figcaption>{big}</figure>
 </div>''')
-DL = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2 V12 M4.5 8 L9 12.5 L13.5 8 M3 16 H15" stroke="#702F8A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-SAMPLES = [('EYFS dance', 'pe/early-years-dance-lesson-sample.pdf'), ('KS1 gymnastics', 'pe/gymnastics-lesson-sample-ks1.pdf'),
-           ('KS2 physical literacy (i-unit)', 'i-practice-y6.pdf')]
 lesson = f'''<section class="p-lesson wrap" id="lesson" aria-labelledby="lesson-h">
 <p class="eyebrow">Prepare, teach, review</p>
 <h2 id="lesson-h">From planning to teaching, we're with you every step of the way</h2>
@@ -275,7 +267,6 @@ lesson = f'''<section class="p-lesson wrap" id="lesson" aria-labelledby="lesson-
   <div class="l-head"><p class="small-eyebrow">See inside a lesson</p><div class="l-tabs" role="tablist" aria-label="Choose a sample lesson">{"".join(lt)}</div></div>
   {"".join(lp)}
 </div>
-<div class="samples"><p>Download a sample lesson</p>{"".join(f'<a href="{FILES}{f}">{DL}{esc(n)}</a>' for n, f in SAMPLES)}</div>
 </section>'''
 
 # ---- 7. teacher confidence and CPD ----------------------------------------------------------------------------
@@ -351,7 +342,7 @@ afpe = f'''<section class="p-afpe wrap" aria-labelledby="afpe-h">
 
 # ---- 11. getting started and FAQs ---------------------------------------------------------------------------------
 STEPS = [  # Imogen (11 Dec 2026): the steps reflect what schools see in the trial
-    ('Sign up for the 28‑day free trial', 'Try imoves PE free for 28 days.', '[Trial terms to confirm]', ('Start your free trial', PE_TRIAL), 'orange'),
+    ('Sign up for the 28‑day free trial', 'Try imoves PE free for 28 days.', '', ('Start your free trial', PE_TRIAL), 'orange'),
     ('Explore the resources', 'Look through our Fundamentals, Dance, Gymnastics and sports-specific units, with a short tour and teacher training to get you started.', '', None, 'purple'),
     ('Try out the resources', 'Teach a lesson with your class: play the demonstrations and see how your children respond.', '', None, 'green'),
     ('Book a demo to find out more', 'See the full subscription and ask us anything.', '', ('Book a demo', S.DEMO), 'orange')]
@@ -390,7 +381,7 @@ SCHEMA = ORG + ''.join(f'<script type="application/ld+json">{json.dumps(d, ensur
 final = S.band('purple', f'''<div class="final">
   <div class="final-copy">
     <h2>Try imoves PE with your class</h2>
-    <p class="big">Free for 28 days. {ph('[Trial terms to confirm]')}</p>
+    <p class="big">Free for 28 days.</p>
     <div class="btn-row" id="final-cta">{TRIAL_BTN}{S.btn_demo(on_dark=True)}</div>
   </div>
   <div class="final-visual"><img class="deco-fly" src="{DD}fly-orange.svg" alt="" aria-hidden="true">

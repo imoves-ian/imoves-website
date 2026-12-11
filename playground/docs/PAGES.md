@@ -11,7 +11,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Active Blasts (pilot) | /active-blasts/ | v3 | make-active-blasts.py | Built: Ian to confirm approval | 0 |
 | Active Learning | /active-learning/ | v2 | make-active-learning.py | Built | 17 |
 | Dance | /dance/ | V4 | make-dance.py | Built | 10 |
-| Primary PE | /primary-pe/ | v5 | make-pe.py | Built (P0.90, Imogen's review) | 14 |
+| Primary PE | /primary-pe/ | v5 | make-pe.py | Built (P0.92) | 13 |
 | Research evidence (Sheffield Hallam) | /active-learning-research/ | v1 | make-research.py | Built: awaiting SEO Manager sign-off (new address); two notes removed, P0.81 | 1 |
 | Pricing | /pricing/ | v3 | make-pricing.py | Built (P0.53) | 2 |
 | Active School | /active-school/ | V2 | make-active-school.py | Built (P0.55; strategic alignment P0.68) | 5 |
