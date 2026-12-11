@@ -1,0 +1,569 @@
+#!/usr/bin/env python3
+"""Build the six Knowledge Hub article previews in the Playground.
+
+    python3 playground/make-kh-articles.py
+
+P0.101 (11 Dec 2026), Ian's brief "Knowledge Hub: extended Playground development". Each page keeps its
+existing address, video and download, and replaces the older page at that address in the Playground
+only. Nothing on main or production changes.
+
+Pilot articles (the final drafts of the Knowledge Hub review, 11 Dec 2026, word for word apart from
+layout): Six principles of dance, Gymnastics for primary schools, Planning the perfect Sports Day.
+Example articles (provisional editorial previews, from the existing page plus the approved Knowledge
+Centre documents of 10 and 11 Dec 2026): Primary PE planning (Leading PE), Active learning methods
+(Active Classrooms), Creating an Active School (Active Schools).
+
+One presentation approach, not one template: every page starts with its question and a short answer,
+then uses the parts that suit it (a video-led explainer, numbered steps, a planning checklist and
+timetable, a set of method cards, a whole-school model). Every page ends with one relevant next step
+into imoves, what to read next, and (Playground only) the preview notes listing what still needs
+approval. Review points are highlighted placeholders, so no page can reach staging with one open.
+
+Title, description, social tags, structured data and canonical are the live page's, unchanged; the
+drafts' proposed titles and descriptions are shown in the preview notes for the SEO Manager.
+"""
+import knowledge as K
+import shared as S
+from shared import esc, ph
+
+rv, P = K.rv, (lambda s: f'<p>{s}</p>')
+def UL(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+def OL(items): return '<ol>' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
+
+
+# =====================================================================================================
+# 1. Six principles of dance (pilot) - /teacher-knowledge-hub/6-principles-of-dance
+# =====================================================================================================
+def dance():
+    path = 'teacher-knowledge-hub/6-principles-of-dance'
+    vid = K.video('9778ed716f0946c57c3b181d8947c43f', 'Six Principles of Dance', 'oqmwkzdt3u',
+                  'Watch: the six principles in five minutes (5 min 11 s). Gaye Holmes explains each principle. Then two children show how they '
+                  'combine in a simple circus-themed dance for 5 to 7 year olds.', colour='blue')
+    hero = K.article_hero('dance', 'The six principles of dance: how to guide children to create their own dances',
+        P('The six principles of dance are <strong>Travel, Turn, Jump, Stillness, Level and Gesture</strong>. imoves uses them as the building blocks '
+          'of every primary dance. They give children a small set of movement ideas to work with, and they give you a simple way to prompt, shape '
+          'and assess what children create.'), 'Six principles of dance', aside=vid)
+    body = (
+        P('In the video you’ll hear some older names for the principles: Travelling, Turning, Jumping and leaping, Balance and stillness, and Levels. '
+          f'They are the same principles described below. Balance is part of Stillness. {rv("D1")}')
+        + section_role()
+        + K.download('6 Principles of Dance poster', '/images/downloads-2023/6-principles-of-dance.pdf',
+                     'A free poster for your hall or classroom wall (PDF).', 'Download the free poster')
+        + K.section('The six principles at a glance', K.table(['Principle', 'What it means', 'A prompt you could use'], [
+            ['Travel', 'Moving from one place to another, using any movement: walking, skipping, sidestepping, galloping, crawling or rolling', '“How would your character travel across the room?”'],
+            ['Turn', 'Any change of direction, from turning to face the side to a full spin', '“Can you turn to face a new direction?”'],
+            ['Jump', 'Leaving the ground: two feet to two feet, two feet to one, one foot to two, or one foot to the other (a leap)', '“Show me a jump with a soft landing.”'],
+            ['Stillness', 'Holding a clear shape, like a statue or a photograph. Balance, a controlled stillness on a small base such as one foot, is part of Stillness', '“Freeze in a shape that shows us who you are.”'],
+            ['Level', 'Moving high, at mid-level, low or on the floor', '“Can you do that move at a low level?”'],
+            ['Gesture', 'Movements that show a character, action, emotion or idea: the part of dance that tells the story', '“What would your character do with their hands?”'],
+        ]) + P(f'{rv("D2")} The prompts are new wording.'), id='at-a-glance')
+        + K.section('Where a dance can start',
+            P('A dance can start from different places. Choose the one that suits your class and your topic:')
+            + UL(['<strong>Music:</strong> its beat, mood or style suggests how to move.',
+                  '<strong>Movement:</strong> a set of moves from a dance style, such as Bollywood, Jive or Disco, which children learn first.',
+                  '<strong>A theme or topic:</strong> the circus, the Romans or a class story.',
+                  '<strong>A stimulus:</strong> a character, a photograph, a picture, an object or a poem.'])
+            + P('In a <strong>style</strong> dance, children usually learn the moves first, then use the principles to change and arrange them. '
+                'In a <strong>topic</strong> dance, children usually start by creating movement for characters and ideas, using the principles as their “shopping list”.'))
+        + K.section(f'Your role: from guiding to letting go {rv("D3")}',
+            P('imoves uses four teaching methods. They run from the most teacher-led to the most creative, and one unit often uses more than one:')
+            + K.table(['Method', 'What children do', 'What you do'], [
+                ['Adding On', 'Learn a short dance one move at a time, adding each new move to the last', 'Lead the moves, or play the demonstration video'],
+                ['Structured Moves, then a creative task', 'Learn three or four moves from a style, then put them in their own order in small groups and start to make formations', 'Introduce the moves, set the task, manage practice and sharing'],
+                ['Pose and Transition', 'Hold a pose for 8 counts, move to a new pose for 8 counts, and repeat', 'Supply pictures and music, count, and prompt with the six principles'],
+                ['Creative Freestyle', 'In small groups, create moves for each character in a story, then order them into a routine', 'Set the brief, ask questions, and choose good ideas to share'],
+            ])
+            + P('Most teachers start with the more guided methods and move towards the creative ones as their own and the children’s confidence grows. '
+                'Read <a href="/what-teaching-methods-can-i-use-to-teach-primary-school-dance/">What teaching methods can I use to teach primary school dance?</a> for more detail.'))
+        + K.section('Building a dance with the principles: the circus example',
+            P('The video shows how this works. In a topic dance, you can guide children through four steps:')
+            + K.steps([('Choose the character or story.', P('This gives you the gesture.')),
+                       ('Ask how that character would travel, turn, jump or be still.', P('Take children’s ideas, and have the class try them, first without music and then with it.')),
+                       ('Add different levels to those moves.', ''),
+                       ('Use the regular beat and the slow beat to make the dance more dynamic.', '')], colour='blue')
+            + K.table(['Character', 'Principles used', 'Ideas children might come up with'], [
+                ['Clown', 'Level and Turn', 'Juggling, then bending low and spinning'],
+                ['Tightrope walker', 'Stillness (balance) and Travel', 'Arms out, wobbling along a line, freezing on one foot'],
+                ['Show horse', 'Travel and Jump', 'Prancing with knees high, leaping'],
+                ['Strongman', 'Stillness (balance) and Level', 'Lifting a heavy weight from low to high and holding it'],
+            ])
+            + K.callout('Tip from the video', P('Each character can be danced for a set number of counts. The teacher suggests 32 to 64 counts at first, to help young children settle into the movement.'), 'blue'))
+        + K.section('Developing the dance',
+            P('Once children have a move, help them develop it by changing which principle it uses, or how:')
+            + UL(['add a turn to a travel;', 'take a jump to a lower level;', 'hold a stillness for longer;', 'perform a gesture on the slow beat instead of the regular beat.'])
+            + P('The principles give structure and variety, so the dance doesn’t become repetitive.'))
+        + K.section('What to look for',
+            P('When children perform, the principles become simple criteria:')
+            + UL(['travel that covers the space with control;', 'turns with a clear change of direction;', 'jumps with safe landings;',
+                  'stillness that is truly still;', 'clear changes of level;', 'gestures an audience can read.']))
+        + K.section('How the principles grow from Reception to Year 6',
+            UL(['<strong>Younger children</strong> explore one principle at a time.',
+                '<strong>By Year 2</strong>, they combine them, for example travelling and jumping, or turning at different levels.',
+                '<strong>In Key Stage 2</strong>, children combine several with increasing precision. They also use the four elements of dance (actions, space, dynamics and relationships) to develop ideas and show a mood or story to an audience.']))
+        + K.section('Fitting the principles to the music',
+            P('imoves dances follow the music’s structure:')
+            + UL(['a <strong>regular beat</strong>;', '<strong>blocks of eight counts</strong>;', 'a <strong>32-count phrase</strong> that starts on “the Big One”.'])
+            + P('Starting together on the Big One keeps everyone in time. Read <a href="/teacher-knowledge-hub/teaching-beat-and-phrase/">How do I teach the beat to the music?</a>'))
+        + K.next_step('dance', 'Turn the six principles into complete lessons',
+            P(f'The imoves Primary Dance programme gives you: {rv("D4")}')
+            + UL(['over 200 ready-to-teach lessons across more than 60 styles and topics;',
+                  'child-facing video demonstrations, so you don’t have to demonstrate every move yourself;',
+                  'original music built for learning;', 'progressive planning and simple assessment from EYFS to Year 6.']),
+            'dance-6-principles')
+        + K.read_next([('How do I teach the beat to the music?', '/teacher-knowledge-hub/teaching-beat-and-phrase/'),
+                       ('What teaching methods can I use to teach primary school dance?', '/what-teaching-methods-can-i-use-to-teach-primary-school-dance/'),
+                       ('How to deliver dance as a non-specialist', '/how-to-teach-primary-school-dance/')])
+    )
+    notes = K.review_panel([
+        ('D1', 'Imogen: approve the note explaining the older names heard in the video.'),
+        ('D2', 'Imogen: approve the suggested prompts (new wording).'),
+        ('D3', 'Imogen: check that the four-method table and “Where a dance can start” match how you want the methods described publicly. Both are drawn from the approved Dance document.'),
+        ('D4', 'Imogen: confirm the programme figures (200+ lessons, 60+ styles and topics) are current. They are taken from the live /dance page.'),
+        ('Video', 'Ian: captions and trimming or replacing the outdated end card are a separate decision. The video file is unchanged; no re-recording.'),
+    ], kept=['The address', 'The video, unchanged', 'The poster download', 'The non-specialist reassurance', 'The circus example and the 32 to 64 counts advice', 'The reading links', 'The trial route'],
+       changed=['The teacher’s guiding role is explained; children are not expected to invent everything', 'A “Where a dance can start” section covers music, movement, themes and stimuli', 'The four teaching methods are shown with the teacher’s role in each', 'Layout: the video beside the answer at the top'],
+       seo=('The 6 principles of dance: a guide for primary teachers | imoves',
+            'Travel, Turn, Jump, Stillness, Level and Gesture: six movement principles that help primary teachers guide children to create, develop and perform dance. Includes a five-minute video and a free poster.'))
+    strip = K.preview_strip('Pilot article: final draft of 11 December 2026. Imogen’s review points are highlighted.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+def section_role():
+    return K.section('You don’t need to be a dancer',
+        P('You don’t need to be a dancer to teach with them. Your role is to guide:')
+        + UL(['choose a starting point;', 'teach or show some moves;', 'set a clear task using the principles;', 'ask questions;',
+              'pick out good ideas to share;', 'use the music to give the dance its structure.'])
+        + P('Children then create movement within that structure. How much they create on their own grows as they gain confidence.'))
+
+
+# =====================================================================================================
+# 2. Gymnastics for primary schools (pilot) - /gymnastics-for-primary-schools
+# =====================================================================================================
+def gymnastics():
+    path = 'gymnastics-for-primary-schools'
+    hero = K.article_hero('teaching-pe', 'Gymnastics for primary schools: how to plan and teach a great lesson',
+        P('A good primary gymnastics lesson has three parts:')
+        + UL(['a <strong>warm-up</strong> linked to the skill;', 'a <strong>main activity</strong>, where children learn and practise a small number of movements;', 'a <strong>cool down</strong>.'])
+        + P('Children should spend most of the lesson moving, in small groups, in a space set up safely for the activity. You don’t need to be a gymnast to teach it well. '
+            'Planning, a few clear teaching points and good resources make the difference.'),
+        'Gymnastics for primary schools', meta=f'By Imogen Buxton-Pickles, imoves {rv("G7")}')
+    body = (
+        K.download('Guide to gymnastics', '/files/downloads/guide-to-gymnastics.pdf',
+                   'The free PDF guide with printable resources, including lesson plans.', 'Download the free guide',
+                   note='Link corrected to the existing file; the PDF itself is unchanged.')
+        + K.section('Worried about teaching gymnastics?',
+            P('If you’re reading this, you probably want to teach gymnastics but aren’t sure where to start. You might:')
+            + UL(['not feel confident enough to demonstrate the moves;', 'be unsure about keeping children safe;',
+                  'not know how to structure a lesson or choose skills that suit the children’s age;', 'be unsure how to assess it.'])
+            + P('This guide takes each of these in turn.'))
+        + K.section('Four guiding principles',
+            P('These four principles shape how imoves plans any PE lesson, including gymnastics:')
+            + K.cards([('Start simple', P('Begin with the basic skills children need.')),
+                       ('Practice makes perfect', P('Give children lots of chances to practise those skills in different ways.')),
+                       ('Small is beautiful', P('Let children use equipment in small groups, cut waiting times and give everyone a chance to shine.')),
+                       ('Fun, fun, fun!', P('Make every lesson a positive experience for everyone, teacher included.'))])
+            + P('Following them stops you being swept towards a full performance before children can do the basic skills, and avoids many of the negative experiences children (and adults) can have in PE.'))
+        + K.section('The five gymnastics topics',
+            P('The imoves approach organises primary gymnastics into five topics: <strong>travelling</strong>, <strong>rolling</strong>, <strong>balancing</strong>, '
+              '<strong>jumping</strong> and <strong>apparatus</strong>. For example, a rolling topic might include the teddy bear roll and the forward roll.')
+            + K.callout(f'Skill demonstration: the teddy bear roll {rv("G6")}',
+                P('This short clip shows one rolling skill, the teddy bear roll, on a mat. It demonstrates that skill only, not a whole lesson.')
+                + P('<a href="https://youtu.be/e7EzEgKQssU" target="_blank" rel="noopener">Watch the teddy bear roll on YouTube</a> (34 seconds)'), 'orange'))
+        + K.section('The seven-step approach', K.steps([
+            ('Plan the lesson',
+             P('Have a “toolbox” of activities ready for the warm-up, the main activity and the cool down. You won’t use them all, but having ideas ready means children are never left waiting, which is when most behaviour problems happen.')
+             + P('Choose a topic and activities that suit the children’s age. Decide how you’ll demonstrate each movement and its technique: flashcards, a video, modelling it yourself, or asking a child to model it.')),
+            ('Warm up',
+             P('The warm-up gets bodies and minds ready. Use movements similar to the main activity, and recap previous learning.')
+             + K.callout('Example for a travelling lesson', UL(['Children lead a partner around the room, one behind the other, changing pathway (direction) every five or six steps.',
+                                                               'Leaders use their eyes to find space and don’t touch anyone else.', 'Say “freeze” to stop. Swap so both children lead.']), 'orange')),
+            ('Main activity',
+             P('Children learn and practise the movements that are the lesson’s main learning outcome. They can also link movements they have learned into sequences, practise them and perform them to the class.')
+             + UL(['<strong>Don’t squeeze in too many movements.</strong> Children won’t remember the names or the technique. It is better to learn fewer, practise them and explore them in different ways.',
+                   '<strong>Vary the practice:</strong> individual practice; children demonstrating before the class tries; teaching a partner; working in a group and putting the move into a formation; showcasing good ideas and hard work.',
+                   '<strong>When children watch a demonstration,</strong> tell them two or three things to look for, such as straight arms or head up.',
+                   f'<strong>Group size:</strong> try not to have more than four children in a group, so nobody waits too long for a turn. {rv("G3")}',
+                   '<strong>Making it look good:</strong> encourage children to make their movements look good, for example arms straight and head up.',
+                   '<strong>Sequences:</strong> older children can put moves into a sequence with a theme, set to themed music.',
+                   f'<strong>Before using equipment,</strong> spend a few minutes reminding children how to stay safe, for example no jumping from the frame and only one person on a table or bench at a time. {rv("G2")}'])),
+            (f'Cool down {rv("G4")}',
+             P('Slow the movements down and reduce their range, so children’s heart rate, breathing and body temperature return towards normal before they go back to class. Some gentle stretching, relaxation or mindfulness can help children settle.')
+             + P('<em>Example:</em> children choose a level and travel slowly into spaces. Finish with everyone travelling slowly at a high level, on the balls of their feet with arms high, stretching through the body.')),
+            (f'Prepare the space and equipment {rv("G1")} {rv("G2")}',
+             P('You may not always have as much space or equipment as you’d like, so have a plan B.')
+             + UL(['Make sure you have a large, clear space that is safe for the number of children in your class.',
+                   'If children are working mainly on their feet, mats are not necessary. If they are putting their body on the floor, mats are essential, even if they are only thin exercise mats.',
+                   'Crash mats are needed when children are jumping off equipment, doing assisted jumps using springboards or trampolines, or dismounting from equipment such as a beam or bars.',
+                   'For small equipment such as ribbons, hoops or balls, aim for one per child, or at least one between two. If children share, the child without the equipment should still be practising the move.',
+                   'With large equipment such as benches or a beam, set out a circuit around the room rather than one queue. Children perform a different move on each mat, beam and hoop, and wait until the child in front has moved off before they step on.'])
+             + P('Always follow your school’s PE policy, risk assessment and recognised safe-practice guidance for physical education.')),
+            (f'Assess simply {rv("G5")}',
+             P('Many teachers find gymnastics assessment daunting, but it needn’t be. Rather than assessing every lesson, use:')
+             + UL(['<strong>good questions in each lesson</strong> (formative assessment);', '<strong>a short assessment at the start and end of the topic</strong> (summative assessment).'])
+             + P('<strong>Questioning</strong> is a key tool. Use it to check knowledge and understanding, invite discussion, give feedback and spot what each child needs next. Plan a few questions into your lesson, exactly as you would in any other subject.')
+             + P('Children can also assess themselves with a simple checklist. <strong>Younger children</strong> answer yes or no. <strong>Older children</strong> use “doing it some of the time”, “doing it most of the time” or “doing it all of the time”.')
+             + P('Collect the results into a class record so you can see progress across the topic and the year.')),
+            ('Use good resources',
+             P('Visual resources such as flashcards, videos and children modelling movements help children see what to do, and take some of the pressure off you.')),
+        ], colour='orange'))
+        + K.section('A final thought',
+            P('After reading this, I hope you’re thinking “I can do this!” You may feel less worried about teaching gymnastics, and more confident about the structure and content of a lesson. '
+              'If you’d like help, or someone to bounce ideas off, get in touch at <a href="mailto:imogen@imoves.com">imogen@imoves.com</a>.'))
+        + K.next_step('pe', f'Gymnastics in imoves PE {rv("G7")}',
+            P('Gymnastics is included in the imoves PE and Active School packages. It provides:')
+            + UL(['step-by-step lessons that build skills safely;', 'child-facing demonstration videos, so you don’t have to demonstrate every move;',
+                  'music mixes, flashcards, knowledge organisers and assessment tools;', 'skill progressions in travelling, rolling, jumping, balance, sequences and small apparatus.'])
+            + P('The programme is flexible and runs over 6 to 10 weeks.'),
+            'gymnastics-guide', extra='<p class="kh-next-more"><a href="/imoves-gymnastics/">Explore imoves Gymnastics</a></p>')
+        + K.read_next([('How can I build my confidence in teaching PE?', '/how-can-i-build-my-confidence-in-teaching-physical-education/'),
+                       ('Primary PE planning: a guide for teachers', '/teacher-knowledge-hub/primary-pe-planning-guide/'),
+                       ('How can I use Pilates in PE?', '/how-can-i-use-pilates-in-pe-for-my-primary-school-children/')])
+    )
+    notes = K.review_panel([
+        ('G1', 'Imogen with an experienced gymnastics reviewer: mats and crash mats are kept exactly as the current guidance states. Confirm they are correct and complete, including when crash mats are needed and whether springboards and trampolines should be mentioned at all.'),
+        ('G2', 'Imogen with a gymnastics reviewer: equipment safety (rules examples, circuits and sharing). Confirm, and name which safe-practice guidance the page should refer to, if any.'),
+        ('G3', 'Imogen with a gymnastics reviewer: “no more than four in a group”.'),
+        ('G4', 'Imogen with a gymnastics reviewer: cool down. The claim that stretching “can reduce soreness” has been removed; confirm the remaining wording.'),
+        ('G5', 'Imogen: assessment wording. “Some, most, all of the time” comes from the 2024 guide; the “beginning, developing and mastery” labels are omitted. Confirm against the current gymnastics assessment tools.'),
+        ('G6', 'Imogen: the teddy bear roll clip is kept as a single skill demonstration, linked to YouTube as now (no new embed).'),
+        ('G7', 'Before publication: confirm that Gymnastics is in the PE and Active School packages, the 6 to 10 weeks, the resource list, the 28-day trial, that the free PDF is current, and the author line.'),
+    ], kept=['The address', 'The full teaching guidance: the worries, the four principles, the five topics, all seven steps and the example warm-up', 'The circuit, the questioning tip and the self-assessment',
+             'The final thought and the contact', 'The free PDF', 'The teddy bear roll clip'],
+       changed=['An answer-first opening and one h1', 'The missing topic list restored', 'The broken PDF link and the stray admin link fixed', 'The British Gymnastics home-page link removed',
+                'One programme section at the end', '“Free for life account” replaced with the current trial', 'Two overclaims removed: “successfully fulfil national curriculum requirements” and “better for their bodies and their brains”'],
+       seo=('Gymnastics for primary schools: how to plan and teach a great lesson | imoves',
+            'A practical guide for non-specialist teachers: four guiding principles and a seven-step approach to planning, warm-ups, main activities, cool downs, space and equipment, and simple assessment. Free PDF guide.'))
+    strip = K.preview_strip('Pilot article: final draft of 11 December 2026. Safety, apparatus, equipment and assessment points are not approved and are highlighted.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+# =====================================================================================================
+# 3. Planning the perfect Sports Day (pilot)
+# =====================================================================================================
+def sports_day():
+    path = 'resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day'
+    hero = K.article_hero('active-schools', 'Planning the perfect Sports Day',
+        P('A great primary Sports Day does three things:')
+        + UL(['gives every child plenty of turns;', 'lets children compete against others of a similar age;', 'celebrates effort and teamwork as well as winning.'])
+        + P('The imoves approach splits the day into two halves: <strong>traditional races and field events in the morning</strong>, and <strong>a carousel of short, varied activity stations in the afternoon</strong>, '
+            'so every child finds something they enjoy. It is a starting point, not a fixed plan. Use as much of it as suits your school.'),
+        'Planning the perfect Sports Day')
+    body = (
+        K.download('Sports Day planning guide', '/files/downloads-2023/planning-the-perfect-sports-day.pdf',
+                   'A to-do list, team tables, morning and afternoon plans, scorecards, station ideas and an equipment list (PDF).', 'Download the free guide',
+                   note=f'{rv("S1")} This is the current download, unchanged. The 2026 edition is not approved and does not replace it.')
+        + K.section('Why two halves?',
+            P('Traditional races give children the buzz of friendly competition and a link with school tradition. Not every child will stand on the podium, though. '
+              'The afternoon carousel is about taking part, discovering new activities and showing the School Games Values. Together, the two halves give every child a role and a chance to shine. '
+              'The bigger aim is a love of being active that lasts long after Sports Day.'))
+        + K.section('Adapting it to your school', K.cards([
+            ('Short on time', UL(['run the morning races only;', 'or run the carousel only;', 'or shorten each station.'])),
+            ('Short on space', UL(['use fewer lanes (the guide includes tables for six lanes as well as eight);', 'split relays into KS1 and KS2 races;', 'use indoor stations in the hall.'])),
+            ('Small or large school', UL(['teams can be organised by class or mixed across years;', 'you can have more than one team per colour;', 'change the number of stations to match the number of groups.'])),
+            ('Different weather', P('Many carousel activities work indoors.')),
+        ]))
+        + K.section('Planning checklist', OL(['Look at the indoor and outdoor space you have.', 'Count the children taking part.', 'Split the children into teams.',
+            'Plan the morning and afternoon events.', 'Work out how many staff and volunteers you need.', 'Organise the equipment for each event.', 'Plan the afternoon rotation.',
+            'Organise medals, prizes or certificates for participation and for winners.', 'Send invitations and any consent forms to parents and carers.',
+            'Share the plan with all staff involved.', 'Set up before or on the day.']))
+        + K.section('Teams',
+            P('The guide uses four colour teams: Red, Blue, Green and Purple. You can have more than one team of each colour.')
+            + UL(['<strong>Teams can mix year groups</strong> to encourage children to mix, while children still <strong>race against others in their own year group</strong>: Year 1 against Year 1, Year 2 against Year 2, and so on.',
+                  '<strong>Relays:</strong> bring each team back together and spread runners around the track. On a small track, run separate KS1 and KS2 relays, or pair a KS1 child with a KS2 child to run together.']))
+        + K.section('A sample morning: races and field events',
+            P('Children complete each race, then the field event running alongside it, before returning to their base.')
+            + K.table(['Time', 'Race', 'Field event alongside'], [
+                ['9:30 to 9:50', 'Flat sprint', 'Long jump'], ['9:55 to 10:15', 'Egg and spoon', 'Shot put'], ['10:20 to 10:40', 'Sack race', 'Discus'],
+                ['10:45 to 11:05', 'Relay', 'High jump'], ['11:10 to 11:30', ph('[Review S2]'), 'Javelin']])
+            + P('<strong>Race order:</strong> run all the races of one kind with every group before starting the next kind. For example, run all the flat races, then all the egg and spoon races.')
+            + P('<strong>Scoring:</strong> 3 points for 1st, 2 for 2nd and 1 for 3rd.')
+            + K.callout('Not yet in this plan', P(f'{rv("S2")} The 2023 timetable also includes a wheelbarrow race (11:10) and tug of war (11:30 to 12:00). They are left out here until the safe-practice review. Equipment for the throwing events is confirmed in the same review.'), 'pink'))
+        + K.section('A sample afternoon: the activity carousel',
+            P('Stations run for up to 10 minutes each, with 2 minutes to move on.')
+            + UL(['Each team starts at a different station and moves round in the same direction, following a logical route around the school.',
+                  'Signal changeovers with a whistle or an announcement.', 'Make sure every station has an adult.'])
+            + '<h3>Station ideas</h3>'
+            + P('Skipping · bean bag toss · hula hoops · imoves Active Blasts · Boccia · indoor kurling · balloon pop · frisbee golf · obstacle course · cricket · long jump · football dribble · penalty shoot-out · netball shots · a rest station. The guide lists many more, with equipment.')
+            + K.callout('Scoring values, not winning', P('At each station, teams earn 1 or 2 points for showing the School Games Values: Passion, Self-Belief, Respect, Honesty, Determination and Teamwork. It is quick for adults to score and rewards effort and teamwork.'), 'pink'))
+        + K.section('Map it out',
+            P('A simple map helps children, staff and visitors find every event.')
+            + OL(['Take a screenshot of your school grounds from an online map.', 'Mark each station with a number or symbol.', 'Use colours for indoor and outdoor activities.', 'Add a key.']))
+        + K.section('Making Sports Day inclusive',
+            K.table(['Principle', 'What it looks like'], [
+                ['Everyone takes part', 'Several turns for every child, little waiting, nobody only watching'],
+                ['Fair competition', 'Children race others of a similar age; team scores mean every contribution counts'],
+                ['Different strengths', 'Activities that reward precision, balance, rhythm and strategy as well as speed'],
+                ['Personal challenge', 'Children can aim to beat their own previous score or distance'],
+                ['Celebrate more than winning', 'Recognise effort, values, improvement and teamwork alongside placings']])
+            + P(f'{rv("S3")} Guidance on adapting events for individual children (SEND) needs specialist input before anything is added.'))
+        + K.section('Parents and carers',
+            P('Parents and carers add to the atmosphere, especially in the afternoon, when they could help earn extra points for their child’s team. Agree simple ground rules beforehand: parents are there as encouraging spectators or supportive participants, not sideline referees or critics.'))
+        + K.section('After the day',
+            P('Ask: what will children do differently next week because of Sports Day? A station that introduced Boccia, frisbee golf or an Active Blast can become a new lunchtime zone, club or classroom routine.'))
+        + K.next_step('school', 'How imoves can help',
+            UL(['<strong>On the imoves platform:</strong> the Sports Day area includes the planning guide, four Sports Day Active Blasts, and running, jumping, throwing and mini-station resources for KS1 and KS2.',
+                '<strong>Through the year:</strong> Active School and Active Blasts help keep children moving every day, not just on Sports Day.']),
+            'sports-day', extra='<p class="kh-next-more"><a href="/active-blasts/">Explore Active Blasts</a></p>')
+        + K.read_next([('Creating an Active School', '/teacher-knowledge-hub/creating-an-active-school/'),
+                       ('How can I get more children active at breaktime?', '/structured-active-play/'),
+                       ('How can I fit more activity into the school day?', '/how-can-i-fit-more-activity-into-the-primary-school-day/')])
+    )
+    notes = K.review_panel([
+        ('S1', 'The download stays exactly as it is. The corrected 2026 edition is published at the same address only once its ten corrections (P1 to P10 in the review) are made and approved. The 2026 PDF is not presented as approved anywhere on this page.'),
+        ('S2', 'Imogen with a specialist: safe-practice review of the wheelbarrow race and tug of war, the throwing events’ equipment, and the activities listed for the PDF (archery, darts, dodgeball, blindfolded walk).'),
+        ('S3', 'Imogen with a SEND specialist: adapting events for individual children and the inclusive framing, including how wheelchair basketball is presented.'),
+        ('Sponsor', 'Ian: the Davies Sports sponsor panels and the “20% off” banner in the 2026 PDF (P1, P9), and the profitability, entrance-fee and stall wording (P4, P8). None of it appears on this page.'),
+    ], kept=['The address and the PDF address', 'The two-part approach and its rationale', 'The teams, same-year racing and relay advice', 'The race order, timings, carousel rotation and values scoring',
+             'The map idea', 'The parents’ ground rules', 'The planning checklist'],
+       changed=['Presented as the imoves approach, with “Adapting it to your school”', 'The practical guidance moved onto the page', 'An inclusion table and “After the day”', 'Product links',
+                'The profitability, entrance-fee and sponsorship paragraph removed'],
+       seo=('Planning a primary school Sports Day: ideas, agenda and free guide | imoves',
+            'The imoves approach to an inclusive primary Sports Day: traditional races in the morning and a carousel of activity stations in the afternoon, with a planning checklist, sample timetable, event ideas, scoring and a free guide.'))
+    strip = K.preview_strip('Pilot article: final draft of 11 December 2026. Safe-practice, inclusion and sponsor decisions are outstanding and highlighted.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+# =====================================================================================================
+# 4. Primary PE planning (Leading PE example) - /teacher-knowledge-hub/primary-pe-planning-guide
+# =====================================================================================================
+def pe_planning():
+    path = 'teacher-knowledge-hub/primary-pe-planning-guide'
+    hero = K.article_hero('leading-pe', 'Primary PE planning: how to plan a progressive curriculum and choose a scheme of work',
+        P('Good primary PE planning sets out what children will learn from EYFS to Year 6, how each unit builds on the last, and how teachers will see progress. '
+          'It should cover a broad range of activities, be adaptable for every child, and be simple enough for a non-specialist teacher to pick up and deliver.')
+        + P('Whether you are a PE lead planning the whole-school curriculum or a class teacher preparing your next lesson, this guide covers what a good plan includes, a sample year, '
+            'and what to look for if you are choosing a scheme of work.'),
+        'Primary PE planning')
+    body = (
+        K.section('Why planning matters',
+            P('A structured PE curriculum helps children develop the physical skills, confidence and understanding they need to enjoy being active. It can:')
+            + UL(['develop fundamental movement skills such as balance, coordination, agility, running, jumping, throwing and catching;',
+                  'build confidence and enjoyment by giving children opportunities to practise, improve and experience success;',
+                  'develop personal and social skills, including teamwork, communication, resilience and decision-making;',
+                  'support inclusion, with activities that can be adapted to different abilities and needs;',
+                  'make sure children build on their learning from EYFS through to Year 6.'])
+            + P('Without it, lessons can become repetitive and progression inconsistent. Good planning gives teachers a clear direction while leaving room to adapt lessons to their pupils.'))
+        + K.section('What a good PE plan includes', K.steps([
+            ('Alignment with the National Curriculum', P('Your plan should meet the requirements of the National Curriculum for PE at KS1 and KS2, with age-appropriate physical development in EYFS. A clear scheme of work shows what children need to learn, how lessons connect and how skills develop through primary school.')),
+            ('Breadth', P('Fundamental movement skills and games; dance and gymnastics; athletics and sports-specific activities; outdoor and adventurous activities (OAA); Pilates, yoga and fitness. Activities should suit children’s developmental stage and grow with their abilities.')),
+            ('Progression and inclusion', P('Each unit builds on previous learning and becomes progressively more challenging. Lessons should be adaptable, so children with different abilities, confidence and additional needs can take part and make progress.')),
+            ('Simple assessment', P('Clear learning objectives, practical observation and straightforward tools help teachers see what children can do and what they need next, without unnecessary paperwork.')),
+        ], colour='purple'))
+        + K.section('A sample year',
+            P('Many primary schools plan two curriculum PE lessons each week, covering different areas of learning. For example:')
+            + K.table(['Term', 'Lesson 1', 'Lesson 2'], [
+                ['Autumn', 'Fundamental movement skills and games', 'Dance'],
+                ['Spring', 'Games and sports-specific activities', 'Gymnastics'],
+                ['Summer', 'Athletics', 'Outdoor and adventurous activities (OAA)']])
+            + P('This is one example. Adapt your timetable to your pupils’ needs, facilities and long-term plans, including swimming and water safety at Key Stage 2. '
+                'What matters is a broad, progressive curriculum rather than repeating the same activities each year.'))
+        + K.section(f'Choosing a scheme of work {rv("L1")}',
+            P('A good scheme should do more than provide lesson plans. It should help teachers understand what children need to learn, how their skills develop and how to adapt activities so every child can take part. '
+              'The best scheme for your school isn’t necessarily the one with the most resources; it’s the one your teachers can use effectively and consistently.')
+            + '<h3>Questions to ask before you choose</h3>'
+            + K.table(['Question', 'What to look for'], [
+                ['Curriculum coverage', 'The activities and age groups you need, from EYFS to Year 6'],
+                ['Clear progression', 'How skills, knowledge and understanding develop from year to year'],
+                ['Teacher confidence', 'Could a non-specialist pick up a lesson and deliver it without hours of preparation?'],
+                ['Video demonstrations', 'Practical demonstrations that help teachers and children understand movements'],
+                ['Inclusion and SEND', 'Lessons that can be adapted for different physical abilities, confidence and additional needs'],
+                ['Simple assessment', 'Recording progress without unnecessary paperwork'],
+                ['Teacher CPD and support', 'Training, tutorials and guidance to build staff confidence'],
+                ['Flexibility', 'Adaptable to your facilities, equipment, timetable and pupils'],
+                ['Value for money', 'Whether lessons, assessment, videos and CPD are included or charged separately'],
+                ['Whole-school access', 'Whether every teacher can use the resources'],
+            ])
+            + K.callout('A simple test before you buy', P('Give a sample lesson to a teacher who isn’t particularly confident teaching PE. Can they understand the learning objectives, prepare the equipment and deliver the activity without extensive extra planning? Their feedback may tell you more than a long list of features.'), 'purple')
+            + '<h3>Mistakes to avoid</h3>'
+            + UL(['<strong>Choosing on the number of lessons alone.</strong> The quality of progression, guidance and accessibility matters more than quantity.',
+                  '<strong>Focusing only on sports.</strong> Children also need fundamental movement skills, creativity, coordination, balance and physical confidence.',
+                  '<strong>Overlooking teacher support.</strong> A curriculum document cannot deliver a lesson.',
+                  '<strong>Assessment that is too complicated.</strong> If recording progress takes longer than teaching, question the approach.',
+                  '<strong>Leaving inclusion until later.</strong> It shouldn’t depend on individual teachers adapting activities after the scheme is bought.'])
+            + P('For the full set of questions and answers, read <a href="/teacher-knowledge-hub/pe-scheme-of-work/">Primary PE scheme of work: how to choose the right programme for your school</a>.'))
+        + K.section('Can we use the PE and sport premium?',
+            P('Eligible schools should check the current PE and sport premium conditions of grant and reporting requirements before buying. Spending should contribute to sustainable improvements in PE and school sport; '
+              'buying resources alone does not demonstrate that. Consider how a purchase supports staff development, curriculum quality and pupils’ experience.'))
+        + K.next_step('pe', 'A ready-made, progressive PE curriculum',
+            P(f'imoves Primary PE is an afPE Approved Curriculum Resource {rv("L2")} with progressive planning from EYFS to Year 6:')
+            + UL(['ready-to-teach units covering fundamental movement skills, games, dance, gymnastics, athletics, OAA, Pilates and yoga;',
+                  'child-facing video demonstrations for pupils and less confident teachers;', 'simple assessment tools to recognise progress and next steps;',
+                  'on-demand teacher CPD, and whole-school access for every teacher.']),
+            'pe-planning')
+        + K.read_next([('Primary PE scheme of work: how to choose the right programme', '/teacher-knowledge-hub/pe-scheme-of-work/'),
+                       ('What are Ofsted looking for in a PE programme?', '/teacher-knowledge-hub/choosing-an-ofsted-appropriate-pe-programme/'),
+                       ('I’m new to the role of PE lead. Where do I start?', '/getting-started-as-a-pe-lead/'),
+                       ('PE Curriculum Builder workbook', '/physical-education-curriculum-builder-workbook/')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'Ian and Imogen: a provisional editorial preview, not an approved publication. It follows Ian’s decision that /primary-pe targets “primary PE planning” searches and this guide covers how to plan and how to choose a scheme.'),
+        ('L1', 'The scheme-of-work questions are condensed from /teacher-knowledge-hub/pe-scheme-of-work, which stays at its own address, unchanged and not redirected. Whether the two pages are later combined is a separate decision.'),
+        ('L2', 'Confirm the date and scope of the afPE Approved Curriculum Resource status before publication (Holistic PE document, H10). The wording is the live page’s.'),
+        ('L3', 'Imogen: confirm the activity list (including Pilates and yoga) and the sample year still match the current PE programme.'),
+    ], kept=['The address, title and description', 'The why, the four components, the sample year and the swimming note', 'The product description (afPE status, videos, assessment, CPD)', 'The reading links'],
+       changed=['An answer-first opening', 'The duplicated “Challenges” section (it repeated the assessment text) removed', 'The four “Linking imoves” sections folded into one next step',
+                'A short “Choosing a scheme of work” section and the PE and sport premium note, from the scheme-of-work page', 'Repeated trial links reduced to one'])
+    strip = K.preview_strip('Example article (Leading PE): a provisional editorial preview built from the existing page.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+# =====================================================================================================
+# 5. Active learning methods (Active Classrooms example) - /what-teaching-methods-can-i-use-in-active-learning
+# =====================================================================================================
+def active_classrooms():
+    path = 'what-teaching-methods-can-i-use-in-active-learning'
+    vid = K.video('111886476217645644ccc5772931c1a4', 'Teaching Methods For Activity in the Classroom', 'acee3gzot9',
+                  'Watch: Imogen introduces the imoves active teaching methods.', colour='red')
+    hero = K.article_hero('active-classrooms', 'What teaching methods can I use in active learning?',
+        P('Active learning builds movement into the lesson itself, so children practise, explore and show what they know on their feet. '
+          'Start with a simple format such as Choose Between, keep the learning objective at the centre, and build up from there.')
+        + P('Here are the imoves methods, what each is best for, and how to get started without losing control of the class.'),
+        'Active learning methods', aside=vid)
+    body = (
+        K.section('Active learning or a movement break?',
+            P('Both get children moving, but they do different jobs:')
+            + K.table(['', 'Active learning', 'Movement break'], [
+                ['Purpose', 'Supports the lesson’s learning objective through movement', 'Changes children’s state: re-energise, refocus or calm'],
+                ['When', 'Inside the lesson, as the practice, exploration or check', 'Between or within lessons, at any point'],
+                ['Length', 'As long as the learning task needs', 'Short: 2 to 10 minutes'],
+                ['Success looks like', 'Better understanding or practice of the objective', 'Children ready to learn afterwards'],
+            ])
+            + P('Many teachers start with short movement breaks, such as <a href="/active-blasts/">Active Blasts</a>, so children get used to moving in the classroom, then add active learning over the next few weeks.'))
+        + K.section(f'The imoves methods {rv("AC1")}', K.cards([
+            ('Choose Between', P('Children answer a question with a movement: jump up if true, crouch down if false.') + P('<strong>Best for:</strong> quick checks and misconceptions. The easiest way to start.')),
+            ('Word Action Games', P('Words or ideas are given actions, or children act out stories and poems. For formal and informal speech, children march on the spot for a formal word and freestyle dance for an informal one.') + P('<strong>Best for:</strong> spelling, vocabulary, grammar, poetry.')),
+            ('Circuits', P('10 or 12 cards around the room, each with a problem in literacy, maths or science. Small groups spend one to three minutes at each, then move on.') + P('<strong>Best for:</strong> mixed practice and revision.')),
+            ('Data Collection Circuits', P('Data cards are placed at different heights and in awkward but safe places, such as under tables or on shelves, so children bend, stretch and reach to collect the data.') + P('<strong>Best for:</strong> statistics and finding information.')),
+            ('Team Games', P('Relays and team challenges built around an objective, such as sorting objects into hoops for different materials.') + P('<strong>Best for:</strong> classification, facts, vocabulary. Needs more space.')),
+            ('Drama', P('Children act out events, processes or stories, sharing their ideas in groups.') + P('<strong>Best for:</strong> English, history, science processes, and building confidence.')),
+            ('Music', P('Songs and raps with actions help children learn and remember content, and work with older children as well as younger ones.') + P('<strong>Best for:</strong> rules, facts, times tables.')),
+            ('Discovery', P('Walk and talk while discussing a question, around the room or outdoors.') + P('<strong>Best for:</strong> discussion, reasoning, reflection.')),
+        ]) + K.callout('Top and Tail', P('Begin and end a learning outcome with a short dance or set of moves (two to three minutes), for example a times-tables dance before and after maths problems. It works best when the dance also rehearses the content.'), 'red'))
+        + K.section('Choosing the right method',
+            P('Start with the learning objective, then choose movement that supports it:')
+            + K.table(['What the lesson needs', 'Methods that usually fit'], [
+                ['A quick check of a fact or rule', 'Choose Between, Word Action Games'],
+                ['Practice across several examples', 'Circuits, Team Games'],
+                ['Exploring or gathering information', 'Data Collection Circuits, Discovery'],
+                ['Explaining or representing an idea', 'Drama, Music'],
+                ['Consolidation at the end of a unit', 'Circuits, Top and Tail, songs revisited']])
+            + P('This is a guide to choosing, not a rule.'))
+        + K.section('Getting started', K.steps([
+            ('Make some space', P('Clear bags, trays and unused furniture so children can move safely. Standing behind chairs is enough for Choose Between and Word Action Games; circuits need stations around the room.')),
+            ('Teach a start and stop signal', P('Practise a consistent signal, such as a sound, a hand up or a countdown, before you add any content.')),
+            ('Start small', P('Begin with Choose Between, and with one or two activities a week. Run a new format once with easy content so children learn the routine before the thinking gets harder.')),
+            ('Settle afterwards', P('End with a drink and a calm moment, such as short breathing or stillness, before the next task.')),
+        ], colour='red'))
+        + K.section('What if the class gets over-excited?',
+            P('Some classes are over-excited when movement is first introduced, and behaviour may be unsettled for a while before it settles. Many classes won’t show this at all. If yours does:')
+            + UL(['stay calm and keep going: it is usually temporary;', 'establish routines before content;', 'set clear, shared expectations beforehand;',
+                  'adapt the activity: shorten it, lower the intensity or switch to a simpler format;',
+                  'offer children alternative ways to take part, and follow your school’s behaviour and SEND policies.'])
+            + P('Withholding physical activity is not the default response to behaviour difficulties. Read more in <a href="/how-can-i-manage-behaviour-during-active-lessons/">How can I manage behaviour during active lessons?</a>'))
+        + K.section('What the research says',
+            P('Research generally finds that physically active learning makes lessons more active and improves children’s on-task behaviour, although results vary between studies. '
+              'Some studies find small gains in attainment, especially in maths. Studies have generally not found that active lessons reduce attainment on average, but this is not a guarantee for every intervention. '
+              'imoves uses movement because it makes learning more active, engaging and visible, and because it adds to children’s daily activity, not because it guarantees higher test scores.'))
+        + K.next_step('learning', 'Active lessons ready to teach',
+            P('imoves Active Learning has active lessons in maths, English, science and humanities, organised by year group and topic, with PSHE and wellbeing included. '
+              'For short movement breaks, <a href="/active-blasts/">Active Blasts</a> are follow-along videos you can play at any point in the day.'),
+            'active-learning-methods')
+        + K.read_next([('How can I manage behaviour during active lessons?', '/how-can-i-manage-behaviour-during-active-lessons/'),
+                       ('How can I set up my classroom for active lessons?', '/how-can-i-set-up-my-classroom-for-active-lessons-with-my-primary-school-class/'),
+                       ('What can I do to make my lessons more active?', '/primary-school-active-learning-ideas/'),
+                       ('Active maths: learning by doing', '/blog-active-maths-learning-by-doing-not-just-thinking/')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'Ian and Imogen: a provisional editorial preview, not an approved publication. Built from the existing page and the approved Active Learning document (10 Dec 2026).'),
+        ('AC1', 'The methods follow the approved core set (Choose Between, Word Action Games, Circuits, Data Collection Circuits, Team Games, Drama, Music, Discovery), with Top and Tail as a supporting technique. The video, unchanged, still presents the older list of eight (with Top and Tail, without Discovery). Confirm this is acceptable alongside the video.'),
+        ('AC2', 'Imogen: the full video transcript is no longer on the page; its examples are in the method cards. Confirm whether the transcript should stay (for example in a “Read the transcript” section) for accessibility.'),
+        ('AC3', 'Confirm the Active Learning product description (subjects, PSHE and wellbeing) against the current package.'),
+    ], kept=['The address, title and description', 'The video, unchanged', 'The eight methods from the video and their examples (formal and informal speech, data cards under tables, materials relay, times tables)'],
+       changed=['An answer-first opening with the video beside it', '“Free for life account” replaced with the current trial', 'The approved distinction between active learning and movement breaks, choosing a method, getting started and behaviour',
+                'Claims that children “will actually become better behaved” replaced with the approved evidence wording'])
+    strip = K.preview_strip('Example article (Active Classrooms): a provisional editorial preview built from the existing page and the approved Knowledge Centre document.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+# =====================================================================================================
+# 6. Creating an Active School (Active Schools example) - /teacher-knowledge-hub/creating-an-active-school
+# =====================================================================================================
+def active_school():
+    path = 'teacher-knowledge-hub/creating-an-active-school'
+    hero = K.article_hero('active-schools', 'Creating an Active School',
+        P('An Active School makes physical activity a normal, enjoyable part of the whole school day for every child: in lessons, PE, play, clubs and events. '
+          'It is built gradually, from what the school already does, rather than as another initiative.')
+        + P('This guide sets out the five areas of an Active School, ideas for each part of the day, and seven questions to help you decide where to start.'),
+        'Creating an Active School')
+    body = (
+        K.section('The five areas of an Active School',
+            P('These are connected parts of one school day, not five separate projects. Leadership, staff confidence and listening to children support every other area.')
+            + K.cards([
+                ('Active Classrooms', P('Movement within learning, short movement breaks and active transitions, in every class.') + P('<em>Ideas:</em> Active Blasts; Choose Between and circuits in lessons; a marching rhyme while lining up.')),
+                ('High-quality PE', P('The PE time children actually receive, with progression, breadth and confident teaching.') + P('<em>Ideas:</em> small-sided games and mini-games to cut waiting; start simple and give lots of practice.')),
+                ('Active Play', P('Breaktimes and lunchtimes with varied choices, child-led play and support for less confident children.') + P('<em>Ideas:</em> activity zones such as ball games, creative play and dance; supervisors who facilitate play; children suggesting new zones.')),
+                ('Wider Experiences', P('Clubs, events and inspiring experiences through the year, with fair access, and active travel as an option.') + P('<em>Ideas:</em> a wheelie club with bikes and scooters; Pilates for kids; walking buses; Sports Day.')),
+                ('Making It Happen', P('Leaders making movement a shared priority, and listening to children and acting on their views.') + P('<em>Ideas:</em> a lead and a few ambassador teachers who try things first and share them; a children’s activity forum.')),
+            ]))
+        + K.section('Across the school day', K.table(['Part of the day', 'What it is for', 'Ideas'], [
+            ['Before school', 'A gentle start, play and social time', '“Start your day” Active Blasts; a breakfast wheelie club'],
+            ['Lessons', 'Learning the lesson’s content through movement', 'Active learning methods'],
+            ['Short movement moments', 'Energising, settling and refocusing', 'Active Blasts between tasks'],
+            ['Transitions', 'Turning waiting time into short, structured activity', 'Line activities in corridors and queues'],
+            ['PE and dance', 'Progressive teaching of movement, personal and social skills', 'A broad, progressive PE curriculum'],
+            ['Break and lunch', 'Play, choice and friendship', 'Activity zones and trained supervisors'],
+            ['After school', 'Trying new things, belonging, competition', 'A range of clubs children want to join'],
+            ['Events', 'Celebration and new activities', 'Sports Day, themed weeks, Active Advent'],
+        ]) + K.callout('Active 30', P('Aim for every child to be active for at least 30 minutes across the school day, through PE, active lessons and breaks, active play and clubs. This is part of the 60 minutes a day children need, not instead of good PE.'), 'pink'))
+        + K.section('Who does what', K.table(['Who', 'How they help'], [
+            ['Senior leaders', 'Make physical activity part of the school’s priorities; protect PE and breaktime; give staff time'],
+            ['PE or active school lead', 'Understand current provision, coordinate, support colleagues and review'],
+            ['Class teachers', 'Active lessons, movement breaks and routines; noticing children who miss out'],
+            ['Teaching assistants', 'Helping individual children join in, including at break'],
+            ['Lunchtime supervisors', 'Facilitating zones and games; noticing who is left out'],
+            ['Pupils', 'Ideas and feedback; leading games; being role models'],
+            ['Parents and carers', 'Active travel; supporting clubs and events'],
+        ]))
+        + K.section('Seven questions to decide where to start',
+            P('They can be answered informally, in one staff meeting or over a term.')
+            + K.steps([
+                ('What happens now?', P('Look at the whole week across the five areas: before school, lessons, breaktimes and after school.')),
+                ('What is working, and for whom?', P('Strengths to build on, and children who seem to miss out.')),
+                ('What do we most want to address first?', P('The school chooses its focus. A few changes staff believe in matter more than a long list, for example daily Active Blasts in every class, or supervisor training and two new zones.')),
+                ('What might make it difficult?', P('Time, staff confidence, space or equipment, engaging staff, children’s participation, or finding suitable activities. Naming the barrier shapes the first action.')),
+                ('What will help staff feel confident?', P('Short practical training, a colleague who tries it first, and time to share successes at staff meetings.')),
+                ('How will we start?', P('Start small, with something that can happen every day. Plan, launch, embed and review is a useful rhythm, not a set of compulsory stages.')),
+                ('How will we know it is working?', P('Look at simple signs, without new paperwork: do more staff use movement routinely? Do more children join in at break, and who still doesn’t? What do children say?')),
+            ], colour='pink'))
+        + K.section('What the research says',
+            P('Children need regular physical activity, and fewer than half of children in England get enough. Schools can provide many of the opportunities, through PE, active lessons and breaks, play, clubs and events. '
+              'Research shows that adding activity to the school day is possible and that children often enjoy it, but evidence that it improves attainment, attendance, behaviour or wellbeing is mixed or modest. '
+              'imoves helps schools make movement a normal, enjoyable part of every day for every child, because that is good for children in itself, not because it guarantees particular results.'))
+        + K.download('Active Schools Guide', '/files/downloads/active-schools-guide.pdf', 'The printable guide (PDF).', 'Download the guide',
+                     note=f'{rv("AS2")} The current download, unchanged.')
+        + P('For more support, email Imogen at <a href="mailto:imogen@imoves.com">imogen@imoves.com</a>.')
+        + K.next_step('school', 'Whole-school support from imoves',
+            P('imoves Active School brings together Active Blasts, active lessons, PE, breaktime supervisor training and roll-out support for leaders, so the whole school can move more every day.'),
+            'active-school-guide')
+        + K.read_next([('How do I plan a Sports Day every child enjoys?', '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/'),
+                       ('How do I build an active school without another initiative?', '/blog-how-to-build-an-active-school-without-creating-another-initiative/'),
+                       ('What teaching methods can I use in active learning?', '/what-teaching-methods-can-i-use-in-active-learning/'),
+                       ('How can I use structured play in my primary school?', '/structured-active-play/'),
+                       ('How can I use standing-in-line activities?', '/how-can-i-use-standing-in-line-activities-in-a-primary-school/')])
+    )
+    notes = K.review_panel([
+        ('Provisional', 'Imogen and Ian: a provisional editorial preview, not an approved publication. The page is rewritten as a guide from the approved Active School document (11 Dec 2026), as planned in the Playground decisions (P0.68); Imogen to write or review before staging.'),
+        ('AS1', 'The five areas are the current ones (Active Classrooms, High-quality PE, Active Play, Wider Experiences, Making It Happen), replacing the 2024 guide’s (Mindset, Active Learning, Structured Active Play, High-quality PE, Active Clubs and Travel). The fixed four-step programme (Ignition, Blast Off, Flight, Touchdown) is replaced by the optional seven questions.'),
+        ('AS2', 'The Active Schools Guide PDF is kept unchanged as the download, but it still contains the historical claims this page no longer makes (“an additional year”, “15 minutes”, brain and hormone claims). Decide whether to keep linking it until a corrected edition exists.'),
+        ('AS3', 'Inclusion and SEND across the day need specialist review before any detailed guidance is added (Active School document, section 7).'),
+        ('AS4', 'Confirm the Active School product description in the closing panel against the current package.'),
+    ], kept=['The address, title and description', 'The PDF download and the contact for Imogen', 'The ideas from the existing guide: activity zones, line activities, small-sided games, wheelie club, Pilates, walking buses, ambassadors', 'The reading links'],
+       changed=['The 2017 “additional year” and “15 minutes” claims and the four-month claim removed; approved evidence wording instead (this also covers correction A7 for this page)',
+                'The five areas updated to the agreed model', '“Two hours+ of PE per week is essential” and the “7 to 12 minutes of activity” figure removed (not supported)',
+                '“The happiest, healthiest schools are also the most successful” removed', 'Active 30 explained with the approved wording'])
+    strip = K.preview_strip('Example article (Active Schools): a provisional editorial preview rewritten from the approved Knowledge Centre document.')
+    K.write(path, K.page(path, K.article(hero, body, notes, strip)))
+
+
+for build in (dance, gymnastics, sports_day, pe_planning, active_classrooms, active_school):
+    build()

@@ -17,6 +17,13 @@ SITE = os.path.join(HERE, 'site')
 
 # What is in the Playground. Add each rebuilt page here as it is built.
 PAGES = [
+    ('/teacher-knowledge-hub/', 'Knowledge Hub (landing page)', 'P0.101', 'One Knowledge Hub in six areas (Teaching PE, Leading PE, Dance, Active Classrooms, Active Schools, Wellbeing), bringing in the Resource Hub\'s guides and downloads. Existing articles at their current addresses.'),
+    ('/teacher-knowledge-hub/6-principles-of-dance/', 'Knowledge Hub pilot: Six principles of dance', 'P0.101', 'Final draft of 11 Dec, video unchanged. Imogen\'s review points D1 to D4 are highlighted.'),
+    ('/gymnastics-for-primary-schools/', 'Knowledge Hub pilot: Gymnastics for primary schools', 'P0.101', 'Final draft of 11 Dec. Unapproved safety, equipment and assessment points (G1 to G7) are highlighted.'),
+    ('/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/', 'Knowledge Hub pilot: Planning the perfect Sports Day', 'P0.101', 'Final draft of 11 Dec. Current PDF unchanged; safe-practice, inclusion and sponsor decisions (S1 to S3) are highlighted.'),
+    ('/teacher-knowledge-hub/primary-pe-planning-guide/', 'Knowledge Hub example: Primary PE planning (Leading PE)', 'P0.101', 'Provisional editorial preview from the existing page, with a short section on choosing a scheme of work.'),
+    ('/what-teaching-methods-can-i-use-in-active-learning/', 'Knowledge Hub example: Active learning methods (Active Classrooms)', 'P0.101', 'Provisional editorial preview from the existing page and the approved Active Learning document. Video unchanged.'),
+    ('/teacher-knowledge-hub/creating-an-active-school/', 'Knowledge Hub example: Creating an Active School (Active Schools)', 'P0.101', 'Provisional editorial preview rewritten from the approved Active School document.'),
     ('/contact-us/', 'Contact us', 'P0.63', 'From the Contact v1 design (15 Nov), brought up to date with the decisions since. No form.'),
     ('/partnership-davies-sports/', 'Davies Sports partnership', 'P0.62', 'From the Davies Sports v1 design, with Davies Sports\' 2027 offer and copy (Christine Wheatcroft, 1 Dec). Placeholders are highlighted.'),
     ('/mats/', 'Working across schools', 'P0.58', 'From the Working Across Schools v3 design (Desktop V3, Mobile V2). Placeholders are highlighted.'),

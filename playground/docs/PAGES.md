@@ -23,6 +23,13 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | Contact us | /contact-us/ | Contact v1 (15 Nov) brought up to date (2 Dec) | make-contact.py | Built (P0.63) | 0 |
 | Privacy Policy | /privacy-policy/ | review 2 Dec | make-legal.py | Built (P0.52); draft notice removed, Ian (P0.83) | 0 |
 | Terms and Conditions | /terms-and-conditions/ | review 2 Dec | make-legal.py | Built (P0.52); includes Schedule 1 (Article 28); draft notice removed, Ian (P0.83) | 0 |
+| Knowledge Hub landing | /teacher-knowledge-hub/ | Ian's brief (11 Dec) | make-knowledge-hub.py | Built (P0.101) | 0 |
+| KH pilot: Six principles of dance | /teacher-knowledge-hub/6-principles-of-dance/ | Final draft (11 Dec) | make-kh-articles.py | Built (P0.101): Imogen D1 to D4 | 10 |
+| KH pilot: Gymnastics for primary schools | /gymnastics-for-primary-schools/ | Final draft (11 Dec) | make-kh-articles.py | Built (P0.101): G1 to G7 | 17 |
+| KH pilot: Planning the perfect Sports Day | /resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/ | Final draft (11 Dec) | make-kh-articles.py | Built (P0.101): S1 to S3, sponsor | 9 |
+| KH example: Primary PE planning | /teacher-knowledge-hub/primary-pe-planning-guide/ | Provisional | make-kh-articles.py | Built (P0.101) | 7 |
+| KH example: Active learning methods | /what-teaching-methods-can-i-use-in-active-learning/ | Provisional | make-kh-articles.py | Built (P0.101) | 6 |
+| KH example: Creating an Active School | /teacher-knowledge-hub/creating-an-active-school/ | Provisional | make-kh-articles.py | Built (P0.101); Imogen to review | 7 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 5 |
 
 Run `python3 playground/check.py` for the current placeholder list.
