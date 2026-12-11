@@ -53,7 +53,8 @@ STATUS = {'review': 'under review', 'new': 'new draft'}
 # impressions; Sports Day page 6,071 and its guide 3,343; six principles 1,599), imoves' PE priorities (scheme of
 # work, the proposed curriculum, physical literacy) and links into the platform. Not one per area.
 START = [
-    ('How do I plan and teach a great gymnastics lesson?', '/gymnastics-for-primary-schools/', 'teaching-pe'),
+    # P0.110 (Ian, 11 Dec 2026): replaces the gymnastics question, in the same place.
+    ('How do I get my colleagues on board with creating a more active school?', '/how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school/', 'active-schools'),
     ('How do I choose a primary PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/', 'leading-pe'),
     ('What does the proposed 2028 PE curriculum mean for my school?', '/teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/', 'leading-pe'),
     ('What is physical literacy, and why does it matter?', '/teacher-knowledge-hub/what-is-physical-literacy/', 'teaching-pe'),
@@ -86,7 +87,7 @@ hero = S.band('lilac', f'''
 # ---- 2. start here ----------------------------------------------------------------------------------
 start = ''.join(f'<li><a class="kh-q c-{K.AREAS[a]["colour"]}" href="{h}"><span class="kh-q-area">{esc(K.AREAS[a]["name"])}</span>'
                 f'<span class="kh-q-text">{esc(q)}</span><span class="kh-q-arrow" aria-hidden="true">→</span></a></li>' for q, h, a in START)
-start = (f'<section class="wrap kh-start" aria-labelledby="start-h"><h2 id="start-h">Questions we can help with</h2>'
+start = (f'<section class="wrap kh-start" aria-labelledby="start-h"><h2 id="start-h">Questions we often hear</h2>'
          f'<ul class="kh-qs">{start}</ul></section>')
 
 # ---- 3. the six areas -----------------------------------------------------------------------------
