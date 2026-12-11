@@ -327,7 +327,8 @@
 /* two Assessment Snapshot pages, cut to the same height as the other pictures (Ian, 11 Dec 2026) */
 .snap-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .snap-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 8px 20px rgba(35,31,32,.18);transform:rotate(-2deg);background:#fff}
-.snap-pair .zoom-btn:nth-child(2) .snap-img{transform:rotate(1.5deg)}
+.snap-pair .snap-pic:nth-child(2) .snap-img{transform:rotate(1.5deg)}
+.plan-pic,.snap-pic{display:block}
 .plan-img{object-position:top left;background:#fff}
 .p-lead .zoom{margin-top:24px}
 .snap-big{width:620px}

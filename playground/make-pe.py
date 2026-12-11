@@ -300,28 +300,22 @@ for n, key, w, h, ext, alt, note in EXTRAS:
         ex_items.append(f'<li><span class="x-thumb">{img(key, alt.replace(", at a readable size", ""), "x-img", w, h, ext)}</span><strong>{esc(n)}</strong></li>')
     else:
         ex_items.append(f'<li><span class="x-ph">{ph(note)}</span><strong>{esc(n)}</strong></li>')
-snap_zoom = (f'<figure class="zoom" id="xz-snap" hidden><figcaption><strong>Assessment Snapshots, ages 8–9</strong><button type="button" class="zoom-close">Close</button>'
-             f'<span>{ph("[Needs a clean, high-resolution file]")}</span></figcaption>'
-             f'<div class="zoom-page"><p>Autumn and spring</p>{img("assessment-snapshot", "The imoves Assessment Snapshots sheet for ages 8 to 9, autumn and spring units, at a readable size", "zoom-img snap-big", 458, 648, "png")}</div>'
-             f'<div class="zoom-page"><p>Summer and the end-of-year snapshot</p>{img("assessment-snapshot-p2", "The imoves Assessment Snapshots sheet for ages 8 to 9, summer units and end-of-year snapshot, at a readable size", "zoom-img snap-big", 394, 554, "png")}</div></figure>')
-plan_zoom = (f'<figure class="zoom" id="xz-plan" hidden><figcaption><strong>The Curriculum Planner</strong><button type="button" class="zoom-close">Close</button></figcaption>'
-             f'{img("curriculum-planner-2", "The imoves Curriculum Planner showing a Year 3 class PE plan, at a readable size", "zoom-img", 836, 642, "png")}</figure>')
+# planner and snapshots are plain pictures, no larger view (Ian, 11 Dec 2026)
 lead = S.band('peach', f'''
 <p class="eyebrow">Leading PE across your school</p>
 <h2 id="lead-h">One progressive curriculum. Clear support for every teacher.</h2>
 <p class="intro">Start with imoves' recommended Primary PE curriculum, so PE doesn't depend on one enthusiastic PE lead. The government encourages every school to provide at least two hours of PE a week; imoves helps every teacher make that time count.</p>
 <ol class="lead">
   <li>{num(1, 'orange')}<h3>Plan the curriculum</h3><p>A recommended progressive curriculum from EYFS to Year 6, with curriculum maps and progression documents, and the online Curriculum Planner to organise it.</p>
-    <button type="button" class="zoom-btn" aria-expanded="false" aria-controls="xz-plan" aria-label="View the Curriculum Planner at a readable size">{img('curriculum-planner-2', 'The imoves Curriculum Planner showing a Year 3 class PE plan, with two weekly PE lessons for each teaching period', 'lead-img plan-img', 836, 642, 'png')}</button></li>
+    <span class="plan-pic">{img('curriculum-planner-2', 'The imoves Curriculum Planner showing a Year 3 class PE plan, with two weekly PE lessons for each teaching period', 'lead-img plan-img', 836, 642, 'png')}</span></li>
   <li>{num(2, 'purple')}<h3>Support your teachers</h3><p>Every class teacher has the same planned lessons, videos and guidance, so PE is taught consistently across the school, whoever is teaching.</p>
     {pic('/video/thumbs/vsaalrj09l', 'Children jumping during an imoves gymnastics lesson', 'lead-img', 1280, 720)}</li>
   <li>{num(3, 'green')}<h3>Understand progression</h3><p>Assessment Snapshots record whether children are emerging, secure or advanced at the start and end of each unit, for physical skills and personal learning outcomes.</p>
     <div class="snap-pair">
-      <button type="button" class="zoom-btn" aria-expanded="false" aria-controls="xz-snap" aria-label="View the Assessment Snapshots at a readable size">{img('assessment-snapshot', 'An imoves Assessment Snapshots sheet for ages 8 to 9: the autumn and spring units', 'snap-img', 458, 648, 'png')}</button>
-      <button type="button" class="zoom-btn" aria-expanded="false" aria-controls="xz-snap" aria-label="View the Assessment Snapshots at a readable size">{img('assessment-snapshot-p2', 'The same sheet: the summer units and the end-of-year snapshot', 'snap-img', 394, 554, 'png')}</button>
+      <span class="snap-pic">{img('assessment-snapshot', 'An imoves Assessment Snapshots sheet for ages 8 to 9: the autumn and spring units', 'snap-img', 458, 648, 'png')}</span>
+      <span class="snap-pic">{img('assessment-snapshot-p2', 'The same sheet: the summer units and the end-of-year snapshot', 'snap-img', 394, 554, 'png')}</span>
     </div></li>
 </ol>
-{plan_zoom}{snap_zoom}
 <div class="extras"><p class="extras-h">Also in your subscription</p><ul>{"".join(ex_items)}</ul></div>''', cls='p-lead', label='One progressive curriculum. Clear support for every teacher.')
 
 # ---- 9. afPE and testimonials ------------------------------------------------------------------------------------
