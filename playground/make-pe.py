@@ -285,7 +285,7 @@ cpd = S.band('lilac', f'''<div class="cpd">
 </div>''', cls='p-cpd', label='Confident PE, whatever your background')
 
 # ---- 8. leading PE across your school -------------------------------------------------------------------------
-EXTRAS = [  # Imogen's eight (11 Dec 2026): name, image, width, height, ext, alt at a readable size, note
+EXTRAS = [  # Imogen's eight (11 Dec 2026): name, image, width, height, ext, alt, note
     ('Knowledge organisers', 'res-knowledge-organiser', 1120, 790, 'jpg', 'An imoves knowledge organiser for Year 1 dance, at a readable size', ''),
     ('Learning journeys', 'res-learning-journey', 1131, 806, 'jpg', 'The imoves PE learning journey for ages 8 to 9, showing the six i-units, at a readable size', ''),
     ('Wall displays', 'res-wall-display', 1121, 789, 'jpg', 'An imoves dance vocabulary wall display, at a readable size', ''),
@@ -294,14 +294,10 @@ EXTRAS = [  # Imogen's eight (11 Dec 2026): name, image, width, height, ext, alt
     ('Curriculum maps', 'res-curriculum-map', 881, 569, 'jpg', 'An imoves PE curriculum map showing the units for each term and age group, at a readable size', ''),
     ('Staff training resources', 'res-staff-training', 1400, 755, 'jpg', 'A still from an imoves staff training video on the logical and sequential progression of skills', ''),
     ('Useful templates', None, 0, 0, '', '', '[Useful templates: preview image to supply]')]
-ex_items, ex_zooms = [], []
-for i, (n, key, w, h, ext, alt, note) in enumerate(EXTRAS):
+ex_items = []  # plain pictures, no click-to-enlarge (Ian, 11 Dec 2026)
+for n, key, w, h, ext, alt, note in EXTRAS:
     if key:
-        zid = f'xz-{i}'
-        ex_items.append(f'<li><button type="button" class="zoom-btn x-thumb" aria-expanded="false" aria-controls="{zid}" aria-label="View: {esc(n)}">'
-                        f'{img(key, "", "x-img", w, h, ext)}</button><strong>{esc(n)}</strong></li>')
-        ex_zooms.append(f'<figure class="zoom" id="{zid}" hidden><figcaption><strong>{esc(n)}</strong><button type="button" class="zoom-close">Close</button>'
-                        f'{"<span>" + ph(note) + "</span>" if note else ""}</figcaption>{img(key, alt, "zoom-img", w, h, ext)}</figure>')
+        ex_items.append(f'<li><span class="x-thumb">{img(key, alt.replace(", at a readable size", ""), "x-img", w, h, ext)}</span><strong>{esc(n)}</strong></li>')
     else:
         ex_items.append(f'<li><span class="x-ph">{ph(note)}</span><strong>{esc(n)}</strong></li>')
 snap_zoom = (f'<figure class="zoom" id="xz-snap" hidden><figcaption><strong>Assessment Snapshots, ages 8–9</strong><button type="button" class="zoom-close">Close</button>'
@@ -326,8 +322,7 @@ lead = S.band('peach', f'''
     </div></li>
 </ol>
 {plan_zoom}{snap_zoom}
-<div class="extras"><p class="extras-h">Also in your subscription</p><ul>{"".join(ex_items)}</ul></div>
-{"".join(ex_zooms)}''', cls='p-lead', label='One progressive curriculum. Clear support for every teacher.')
+<div class="extras"><p class="extras-h">Also in your subscription</p><ul>{"".join(ex_items)}</ul></div>''', cls='p-lead', label='One progressive curriculum. Clear support for every teacher.')
 
 # ---- 9. afPE and testimonials ------------------------------------------------------------------------------------
 AFPE_Q = [('“A fun, exciting and engaging curriculum package that celebrates diversity.”', 'green'),
