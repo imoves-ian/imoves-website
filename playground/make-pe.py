@@ -81,8 +81,8 @@ hero = S.band('peach', f'''
     <div class="afpe">{AFPE}{S.afpe_line()}</div>
   </div>
   <div class="hero-visual"><img class="deco-fly" src="{DD}fly-orange.svg" alt="" aria-hidden="true">
-    <div class="hero-clip">{clip('pemain', 'the imoves PE film (1 minute 43 seconds)', 'purple')}
-      <p class="clip-note"><strong>Watch the imoves PE film</strong> 1 min 43 sec</p></div>
+    <div class="hero-clip">{clip('pemain', 'the imoves PE film (1 minute 43 seconds)', 'purple')}</div>
+    <figure class="hero-small">{img('apply-athletics', 'Children running a relay in a sports hall', '', 800, 450, lazy=False)}</figure>
   </div>
 </div>''', cls='p-hero')
 
