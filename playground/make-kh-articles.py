@@ -191,11 +191,11 @@ def gymnastics():
              + P('<em>Example:</em> children choose a level and travel slowly into spaces. Finish with everyone travelling slowly at a high level, on the balls of their feet with arms high, stretching through the body.')),
             (f'Prepare the space and equipment {rv("G1")} {rv("G2")}',
              P('You may not always have as much space or equipment as you’d like, so have a plan B.')
-             + UL(['Make sure you have a large, clear space that is safe for the number of children in your class.',
-                   'If children are working mainly on their feet, mats are not necessary. If they are putting their body on the floor, mats are essential, even if they are only thin exercise mats.',
-                   'Crash mats are needed when children are jumping off equipment, doing assisted jumps using springboards or trampolines, or dismounting from equipment such as a beam or bars.',
-                   'For small equipment such as ribbons, hoops or balls, aim for one per child, or at least one between two. If children share, the child without the equipment should still be practising the move.',
-                   'With large equipment such as benches or a beam, set out a circuit around the room rather than one queue. Children perform a different move on each mat, beam and hoop, and wait until the child in front has moved off before they step on.'])
+             + UL(['<strong>Space:</strong> Make sure you have a large, clear space that is safe for the number of children in your class.',
+                   '<strong>Mats:</strong> If children are working mainly on their feet, mats are not necessary. If they are putting their body on the floor, mats are essential, even if they are only thin exercise mats.',
+                   '<strong>Crash mats:</strong> These are needed when children are jumping off equipment, doing assisted jumps using springboards or trampolines, or dismounting from equipment such as a beam or bars.',
+                   '<strong>Small equipment:</strong> For items such as ribbons, hoops or balls, aim for one per child, or at least one between two. If children share, the child without the equipment should still be practising the move.',
+                   '<strong>Large equipment:</strong> With items such as benches or a beam, set out a circuit around the room rather than one queue. Children perform a different move on each mat, beam and hoop, and wait until the child in front has moved off before they step on.'])
              + P('Always follow your school’s PE policy, risk assessment and recognised safe-practice guidance for physical education.')),
             (f'Assess simply {rv("G5")}',
              P('Many teachers find gymnastics assessment daunting, but it needn’t be. Rather than assessing every lesson, use:')

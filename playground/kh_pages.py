@@ -90,7 +90,7 @@ dict(path='how-can-i-use-pilates-with-my-primary-school-class', area='teaching-p
      answer=P('Pilates is a set of controlled movements that build core strength, posture, balance and coordination. With children it works '
               'well as a short classroom session or as part of PE, and you don’t need any experience to start: simple exercises, done often, '
               'with you joining in.'),
-     points=['<strong>Core strength</strong> means the muscles that support the trunk, spine and shoulders, not a six-pack. Fidgeting and finding it hard to sit up for long can be signs it needs work.',
+     points=['<strong>Core strength:</strong> The muscles that support the trunk, spine and shoulders, not a six-pack. Fidgeting and finding it hard to sit up for long can be signs it needs work.',
              '<strong>Move the spine.</strong> Long periods of sitting hold the spine in one position; Pilates moves it in every direction.',
              '<strong>Build up in levels.</strong> Exercises such as the Hundred have easier and harder versions, so every child can take part.',
              '<strong>Join in.</strong> Doing the exercises with the class helps you teach them and feel the benefit yourself.'],
@@ -191,10 +191,10 @@ dict(path='getting-started-as-a-pe-lead', area='leading-pe', decision='improve',
      answer=P('Start by believing in what you already know as a primary teacher, then look closely at your school and its community. '
               'Decide what PE should look like for your children, audit staff confidence before you spend, and keep activities safe, '
               'open to everyone, active and relevant.'),
-     points=['Define your own vision for PE in your school.', 'Get to know your community and its needs.',
-             'Think about sharing the role: one person for competitions, one for the curriculum.',
-             'Audit staff confidence and needs before spending the PE and sport premium.',
-             'Use the SOAR principle: Safety, Openness, Activeness and Relevance.'],
+     points=['<strong>Set your vision:</strong> Define your own vision for PE in your school.', '<strong>Know your community:</strong> Get to know your school’s community and its needs.',
+             '<strong>Share the role:</strong> One person for competitions, one for the curriculum.',
+             '<strong>Audit first:</strong> Check staff confidence and needs before spending the PE and sport premium.',
+             '<strong>Use the SOAR principle:</strong> Safety, Openness, Activeness and Relevance.'],
      main=dict(heading='The conversation, summarised'),
      review=[PROV, VIDEO, ('LP11', 'The video is on Vimeo; the live page opens it in a pop-up. Confirm it should stay on Vimeo.')],
      changed=['Brought into the hub from an unlinked page.', 'Short answer and key points added from the existing summary.'],
@@ -221,8 +221,8 @@ dict(path='resource-hub/policy-funding/pess-funding-active-schools', area='leadi
               'sport. Spend it on improvements that last beyond the year, such as building staff confidence, rather than on things that stop '
               'when the money does. It can pay for training and equipment, but not for coaches to cover teachers’ planning, preparation and '
               'assessment time.'),
-     points=['Audit staff confidence and pupils’ needs first.', 'Prioritise lasting improvement: training class teachers and teaching assistants.',
-             'Spread activity across the day as well as in PE.', 'Plan how you will report spending and its impact. ' + '<mark class="ph">[Review LP4]</mark>'],
+     points=['<strong>Audit first:</strong> Check staff confidence and pupils’ needs.', '<strong>Prioritise lasting improvement:</strong> Training class teachers and teaching assistants.',
+             '<strong>Beyond PE:</strong> Spread activity across the day as well as in PE.', '<strong>Report the impact:</strong> Plan how you will report spending and its impact. ' + '<mark class="ph">[Review LP4]</mark>'],
      main=dict(heading='Ideas for using the premium', article=True),
      absorb=[dict(src='pe-premium2025-26', heading='PE and sport premium 2025/26 (earlier page)')],
      flags=[(r'£16,000|£10 per', 'LP4'), (r'60 active daily minutes|60 minutes', 'Active 30'), (r'91%|66%|92%', 'LP6'),
@@ -403,9 +403,9 @@ dict(path='how-can-i-manage-behaviour-during-active-lessons', area='active-class
      answer=P('Set expectations before you start, just as you would for anything new: why you are moving, when it will happen, how children '
               'might feel, and what happens straight afterwards. Build up slowly, keep routines the same, and finish every activity with a '
               'calm return to learning.'),
-     points=['Talk with the class about why being active helps.', 'Show when activity will happen (a visual timetable helps).',
-             'Explain that getting hot and out of breath is normal.', 'Agree what happens after: a drink of water, sit down, ready to learn.',
-             'Start with one activity a day and build up over weeks.'],
+     points=['<strong>Explain why:</strong> Talk with the class about why being active helps.', '<strong>Explain when:</strong> Show when activity will happen (a visual timetable helps).',
+             '<strong>Explain how it feels:</strong> Getting hot and out of breath is normal.', '<strong>Agree what happens after:</strong> A drink of water, sit down, ready to learn.',
+             '<strong>Build up gradually:</strong> Start with one activity a day and build up over weeks.'],
      main=dict(heading='Imogen’s advice: video and transcript', transcript=True),
      absorb=[dict(src='how-can-i-make-sure-the-kids-behave-when-being-active-in-my-primary-class', heading='Ryan’s tips (video and transcript)')],
      flags=[(r'bad behaviour hump', 'AC4')],
