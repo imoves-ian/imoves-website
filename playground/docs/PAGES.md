@@ -30,7 +30,7 @@ Status: **Design** (canvas only) â†’ **Built** (in the Playground, in review) â†
 | KH example: Primary PE planning | /teacher-knowledge-hub/primary-pe-planning-guide/ | Provisional | make-kh-articles.py | Built (P0.101) | 7 |
 | KH example: Active learning methods | /what-teaching-methods-can-i-use-in-active-learning/ | Provisional | make-kh-articles.py | Built (P0.101) | 6 |
 | KH example: Creating an Active School | /teacher-knowledge-hub/creating-an-active-school/ | Provisional | make-kh-articles.py | Built (P0.101); Imogen to review | 7 |
-| KH complete hub: 36 further pages (list in kh_pages.py) | at their existing addresses | Ian's brief (11 Dec, complete hub) | make-kh-hub.py | Built (P0.102): provisional, not approved | see check.py |
+| KH complete hub: 39 further pages (list in kh_pages.py) | at their existing addresses | Ian's brief (11 Dec, complete hub) | make-kh-hub.py | Built (P0.102): provisional, not approved | see check.py |
 | KH review index | /teacher-knowledge-hub/preview-index/ | Playground only | make-knowledge-hub.py | Built (P0.102) | 1 |
 | Shared components | /components/ | handover 30 Nov | make-components.py | Reference page, not published at staging | 5 |
 
