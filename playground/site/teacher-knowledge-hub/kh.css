@@ -205,3 +205,5 @@
 .kh-year-key{display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--lilac);border-left:6px solid var(--purple);border-right:6px solid var(--purple);padding:10px 12px 0;font-size:.85rem;font-weight:700}
 .kh-year-key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--purple)}
 .kh-year-key .k1 i{background:#fff;border-top:4px solid var(--purple)}.kh-year-key .k2 i{background:var(--peach)}
+/* P0.108 a cross-link to a page that lives in another area */
+.kh-also{margin-left:6px;font-size:.8rem;color:var(--ink);opacity:.75;white-space:nowrap}

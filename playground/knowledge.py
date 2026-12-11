@@ -25,7 +25,7 @@ AREAS = {
     'teaching-pe': dict(name='Teaching PE', colour='orange', tint='peach',
                         line='Plan and teach confident, enjoyable PE lessons, from gymnastics to Pilates.'),
     'leading-pe': dict(name='Leading PE', colour='purple', tint='lilac',
-                       line='Plan the curriculum, choose a scheme of work and lead PE across the school.'),
+                       line='Plan a progressive curriculum, support your teachers and improve PE across the school.'),
     'dance': dict(name='Dance', colour='blue', tint='blue25',
                   line='Teach primary dance with confidence, even if you are not a dancer.'),
     'active-classrooms': dict(name='Active Classrooms', colour='red', tint='red25',

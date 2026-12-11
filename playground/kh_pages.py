@@ -745,5 +745,27 @@ def href(p):
     return '/' + p['path'].strip('/') + '/'
 
 
+# P0.108 (Ian, 11 Dec 2026): the order of the Leading PE questions, so the area leads with guidance on improving
+# PE (the proposed curriculum, getting started, choosing and building a curriculum) before pages under review.
+AREA_ORDER_PAGES = {
+    'leading-pe': ['teacher-knowledge-hub/primary-pe-planning-guide', 'teacher-knowledge-hub/proposed-2028-primary-pe-curriculum',
+                   'getting-started-as-a-pe-lead', 'teacher-knowledge-hub/pe-scheme-of-work', 'physical-education-curriculum-builder-workbook',
+                   'teacher-knowledge-hub/choosing-an-ofsted-appropriate-pe-programme', 'where-did-our-pe-teachers-go'],
+}
+
+# Cross-links shown in an area's question list: pages that live in another area (each page stays in one area
+# only). (question, address, home area).
+ALSO = {
+    'leading-pe': [('How can I support teachers who aren’t PE specialists?', '/how-can-i-build-my-confidence-in-teaching-physical-education/', 'teaching-pe'),
+                   ('What is physical literacy, and why does it matter?', '/teacher-knowledge-hub/what-is-physical-literacy/', 'teaching-pe'),
+                   ('How do we create an Active School?', '/teacher-knowledge-hub/creating-an-active-school/', 'active-schools')],
+    'teaching-pe': [('What does the proposed 2028 PE curriculum mean for my school?', '/teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/', 'leading-pe')],
+}
+
+
 def by_area(area):
-    return [p for p in PAGES if p['area'] == area]
+    pages = [p for p in PAGES if p['area'] == area]
+    order = AREA_ORDER_PAGES.get(area)
+    if order:
+        pages.sort(key=lambda p: order.index(p['path']) if p['path'] in order else len(order))
+    return pages

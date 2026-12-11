@@ -297,6 +297,9 @@ CUT = [r'^what to read next', r'^how i?moves can help', r'^what teachers say', r
        r'^transcript from the video']
 
 
+JUMP = re.compile(r'\s*Click a link to jump to that section\.?', re.I)
+
+
 def tidy(blocks, cut=None):
     """Turn paragraph-length 'headings' into paragraphs, drop old breadcrumbs ("Home > ..."), and leave out
     whole sections whose heading matches CUT (old 'What to read next' lists and product adverts, which the
@@ -317,6 +320,15 @@ def tidy(blocks, cut=None):
             continue
         if b[0] == 'p' and re.match(r'^\s*Home\s*>', html.unescape(re.sub(r'<[^>]+>', '', b[1]))):
             continue
+        # old "Click a link to jump to that section" contents lists: in-page links that only repeat the
+        # headings below (and whose targets no longer exist). Dropped, with the instruction (P0.108).
+        if b[0] in ('ul', 'ol') and b[1] and all(re.search(r'href="#', i) and len(re.findall(r'<a ', i)) == 1 for i in b[1]):
+            continue
+        if b[0] == 'p' and JUMP.search(b[1]):
+            p = JUMP.sub('', b[1]).strip()
+            if not re.sub(r'<[^>]+>', '', p).strip():
+                continue
+            b = ('p', p)
         out.append(b)
     return out
 

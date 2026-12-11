@@ -45,15 +45,18 @@ def _sections():
     return out
 
 SECTIONS = _sections()
-STATUS = {'review': 'under review'}
+STATUS = {'review': 'under review', 'new': 'new draft'}
 
+# P0.108 (Ian, 11 Dec 2026): chosen for search demand (Search Console, 30 days to 11 Dec 2026: gymnastics 3,020
+# impressions; Sports Day page 6,071 and its guide 3,343; six principles 1,599), imoves' PE priorities (scheme of
+# work, the proposed curriculum, physical literacy) and links into the platform. Not one per area.
 START = [
     ('How do I plan and teach a great gymnastics lesson?', '/gymnastics-for-primary-schools/', 'teaching-pe'),
     ('How do I choose a primary PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/', 'leading-pe'),
+    ('What does the proposed 2028 PE curriculum mean for my school?', '/teacher-knowledge-hub/proposed-2028-primary-pe-curriculum/', 'leading-pe'),
+    ('What is physical literacy, and why does it matter?', '/teacher-knowledge-hub/what-is-physical-literacy/', 'teaching-pe'),
     ('What are the six principles of dance?', '/teacher-knowledge-hub/6-principles-of-dance/', 'dance'),
-    ('How can I manage behaviour during active lessons?', '/how-can-i-manage-behaviour-during-active-lessons/', 'active-classrooms'),
-    ('What is Active 30?', '/how-can-i-fit-more-activity-into-the-primary-school-day/', 'active-schools'),
-    ('How can I help pupils manage their emotions?', '/how-can-i-help-my-primary-school-pupils-manage-their-emotions/', 'wellbeing'),
+    ('How do I plan an inclusive Sports Day?', '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/', 'active-schools'),
 ]
 
 PRODUCT_LINE = {
@@ -74,14 +77,14 @@ hero = S.band('lilac', f'''
   <nav class="kh-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Knowledge Hub</span></nav>
   <h1>Knowledge Hub</h1>
   <p class="kh-hub-sub">Practical guidance and free resources for primary teachers</p>
-  <p class="kh-hub-lede">Clear answers to the questions teachers ask us most, with videos, free downloads and ideas you can use in your next lesson. Choose an area to get started.</p>
+  <p class="kh-hub-lede">Clear, practical answers to teachers’ questions, with videos, free downloads and ideas you can use in your next lesson. Choose an area to get started.</p>
   <ul class="kh-tiles" aria-label="Areas">{tiles}</ul>
 </div>''', cls='kh-hero-band')
 
 # ---- 2. start here ----------------------------------------------------------------------------------
 start = ''.join(f'<li><a class="kh-q c-{K.AREAS[a]["colour"]}" href="{h}"><span class="kh-q-area">{esc(K.AREAS[a]["name"])}</span>'
                 f'<span class="kh-q-text">{esc(q)}</span><span class="kh-q-arrow" aria-hidden="true">→</span></a></li>' for q, h, a in START)
-start = (f'<section class="wrap kh-start" aria-labelledby="start-h"><h2 id="start-h">Questions teachers ask most</h2>'
+start = (f'<section class="wrap kh-start" aria-labelledby="start-h"><h2 id="start-h">Questions we can help with</h2>'
          f'<ul class="kh-qs">{start}</ul></section>')
 
 # ---- 3. the six areas -----------------------------------------------------------------------------
@@ -98,7 +101,10 @@ def area_section(key):
     feature = (f'<a class="kh-feature" href="{gh}">{pic}<span class="kh-feature-body"><span class="kh-tags">{tag}{vid}</span>'
                f'<span class="kh-feature-title">{esc(gt)}</span><span class="kh-feature-sum">{esc(gs)}</span>'
                f'<span class="kh-feature-go">Read the guide <span aria-hidden="true">→</span></span></span></a>')
-    ql = ''.join(f'<li><a href="{h}">{esc(q)}</a>{" <span class=\"kh-new\">" + STATUS[d] + "</span>" if d in STATUS else ""}</li>' for q, h, d in qs)
+    item = lambda q, h, d: f'<li><a href="{h}">{esc(q)}</a>{" <span class=\"kh-new\">" + STATUS[d] + "</span>" if d in STATUS else ""}</li>'
+    also = ''.join(f'<li><a href="{h}">{esc(q)}</a> <span class="kh-also">in {esc(K.AREAS[ar]["name"])}</span></li>' for q, h, ar in KP.ALSO.get(key, []))
+    # cross-links sit after the area's own guidance and before pages under review
+    ql = (''.join(item(*x) for x in qs if x[2] != 'review') + also + ''.join(item(*x) for x in qs if x[2] == 'review'))
     rl = ''.join(f'<li><a href="{h}"><span class="kh-res-title">{esc(t)}</span><span class="kh-res-kind">{esc(kind)}</span></a></li>' for t, kind, h in res)
     line = PRODUCT_LINE_AREA.get(key, PRODUCT_LINE[pkg])
     extra = ' · <a href="/active-blasts/">Explore Active Blasts</a>' if key == 'active-classrooms' else ''
