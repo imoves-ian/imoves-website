@@ -212,8 +212,7 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
                ('Musical learning', 'Listen for the regular beat and respond to the Under the Sea music with claps, bobs and waves'),
                ('Keywords', 'Travel, level, beat, swim, bob, dive, trot, crab, gesture, stillness'),
                ('Resources', 'Under the Sea 10-minute teaching movie, music mix, coloured spots or hoops'),
-               ('Key questions', 'Such as “Can you clap or bob to the beat?”')],
-         film='[Lesson film: add the Under the sea film (Wistia wq88ei5f4d) to Cloudflare Stream]'),
+               ('Key questions', 'Such as “Can you clap or bob to the beat?”')]),
     dict(key='ks1', tab='KS1 gymnastics', sub='Travelling skills', title='KS1 gymnastics: travelling skills',
          img='lesson-ks1-gym-travelling', w=1120, h=793, p2=('lesson-ks1-gym-travelling-p2', 1121, 790),
          alt='The first page of the imoves KS1 gymnastics lesson plan: travelling skills',
@@ -222,8 +221,7 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
                ('Learning outcomes', 'Travelling in different ways with control; encouraging others to participate'),
                ('Keywords', 'Pathways, levels, speed, stepping, straight leg, bent leg'),
                ('Equipment', 'A large indoor space, mats, ribbons (optional)'),
-               ('Key questions', 'Such as “Which body parts would be best to travel on?”')],
-         film='[Lesson film: add the KS1 gymnastics film (Wistia 303c2ottwf) to Cloudflare Stream]'),
+               ('Key questions', 'Such as “Which body parts would be best to travel on?”')]),
     dict(key='ks2', tab='KS2 i-unit', sub='imove, lesson 3', title='KS2 i-unit: imove, lesson 3, effective movement',
          img='lesson-ks2-imove-3', w=594, h=838, p2=('lesson-ks2-imove-3-p2', 594, 837),
          alt='The imoves i-unit lesson plan for imove lesson 3, effective movement, ages 8 to 9',
@@ -232,8 +230,7 @@ LESSONS = [  # Imogen's three lessons (1 Dec 2026), facts as printed on each pla
                ('Skill outcome', 'To move effectively with the correct technique, whilst using equipment'),
                ('Activities', 'Cat and mouse tag, then S-C-O-R-E, each with a video to play'),
                ('Equipment', 'Bibs, hoops, mixed balls, spots'),
-               ('Links to sport', 'Rugby, football, gymnastics, canoeing')],
-         film='[Lesson film: add the imove lesson 3 film (Wistia ktd1rwqfhh) to Cloudflare Stream]'),
+               ('Links to sport', 'Rugby, football, gymnastics, canoeing')]),
 ]
 lt, lp = [], []
 for i, L in enumerate(LESSONS):
@@ -251,7 +248,7 @@ for i, L in enumerate(LESSONS):
   <div class="l-plan"><button type="button" class="zoom-btn" aria-expanded="false" aria-controls="lz-{L["key"]}">{stack}<span class="sr-only">View both pages of the lesson plan at a readable size</span></button>
     <button type="button" class="zoom-link" aria-expanded="false" aria-controls="lz-{L["key"]}">View both pages at full size</button></div>
   <div class="l-facts"><p class="small-eyebrow">Inside a lesson plan</p><h3>{esc(L["title"])}</h3><dl>{rows}</dl>
-    <p class="l-film">{ph(L["film"])}</p></div>
+    </div>
   <figure class="zoom" id="lz-{L["key"]}" hidden><figcaption><strong>{esc(L["title"])}</strong><button type="button" class="zoom-close">Close</button></figcaption>{big}</figure>
 </div>''')
 lesson = f'''<section class="p-lesson wrap" id="lesson" aria-labelledby="lesson-h">
