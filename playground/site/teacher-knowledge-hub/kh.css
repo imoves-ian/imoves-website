@@ -148,3 +148,29 @@
 .kh-review-list{padding-left:1.1em}
 .kh-review-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:760px){.kh-review-cols{grid-template-columns:1fr}}
+
+/* ---- P0.102: complete hub (existing material carried into the hub pages) ---- */
+.kh-flag{background:var(--orange50);border-radius:4px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kh-status{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:700;background:#fff;border-radius:999px;padding:4px 12px;margin:0 0 0 8px;vertical-align:middle;color:var(--ink)}
+.kh-status.s-review{background:var(--orange50)}
+.kh-points{background:#fff;border:2px solid var(--t);border-radius:20px;padding:18px 22px 10px;margin:28px 0 0}
+.kh-points h2{font-size:1.35rem;margin:0 0 8px}
+.kh-legacy h3{font-size:1.25rem;margin:26px 0 8px}
+.kh-legacy h4{font-size:1.1rem;margin:20px 0 6px}
+.kh-legacy img{max-width:100%;height:auto;border-radius:12px}
+.kh-legacy-img{margin:18px 0}
+.kh-legacy blockquote{border-left:5px solid var(--lilac);margin:16px 0;padding:4px 0 4px 16px;font-style:italic}
+.kh-more{border:2px solid var(--lilac);border-radius:18px;margin:18px 0;background:#fff}
+.kh-more > summary{cursor:pointer;font-weight:700;color:var(--purple);padding:14px 20px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.kh-more > summary::-webkit-details-marker{display:none}
+.kh-more > summary::after{content:"+";font-size:1.4rem;line-height:1}
+.kh-more[open] > summary::after{content:"–"}
+.kh-more > div{padding:0 20px 14px}
+.kh-source{font-size:1rem!important;background:var(--pale);border-radius:12px;padding:10px 14px}
+.kh-yt-link{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--purple);aspect-ratio:16/9;text-decoration:none}
+.kh-yt-link img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.kh-yt-label{position:absolute;left:12px;bottom:12px;right:12px;background:#fff;color:var(--purple);font-weight:700;border-radius:999px;padding:8px 16px;font-size:1rem;width:max-content;max-width:calc(100% - 24px)}
+.kh-yt-link:hover img{opacity:1}
+.kh-hub-index{margin:0}
+.kh-hub-index .kh-status{margin-left:6px;font-size:.8rem;padding:2px 9px;background:var(--pale)}
+.kh-hub-index .kh-status.s-review{background:var(--orange50)}

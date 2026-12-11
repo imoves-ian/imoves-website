@@ -11,8 +11,13 @@ section per area with its main guide, the questions it answers, its free resourc
 package it leads to.
 
 Every link goes to a page or file that exists today at its current address; nothing is redirected and
-the Resource Hub stays where it is. Pages still awaiting a Group B correction (Worry Monster, the
-"7 Ofsted gold stars" pages, the "bigger brain" pages) are left off this page until they are approved.
+the Resource Hub stays where it is.
+
+P0.102 (11 Dec 2026, "Build the complete proposed final hub"): every proposed final page is listed, from
+kh_pages.py. Pages awaiting a Group B correction are now included, with the correction highlighted on the
+page; pages under review are marked. Also builds the Playground-only review index at
+/teacher-knowledge-hub/preview-index/ (every page, its decision, its sources, and the pages proposed for
+retirement later).
 
 Title, description, social tags, structured data and canonical are the live page's, unchanged.
 """
@@ -23,93 +28,32 @@ from shared import esc
 PATH = 'teacher-knowledge-hub'
 H = K.HUB
 
-# Rebuilt in the Playground as previews (P0.101): marked "Updated guide" on this page.
-PREVIEW = {
-    '/teacher-knowledge-hub/6-principles-of-dance/', '/gymnastics-for-primary-schools/',
-    '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/',
-    '/teacher-knowledge-hub/primary-pe-planning-guide/', '/what-teaching-methods-can-i-use-in-active-learning/',
-    '/teacher-knowledge-hub/creating-an-active-school/',
-}
+import kh_pages as KP
 
+# P0.102: every page in each area comes from kh_pages.py, the one list of the proposed final hub.
 # area: (main guide, questions, free resources, package)
-#   main guide: (title, href, one-line summary, video thumbnail or None)
-#   questions: [(question, href)]
-#   resources: [(title, kind, href)]
-SECTIONS = {
-    'teaching-pe': (
-        ('Gymnastics for primary schools: how to plan and teach a great lesson', '/gymnastics-for-primary-schools/',
-         'Four guiding principles and a seven-step approach, from warm-up to simple assessment, for teachers who aren’t gymnasts.', None),
-        [('How can I build my confidence in teaching PE?', '/how-can-i-build-my-confidence-in-teaching-physical-education/'),
-         ('How can I use Pilates in PE?', '/how-can-i-use-pilates-in-pe-for-my-primary-school-children/'),
-         ('How can I build core strength with my class?', '/how-can-i-build-core-strength-for-my-primary-school-children/'),
-         ('What do children need to know about netball?', '/netball-knowledge-organiser/')],
-        [('Teacher’s guide to gymnastics', 'PDF guide with lesson plans', '/teachers-guide-to-gymnastics/'),
-         ('Netball knowledge organiser', 'Printable organiser', '/netball-knowledge-organiser/')],
-        'pe'),
-    'leading-pe': (
-        ('Primary PE planning: how to plan a progressive curriculum and choose a scheme of work', '/teacher-knowledge-hub/primary-pe-planning-guide/',
-         'What a good PE plan includes, a sample year, and the questions to ask before you choose a scheme of work.', None),
-        [('What should I look for in a PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/'),
-         ('I’m new to the role of PE lead. Where do I start?', '/getting-started-as-a-pe-lead/'),
-         ('What are Ofsted looking for in a PE programme?', '/teacher-knowledge-hub/choosing-an-ofsted-appropriate-pe-programme/'),
-         ('How should we spend the PE and sport premium?', '/resource-hub/policy-funding/pess-funding-active-schools/')],
-        [('PE Curriculum Builder workbook', 'PDF workbook', '/physical-education-curriculum-builder-workbook/')],
-        'pe'),
-    'dance': (
-        ('The six principles of dance: how to guide children to create their own dances', '/teacher-knowledge-hub/6-principles-of-dance/',
-         'Travel, Turn, Jump, Stillness, Level and Gesture: a five-minute video, the teacher’s role and a worked circus example.', 'oqmwkzdt3u'),
-        [('The ultimate guide to teaching dance in primary schools', '/teacher-knowledge-hub/teaching-dance-in-primary-schools-guide/'),
-         ('How do I teach children to find the beat?', '/teacher-knowledge-hub/teaching-beat-and-phrase/'),
-         ('What teaching methods can I use to teach dance?', '/what-teaching-methods-can-i-use-to-teach-primary-school-dance/'),
-         ('Should I teach a dance style or a topic?', '/how-to-teach-a-dance-style-versus-teaching-a-topic-using-dance/'),
-         ('How can I teach dance as a non-specialist?', '/how-to-teach-primary-school-dance/')],
-        [('Six principles of dance poster', 'PDF poster', '/images/downloads-2023/6-principles-of-dance.pdf'),
-         ('Monster Mash dance lesson', 'Free lesson plan', '/resource-hub/primary-pe-and-dance-lesson-planning/monster-mash-primary-school-dance-lesson-plan/'),
-         ('Teacher’s guide to dance', 'PDF guide', '/teachers-guide-to-dance/')],
-        'dance'),
-    'active-classrooms': (
-        ('Eight ways to get children moving while they learn', '/what-teaching-methods-can-i-use-in-active-learning/',
-         'Choose Between, Word Action Games, Circuits and more: simple formats that turn an ordinary task into an active one.', 'acee3gzot9'),
-        [('How can I manage behaviour during active lessons?', '/how-can-i-manage-behaviour-during-active-lessons/'),
-         ('How can I set up my classroom for active lessons?', '/how-can-i-set-up-my-classroom-for-active-lessons-with-my-primary-school-class/'),
-         ('What can I do to make my lessons more active?', '/primary-school-active-learning-ideas/'),
-         ('How can I make maths more active?', '/blog-active-maths-learning-by-doing-not-just-thinking/'),
-         ('How do I use Active Blasts to support learning?', '/how-do-i-use-active-blasts-to-support-learning/')],
-        [('Brain breaks guide, parts 1 and 2', 'Two PDF guides with videos', '/unlock-the-power-of-brain-breaks/')],
-        'learning'),
-    'active-schools': (
-        ('Creating an Active School', '/teacher-knowledge-hub/creating-an-active-school/',
-         'Five connected areas, from active classrooms to play and clubs, and seven questions to help a school decide where to start.', None),
-        [('How do I plan a Sports Day every child enjoys?', '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/'),
-         ('How do I build an active school without another initiative?', '/blog-how-to-build-an-active-school-without-creating-another-initiative/'),
-         ('How can I fit more activity into the school day?', '/how-can-i-fit-more-activity-into-the-primary-school-day/'),
-         ('How can I get more children active at breaktime?', '/structured-active-play/'),
-         ('How can I use standing-in-line activities?', '/how-can-i-use-standing-in-line-activities-in-a-primary-school/'),
-         ('How can I get my head teacher on board?', '/how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school/')],
-        [('Sports Day planning guide', 'PDF guide', '/files/downloads-2023/planning-the-perfect-sports-day.pdf'),
-         ('Active play zones', 'PDF guide', '/files/downloads/active-play-zones.pdf')],
-        'school'),
-    'wellbeing': (
-        ('How can I support emotional wellbeing in my primary school?', '/empowering-emotional-wellbeing-in-primary-schools/',
-         'Practical classroom ideas to help children recognise, talk about and manage their feelings.', None),
-        [('How can I help pupils manage their emotions?', '/how-can-i-help-my-primary-school-pupils-manage-their-emotions/'),
-         ('How can I help my class be more resilient and confident?', '/how-can-i-help-my-primary-school-class-be-more-resilient-and-confident/'),
-         ('How can I help pupils manage anxiety?', '/how-can-i-help-my-primary-school-pupils-manage-anxiety/'),
-         ('How can I support social wellbeing?', '/how-can-i-support-social-wellbeing-within-my-primary-school/'),
-         ('How can I use mindfulness with my class?', '/how-can-i-use-mindfulness-with-my-primary-school-children/'),
-         ('Should we teach children that stress isn’t a mental health issue?', '/resource-hub/mental-health-well-being/teaching-children-stress-vs-mental-health/')],
-        [('Growth mindset poster', 'PDF poster', '/files/mental-health-week-2022/growth-mindset-poster.pdf'),
-         ('Teacher’s guide to mental wellbeing', 'PDF guide', '/teachers-guide-to-mental-wellbeing/')],
-        'learning'),
-}
+def _sections():
+    out = {}
+    for area in KP.AREA_ORDER:
+        pages = KP.by_area(area)
+        feat = next((p for p in pages if p.get('feature')), pages[0])
+        main = (feat['h1'], KP.href(feat), feat.get('summary', ''), feat.get('thumb'))
+        qs = [(p['h1'], KP.href(p), p['decision']) for p in pages if p is not feat]
+        pkg = {'active-classrooms': 'learning', 'wellbeing': 'learning', 'leading-pe': 'pe', 'teaching-pe': 'pe',
+               'dance': 'dance', 'active-schools': 'school'}[area]
+        out[area] = (main, qs, KP.RESOURCES[area], pkg)
+    return out
+
+SECTIONS = _sections()
+STATUS = {'review': 'under review'}
 
 START = [
     ('How do I plan and teach a great gymnastics lesson?', '/gymnastics-for-primary-schools/', 'teaching-pe'),
-    ('How do I plan primary PE across the school?', '/teacher-knowledge-hub/primary-pe-planning-guide/', 'leading-pe'),
+    ('How do I choose a primary PE scheme of work?', '/teacher-knowledge-hub/pe-scheme-of-work/', 'leading-pe'),
     ('What are the six principles of dance?', '/teacher-knowledge-hub/6-principles-of-dance/', 'dance'),
-    ('How can I get children moving during lessons?', '/what-teaching-methods-can-i-use-in-active-learning/', 'active-classrooms'),
-    ('How do I plan a Sports Day every child enjoys?', '/resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day/', 'active-schools'),
-    ('How can I help children manage their emotions?', '/how-can-i-help-my-primary-school-pupils-manage-their-emotions/', 'wellbeing'),
+    ('How can I manage behaviour during active lessons?', '/how-can-i-manage-behaviour-during-active-lessons/', 'active-classrooms'),
+    ('What is Active 30?', '/how-can-i-fit-more-activity-into-the-primary-school-day/', 'active-schools'),
+    ('How can I help pupils manage their emotions?', '/how-can-i-help-my-primary-school-pupils-manage-their-emotions/', 'wellbeing'),
 ]
 
 PRODUCT_LINE = {
@@ -121,9 +65,6 @@ PRODUCT_LINE = {
 PRODUCT_LINE_AREA = {
     'active-classrooms': 'Active lessons are in imoves Active Learning, and short movement breaks in Active Blasts.',
 }
-
-def is_preview(href):
-    return href in PREVIEW
 
 # ---- 1. hero -------------------------------------------------------------------------------------
 tiles = ''.join(f'<li><a class="kh-tile c-{a["colour"]}" href="#{k}"><span class="dot" aria-hidden="true"></span>{esc(a["name"])}</a></li>'
@@ -152,12 +93,12 @@ def area_section(key):
     if thumb:
         pic = (f'<picture class="kh-feature-pic"><source srcset="/video/thumbs/{thumb}.webp" type="image/webp">'
                f'<img src="/video/thumbs/{thumb}.jpg" alt="" width="1280" height="720" loading="lazy"></picture>')
-    tag = '<span class="kh-tag">Updated guide · preview</span>' if is_preview(gh) else '<span class="kh-tag">Guide</span>'
+    tag = '<span class="kh-tag">Main guide · preview</span>'
     vid = '<span class="kh-tag kh-tag-video">Video</span>' if thumb else ''
     feature = (f'<a class="kh-feature" href="{gh}">{pic}<span class="kh-feature-body"><span class="kh-tags">{tag}{vid}</span>'
                f'<span class="kh-feature-title">{esc(gt)}</span><span class="kh-feature-sum">{esc(gs)}</span>'
                f'<span class="kh-feature-go">Read the guide <span aria-hidden="true">→</span></span></span></a>')
-    ql = ''.join(f'<li><a href="{h}">{esc(q)}</a>{" <span class=\"kh-new\">updated</span>" if is_preview(h) else ""}</li>' for q, h in qs)
+    ql = ''.join(f'<li><a href="{h}">{esc(q)}</a>{" <span class=\"kh-new\">" + STATUS[d] + "</span>" if d in STATUS else ""}</li>' for q, h, d in qs)
     rl = ''.join(f'<li><a href="{h}"><span class="kh-res-title">{esc(t)}</span><span class="kh-res-kind">{esc(kind)}</span></a></li>' for t, kind, h in res)
     line = PRODUCT_LINE_AREA.get(key, PRODUCT_LINE[pkg])
     extra = ' · <a href="/active-blasts/">Explore Active Blasts</a>' if key == 'active-classrooms' else ''
@@ -178,7 +119,8 @@ areas = '<div class="wrap kh-areas">' + ''.join(area_section(k) for k in K.AREAS
 
 # ---- 4. the Resource Hub note and the closing band ---------------------------------------------------
 note = ('<p class="wrap kh-hub-note">Looking for the Resource Hub? Its guides and downloads are listed in the areas above, and '
-        '<a href="/resource-hub/">the Resource Hub</a> is still available while the two hubs come together.</p>')
+        '<a href="/resource-hub/">the Resource Hub</a> is still available while the two hubs come together.</p>'
+        f'<p class="wrap kh-hub-note">{S.ph("[Playground only]")} <a href="{H}preview-index/">Review index: every proposed page, its decision and its sources</a>.</p>')
 
 final = S.final_band('Ready-made lessons, planning and training',
                      'The Knowledge Hub introduces the ideas. The imoves platform has the lessons, videos, planning and CPD to put them into practice.',
@@ -186,3 +128,86 @@ final = S.final_band('Ready-made lessons, planning and training',
                       S.btn_demo(on_dark=True)])
 
 K.write(PATH, K.page(PATH, hero + start + areas + note + final))
+
+
+# ---- 5. Playground-only review index: every proposed page, its decision and sources ----------------
+import re as _re
+from shared import ph as _ph
+
+IDS = {}   # source page ID -> address, from the review's inventory (only the ones named on this index)
+_ID_PATHS = {
+    'R11': 'gymnastics-for-primary-schools', 'P5': 'how-can-i-build-my-confidence-in-teaching-physical-education',
+    'L5': 'how-can-i-use-pilates-with-my-primary-school-class', 'L1': 'how-can-i-build-core-strength-for-my-primary-school-children',
+    'L2': 'how-can-i-develop-more-flexibility-with-my-primary-school-children', 'L3': 'how-can-i-use-pilates-in-pe-for-my-primary-school-children',
+    'R9': 'netball-knowledge-organiser', 'X15': 'girls-in-sport-are-we-doing-enough', 'P7': 'teacher-knowledge-hub/primary-pe-planning-guide',
+    'P6': 'teacher-knowledge-hub/pe-scheme-of-work', 'P1': 'teacher-knowledge-hub/what-should-i-look-for-in-a-pe-programme',
+    'P3': 'teacher-knowledge-hub/how-to-choose-the-right-pe-programme-for-your-primary-school', 'E5': '7-key-ingredients-for-selecting-the-right-pe-programme',
+    'X10': 'how-to-choose-the-right-pe-programme-for-your-school', 'X17': 'best-educational-resources-for-primary-schools',
+    'R10': 'physical-education-curriculum-builder-workbook', 'P4': 'teacher-knowledge-hub/how-do-i-build-my-pe-curriculum',
+    'X9': 'getting-started-as-a-pe-lead', 'P2': 'teacher-knowledge-hub/choosing-an-ofsted-appropriate-pe-programme',
+    'R7': 'resource-hub/policy-funding/pess-funding-active-schools', 'X16': 'pe-premium2025-26', 'E4': 'where-did-our-pe-teachers-go',
+    'D3': 'teacher-knowledge-hub/6-principles-of-dance', 'D1': 'teacher-knowledge-hub/teaching-dance-in-primary-schools-guide',
+    'D6': 'how-can-i-engage-my-primary-school-class-in-dance', 'X8': 'how-can-i-start-teaching-dance-in-my-primary-school',
+    'D2': 'teacher-knowledge-hub/teaching-beat-and-phrase', 'D4': 'what-teaching-methods-can-i-use-to-teach-primary-school-dance',
+    'D5': 'how-to-teach-a-dance-style-versus-teaching-a-topic-using-dance', 'D7': 'dance-terminology', 'D8': 'how-to-teach-primary-school-dance',
+    'R3': 'resource-hub/primary-pe-and-dance-lesson-planning/monster-mash-primary-school-dance-lesson-plan',
+    'A5': 'what-teaching-methods-can-i-use-in-active-learning', 'X2': 'how-can-i-create-a-more-active-classroom',
+    'X3': 'what-tips-and-activities-can-you-share-for-an-active-class', 'A2': 'what-are-the-benefits-of-an-active-classroom',
+    'A3': 'how-can-i-manage-behaviour-during-active-lessons', 'X5': 'how-can-i-make-sure-the-kids-behave-when-being-active-in-my-primary-class',
+    'X6': 'how-to-get-primary-school-kids-to-behave-during-active-learning',
+    'A4': 'how-can-i-set-up-my-classroom-for-active-lessons-with-my-primary-school-class', 'A8': 'primary-school-active-learning-ideas',
+    'X14': 'blog-active-maths-learning-by-doing-not-just-thinking', 'X11': 'unlock-the-power-of-brain-breaks',
+    'X12': 'how-do-i-use-active-blasts-to-support-learning', 'A1': 'teacher-knowledge-hub/creating-an-active-school',
+    'R2': 'resource-hub/primary-pe-and-dance-lesson-planning/planning-the-perfect-sports-day', 'X18': 'sports-day-planning',
+    'E1': 'blog-how-to-build-an-active-school-without-creating-another-initiative', 'X4': 'how-can-i-fit-more-activity-into-the-primary-school-day',
+    'A7': 'structured-active-play', 'A6': 'how-can-i-use-standing-in-line-activities-in-a-primary-school',
+    'X7': 'how-can-i-get-my-head-teacher-on-board-in-becoming-a-more-active-school', 'E2': 'resource-hub/active-advent',
+    'W8': 'how-can-i-support-mental-wellbeing-within-my-primary-school', 'W1': 'empowering-emotional-wellbeing-in-primary-schools',
+    'W2': 'how-can-i-support-social-wellbeing-within-my-primary-school', 'W3': 'how-can-i-support-physical-wellbeing-within-my-primary-school',
+    'W4': 'how-can-i-help-my-primary-school-pupils-manage-their-emotions', 'W6': 'how-can-i-help-my-primary-school-pupils-manage-anxiety',
+    'W5': 'empower-your-primary-school-class-to-share-their-worries-and-concerns',
+    'W7': 'how-can-i-help-my-primary-school-class-be-more-resilient-and-confident', 'L4': 'how-can-i-use-mindfulness-with-my-primary-school-children',
+    'R5': 'resource-hub/mental-health-well-being/teaching-children-stress-vs-mental-health', 'E8': 'sats-survival-guide-for-children',
+}
+
+
+def _src(i):
+    pth = _ID_PATHS.get(i)
+    return f'<a href="/{pth}/">{esc(i)}</a>' if pth else esc(i)
+
+
+_DEC = {'retain': 'Retained', 'improve': 'Improved', 'consolidate': 'Consolidated', 'review': 'Under review'}
+rows = []
+for area in KP.AREA_ORDER:
+    a = K.AREAS[area]
+    items = ''
+    for pg in KP.by_area(area):
+        dec = _DEC[pg['decision']]
+        cls = ' s-review' if pg['decision'] == 'review' else ''
+        built = {'pilot': ' (pilot, P0.101)', 'example': ' (example, P0.101)'}.get(pg.get('built'), '')
+        srcs = ', '.join(_src(i) for i in pg['from_'])
+        items += (f'<li><a href="{KP.href(pg)}">{esc(pg["h1"])}</a> <span class="kh-status{cls}">{dec}{built}</span>'
+                  f'<br><small>Built from: {srcs}</small></li>')
+    rows.append(f'<section class="kh-sec" id="ix-{area}"><h2><span class="dot c-{a["colour"]}" aria-hidden="true"></span> {esc(a["name"])}</h2>'
+                f'<ul class="kh-hub-index">{items}</ul></section>')
+
+ret = ''.join(f'<li><a href="{h}">{esc(t)}</a> ({esc(i)}) → '
+              + (f'<a href="{to}">{esc(to)}</a>' if to.startswith('/') else esc(to)) + '</li>' for h, i, t, to in KP.RETIRE)
+out = ''.join(f'<li><a href="{h}">{esc(h)}</a>{" (" + esc(i) + ")" if i else ""}: {esc(t)}</li>' for h, i, t in KP.OUTSIDE)
+n = len(KP.PAGES)
+ix_hero = S.band('lilac', f'''
+<div class="kh-hub-hero">
+  <p class="kh-preview" role="note">{_ph("[Playground only: review index, not part of the website]")}</p>
+  <nav class="kh-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="{H}">Knowledge Hub</a> <span aria-hidden="true">›</span> <span aria-current="page">Review index</span></nav>
+  <h1>Proposed final Knowledge Hub: review index</h1>
+  <p class="kh-hub-lede">All {n} proposed pages in the six areas, with the editorial decision for each and the existing pages it is built from (IDs from the Knowledge Hub review of 11 December 2026). Nothing here is approved for publication, and nothing on imoves.com has changed.</p>
+</div>''', cls='kh-hero-band')
+ix_body = (''.join(rows)
+           + K.section('Proposed for retirement or a redirect later', '<p>Each of these stays live at its address. Nothing has been redirected or removed.</p>'
+                       f'<ul>{ret}</ul>')
+           + K.section('Left outside the hub on purpose', f'<ul>{out}</ul>'))
+K.write(PATH + '/preview-index',
+        K.page(PATH + '/preview-index',
+               ix_hero + f'<article class="wrap kh-article"><div class="kh-narrow">{ix_body}</div></article>',
+               head=dict(title='Knowledge Hub review index (Playground)', desc='Review index of the proposed Knowledge Hub.', meta='', ld='',
+                         canonical='https://imoves.com/teacher-knowledge-hub/preview-index')))
